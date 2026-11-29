@@ -159,10 +159,10 @@ for (const lang of ['en', 'zh']) {
     assert.match(intro, lang === 'en' ? /scientific literature,? and tools/ : /科技文献与科学工具/);
   });
 
-  test(`${lang}: homepage literature mining keeps a concise scientific-literature focus`, () => {
+  test(`${lang}: homepage Scientific Knowledge Mining keeps a concise literature focus`, () => {
     const body = plain(homeCopy[lang]['research.science']);
-    assert.match(body, lang === 'en' ? /scientific literature/i : /科技文献/);
-    assert.match(body, lang === 'en' ? /knowledge|reasoning/i : /知识|推理/);
+    assert.match(body, lang === 'en' ? /^Scientific Knowledge Mining: I study how to retrieve scientific literature/ : /^科学知识挖掘：以科技文献为研究对象/);
+    assert.match(body, lang === 'en' ? /extract knowledge|reason across papers/i : /知识抽取|推理/);
     assert.ok(body.length < (lang === 'en' ? 400 : 180), 'Homepage direction is a summary');
   });
 
@@ -319,7 +319,7 @@ test('homepage language switching preserves the requested project labels and dis
   }
 });
 
-test('homepage literature mining and Research directions match their own English runtime translations', () => {
+test('homepage Scientific Knowledge Mining and Research directions match their own English runtime translations', () => {
   const homepageDirection = keyedMarkup(home, 'data-i18n', 'research.science');
   assert.equal(homepageDirection, homeCopy.en['research.science']);
   const research = read('research.html');

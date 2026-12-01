@@ -196,8 +196,9 @@ test('homepage selected-publication filters and year groups remain accessible', 
     'publication-list-legacy'
   ]);
   assert.equal(new Set(yearToggles).size, yearToggles.length);
-  for (const controlledId of yearToggles) {
-    assert.match(publications, new RegExp(`<ol class="pub-list" id="${controlledId}">`));
+  assert.match(publications, /<ol class="pub-list" id="publication-list-preprints">/);
+  for (const controlledId of yearToggles.slice(1)) {
+    assert.match(publications, new RegExp(`<div class="pub-year-content" id="${controlledId}">`));
   }
   const visibleEntries = [...publications.replace(/<!--[\s\S]*?-->/g, '').matchAll(
     /<li data-tags="[^"]+">[\s\S]*?<\/li>/g
@@ -621,7 +622,7 @@ test('grant cards retain their responsive layout after the content update', () =
 test('both publication lists keep the requested preprint order and links', () => {
   const expectedTitles = [
     'Position: Beyond Model-Centric Prediction — Agentic Time Series Forecasting',
-    'CastWorld: Benchmarking Context-Aware Agentic Time Series Forecasting Beyond Predictive Accuracy',
+    'CastWorld: The World Behind the Numbers — Benchmarking Context-Aware Agentic Time Series Forecasting',
     'World2TS: Real-World Event Context for Time-Series Forecasting',
     'NeoResearch: Literature- and Experience-Guided Autonomous Time Series Model Discovery',
     'CastFSR: A Fast--Slow--Reflect Agentic Reasoning Framework for Context-Aware Time Series Forecasting',
@@ -697,7 +698,7 @@ test('PaperScout Findings of EMNLP 2026 acceptance is synchronized on both publi
   assert.equal(publicationsPreprints.includes(title), false, 'publications page stale preprint placement');
 });
 
-test('table mining survey shows ACM CSUR acceptance on both publication lists', () => {
+test('table mining survey shows the ACM CSUR issue and online publication date on both publication lists', () => {
   const title = 'A Survey on Table Mining with Large Language Models: Challenges, Advancements and Prospects';
 
   for (const [name, source] of [
@@ -707,7 +708,7 @@ test('table mining survey shows ACM CSUR acceptance on both publication lists', 
     const entries = [...source.matchAll(/<li data-tags="[^"]+">[\s\S]*?<\/li>/g)].map((match) => match[0]);
     const entry = entries.find((candidate) => candidate.includes(title)) || '';
 
-    assert.match(entry, /<em>ACM Computing Surveys \(ACM CSUR\) Accepted<\/em>\./, `${name} status`);
+    assert.ok(entry.includes('<em>ACM Computing Surveys (ACM CSUR)</em>, 2027, 59(1): 1–36 (published online Oct 30, 2026).'), `${name} citation`);
     assert.doesNotMatch(entry, /\(Preprint\)/, `${name} stale preprint status`);
     assert.equal(entries.filter((candidate) => candidate.includes(title)).length, 1, `${name} entry count`);
   }
@@ -748,6 +749,7 @@ test('knowledge-oriented RAG survey leads the complete 2026 publication list', (
     const surveyEntry = entries.find((entry) => entry.includes(title)) || '';
 
     assert.equal(entries[0], surveyEntry, `${name} leading 2026 placement`);
+    assert.ok(surveyEntry.includes('<em>ACM Transactions on Information Systems (ACM TOIS)</em>, 2026, 44(8): 1–57.'), `${name} citation`);
     assert.equal(entries.filter((entry) => entry.includes(title)).length, 1, `${name} entry count`);
   }
 });

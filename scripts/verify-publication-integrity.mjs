@@ -282,9 +282,11 @@ class FakeElement extends FakeEventTarget {
   }
 
   querySelectorAll(selector) {
-    if (selector === 'li') return this.children.filter((child) => child.tagName === 'LI');
-    if (selector === 'a[href]') return this.children.filter((child) => child.tagName === 'A');
-    return [];
+    const matches = this.children.filter((child) => (
+      (selector === 'li' && child.tagName === 'LI') ||
+      (selector === 'a[href]' && child.tagName === 'A' && child.getAttribute('href') !== null)
+    ));
+    return matches.concat(this.children.flatMap((child) => child.querySelectorAll(selector)));
   }
 
   closest(selector) {
@@ -376,10 +378,21 @@ function createPublicationBehaviorHarness({ collapsible, collapsedByDefault = fa
   });
   const timeItem = new FakeElement({ tagName: 'li', attributes: { 'data-tags': 'timeseries' } });
   const agentItem = new FakeElement({ tagName: 'li', attributes: { 'data-tags': 'agent llm' } });
-  const timeList = new FakeElement({ tagName: 'ol', attributes: { id: 'publication-list-2025' } });
-  const agentList = new FakeElement({ tagName: 'ol', attributes: { id: 'publication-list-2026' } });
-  timeList.append(timeItem);
-  agentList.append(agentItem);
+  const agentInTimeYear = new FakeElement({ tagName: 'li', attributes: { 'data-tags': 'agent llm' } });
+  const timeList = new FakeElement({ attributes: { id: 'publication-list-2025' } });
+  const agentList = new FakeElement({ attributes: { id: 'publication-list-2026' } });
+  function createTypeGroup(type, item) {
+    const group = new FakeElement({ tagName: 'section', classes: ['pub-type'], attributes: { 'data-pub-type': type } });
+    const list = new FakeElement({ tagName: 'ol', classes: ['pub-list'] });
+    list.append(item);
+    group.append(list);
+    return group;
+  }
+  const timeJournal = createTypeGroup('journal', timeItem);
+  const timeConference = createTypeGroup('conference', agentInTimeYear);
+  const agentConference = createTypeGroup('conference', agentItem);
+  timeList.append(timeJournal, timeConference);
+  agentList.append(agentConference);
   const timeHeading = new FakeElement({ tagName: 'h3', classes: ['pub-year-heading'], attributes: { id: 'year-2025', 'data-default-collapsed': String(collapsedByDefault) } });
   const agentHeading = new FakeElement({ tagName: 'h3', classes: ['pub-year-heading'], attributes: { id: 'year-2026' } });
   timeHeading.nextElementSibling = timeList;
@@ -403,7 +416,8 @@ function createPublicationBehaviorHarness({ collapsible, collapsedByDefault = fa
   }
 
   document.multiple.set('.pub-filter-btn', [allButton, timeButton, agentButton]);
-  document.multiple.set('.pub-list li[data-tags]', [timeItem, agentItem]);
+  document.multiple.set('.pub-list li[data-tags]', [timeItem, agentInTimeYear, agentItem]);
+  document.multiple.set('.pub-type', [timeJournal, timeConference, agentConference]);
   document.multiple.set('.pub-year-heading', [timeHeading, agentHeading]);
   document.multiple.set('.pub-year-toggle', collapsible ? [timeToggle, agentToggle] : []);
   document.multiple.set('.pub-section-gap', []);
@@ -418,8 +432,10 @@ function createPublicationBehaviorHarness({ collapsible, collapsedByDefault = fa
     document,
     window,
     timeButton,
+    timeConference,
     timeHeading,
     timeItem,
+    timeJournal,
     timeList,
     timeToggle
   };
@@ -562,6 +578,56 @@ test('publication title baseline locks the displayed order on both publication s
   );
 });
 
+test('both publication lists group each year by paper type and retain all entries', () => {
+  const journalTitles = [
+    ['2027', []],
+    ['2026', [
+      'A Survey on Knowledge-Oriented Retrieval-Augmented Generation',
+      'A Comprehensive Survey of Time Series Forecasting: Concepts, Challenges, and Future Directions',
+      'A Survey on Table Mining with Large Language Models: Challenges, Advancements and Prospects',
+      'InstructTime++: Time Series Classification with Multimodal Language Modeling via Implicit Feature Enhancement'
+    ]],
+    ['2025', ['Hierarchical Multimodal LLMs with Semantic Space Alignment for Enhanced Time Series Classification']],
+    ['2024', ['A General Tail Item Representation Enhancement Framework for Sequential Recommender Systems']],
+    ['2023 and Before', [
+      '基于用户重购行为的产品推荐方法',
+      'Collaborative List-and-Pairwise Filtering from Implicit Feedback',
+      '多重对级贝叶斯个性化排序算法'
+    ]]
+  ];
+  const marker = (year) => `<!-- ===== ${year} ===== -->`;
+  const typeHeading = {
+    journal: ['pub.journalPapers', 'Journal Papers'],
+    conference: ['pub.conferencePapers', 'Conference Papers']
+  };
+
+  for (const [page, source] of pages) {
+    const homepage = page === 'index.html';
+    const endOfCatalog = homepage ? '<!-- ===== Open Source Projects ===== -->' : '</main>';
+    assert.doesNotMatch(withoutComments(sectionBetween(source, marker('Preprint'), marker('2027'))), /pub-type/);
+
+    for (const [index, [year, expectedJournals]] of journalTitles.entries()) {
+      const nextYear = journalTitles[index + 1]?.[0];
+      const section = withoutComments(sectionBetween(source, marker(year), nextYear ? marker(nextYear) : endOfCatalog));
+      const groups = [...section.matchAll(/<section class="pub-type" data-pub-type="(journal|conference)">([\s\S]*?)<\/section>/g)];
+      const context = `${page} ${year}`;
+      assert.deepEqual(groups.map((group) => group[1]), expectedJournals.length ? ['journal', 'conference'] : ['conference'], context);
+      const entriesByType = new Map();
+      for (const [, type, body] of groups) {
+        const [key, label] = typeHeading[type];
+        const translation = homepage ? 'data-i18n' : 'data-page-i18n';
+        assert.ok(body.includes(`<h4 class="pub-type-heading" ${translation}="${key}">${label}</h4>`), context);
+        assert.match(body, /<ol class="pub-list">[\s\S]*?<\/ol>/, context);
+        const entries = publicationEntries(body);
+        assert.ok(entries.length > 0, context);
+        entriesByType.set(type, entries);
+      }
+      assert.deepEqual((entriesByType.get('journal') || []).map(publicationTitle), expectedJournals, context);
+      assert.deepEqual([...entriesByType.values()].flat(), publicationEntries(section), context);
+    }
+  }
+});
+
 test('semantic checks reject a canonical link hidden inside comments', () => {
   const fixture = `<!doctype html><html><head>
     <!-- <link rel="canonical" href="https://mingyue-cheng.github.io/publications.html"> -->
@@ -631,6 +697,31 @@ test('the actual Publications filter script synchronizes active, aria, item, and
   assert.equal(harness.agentHeading.style.display, 'none');
   assert.equal(harness.agentList.style.display, 'none');
 });
+
+for (const [page, source] of pages) {
+  test(`${page} filters out empty paper types and restores them through All`, () => {
+    const homepage = page === 'index.html';
+    const harness = createPublicationBehaviorHarness({ collapsible: homepage });
+    const behavior = homepage
+      ? publicationBehaviorSource(source, '// ===== Publication Year Collapse + Filter =====', '\nfunction initClustrMaps')
+      : publicationBehaviorSource(source, '// Publication filter', '// Back to top');
+    vm.runInNewContext(behavior, { document: harness.document, window: harness.window }, { filename: `${page}-publication-types.js` });
+
+    harness.timeButton.click();
+    assert.equal(harness.timeList.style.display, '');
+    assert.equal(harness.timeJournal.style.display, '');
+    assert.equal(harness.timeConference.style.display, 'none');
+
+    harness.agentButton.click();
+    assert.equal(harness.timeList.style.display, '');
+    assert.equal(harness.timeJournal.style.display, 'none');
+    assert.equal(harness.timeConference.style.display, '');
+
+    harness.allButton.click();
+    assert.equal(harness.timeJournal.style.display, '');
+    assert.equal(harness.timeConference.style.display, '');
+  });
+}
 
 for (const [page] of pages) {
   test(`${page} actual filter script distinguishes explicit reasoning, generic LLM, agent, and overlapping publications`, () => {
@@ -792,7 +883,7 @@ for (const [page, source] of pages) {
     const entries = publicationEntries(preprintSection);
     const additions = [
       {
-        title: 'CastWorld: Benchmarking Context-Aware Agentic Time Series Forecasting Beyond Predictive Accuracy',
+        title: 'CastWorld: The World Behind the Numbers — Benchmarking Context-Aware Agentic Time Series Forecasting',
         authors: 'Bokai Pan, Ruijie Yang, Mingyue Cheng*, Jiahao Wang, Xiaoyu Tao',
         tags: 'timeseries agent llm',
         expectedIndex: 1,
@@ -845,10 +936,10 @@ for (const [page, source] of pages) {
     assert.equal(authors, 'Mingyue Cheng, Zhiding Liu, Xiaoyu Tao, Qi Liu*, Jintao Zhang, Tingyue Pan, Shilong Zhang, Panjing He, Xiaohan Zhang, Daoyu Wang, Jiahao Wang, Enhong Chen');
   });
 
-  test(`${page} files the TKDE accepted forecasting survey in 2026 with its original links`, () => {
+  test(`${page} files the published TKDE forecasting survey in 2026 with its original links`, () => {
     const title = 'A Comprehensive Survey of Time Series Forecasting: Concepts, Challenges, and Future Directions';
     const entry = findRecord(page, title).html;
-    assert.match(entry, /<em>IEEE Transactions on Knowledge and Data Engineering \(IEEE TKDE\) Accepted<\/em>\./);
+    assert.ok(entry.includes('<em>IEEE Transactions on Knowledge and Data Engineering (IEEE TKDE)</em>, 2026, 38(12): 7853–7872.'));
     assert.doesNotMatch(entry, /\(Preprint\)/);
     assert.match(entry, /^<li data-tags="timeseries">/);
     assert.ok(entry.includes('href="https://d197for5662m48.cloudfront.net/documents/publicationstatus/253323/preprint_pdf/0d1d8e876fb85a212190bc9200dcc3f3.pdf"'));
@@ -1017,5 +1108,5 @@ test('Publications page has an accessible semantic shell and social metadata', (
   }
   assert.equal(filterButtons.filter((button) => button.includes('aria-pressed="true"')).length, 1);
   assert.match(body, /Last updated on November 7, 2026\./);
-  assert.match(body, /<script src="files\/assets\/site-language\.js\?v=20261119-ai-for-ai-filter"><\/script>/);
+  assert.match(body, /<script src="files\/assets\/site-language\.js\?v=20261201-publication-types"><\/script>/);
 });

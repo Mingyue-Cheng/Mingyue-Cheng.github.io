@@ -456,7 +456,7 @@ test('Research updates its own footer while public pages retain shared-asset ver
     const contentVersion = path === 'index.html' ? '20261122-research-alignment' : '20261107-concise';
     assert.ok(html.includes(`site-content.css?v=${contentVersion}`), path);
     if (path !== 'index.html') {
-      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261123-news-emoji', 'projects.html': '20261119-agentworld', 'publications.html': '20261119-ai-for-ai-filter' };
+      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261123-news-emoji', 'projects.html': '20261119-agentworld', 'publications.html': '20261201-publication-types' };
       const version = versions[path] ?? '20261107-concise';
       assert.ok(html.includes(`site-language.js?v=${version}`), path);
     }

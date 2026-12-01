@@ -55,6 +55,7 @@
           title: 'News & Updates',
           subtitle: 'Latest news from USTC AGI Research Group.',
           content: {
+            "news.capoAaai2027": "<strong>[Dec. 2026]</strong> Our paper <strong>CAPO</strong> has been accepted to <strong>AAAI 2027</strong>!",
             "news.geomindKdd2027": "<strong>[Nov. 2026]</strong> 🎉 Congratulations on our paper <strong>GeoMind</strong> being accepted to the <strong>ACM SIGKDD 2027 Research Track (August Cycle)</strong>!",
             "news.wsdm2027Papers": "<strong>[Nov. 2026]</strong> 🎉 Congratulations on our papers <strong>AdaCast</strong>, <strong>PaperArena</strong>, and <strong>SheetCompass</strong> being accepted to <strong>ACM WSDM 2027</strong>!",
             "news.icml2027AC": "<strong>[Oct. 2026]</strong> I will serve as an <strong>Area Chair (AC)</strong> for <strong>ICML 2027</strong>.",
@@ -81,7 +82,7 @@
             "news.icml2026Papers": "<strong>[May. 2026]</strong> Congratulations to <strong>Yaguo Liu</strong> and <strong>Xiaoyu Tao</strong> on our papers (<strong>CoGenCast</strong> and <strong>MemCast</strong>) being accepted to <strong>ICML 2026</strong>!",
             "news.contextualCognitionSurvey": "<strong>[Apr. 2026]</strong> 📄 We released the preprint version of our survey on <strong>LLM-based agents</strong> from the <strong>contextual cognition perspective</strong> on <a href=\"https://www.preprints.org/manuscript/202604.0935\" target=\"_blank\" rel=\"noopener\"><strong>Preprints.org</strong></a>: <strong>\"A Comprehensive Survey of the LLM-Based Agent: The Contextual Cognition Perspective\"</strong>.",
             "news.geomindPreprint": "<strong>[Apr. 2026]</strong> 📄 We released the preprint version of <strong>GeoMind</strong> on <a href=\"https://arxiv.org/abs/2604.21501\" target=\"_blank\" rel=\"noopener\"><strong>arXiv</strong></a>: <strong>\"GeoMind: An Agentic Workflow for Lithology Classification with Reasoned Tool Invocation\"</strong>.",
-            "news.steppoPreprint": "<strong>[Apr. 2026]</strong> 📄 We released the preprint version of <strong>StepPO</strong>, our Agentic RL algorithm, on <a href=\"https://arxiv.org/abs/2604.18401v1\" target=\"_blank\" rel=\"noopener\"><strong>arXiv</strong></a>: <strong>\"StepPO: Step-Aligned Policy Optimization for Agentic Reinforcement Learning\"</strong>.",
+            "news.capoPreprint": "<strong>[Apr. 2026]</strong> 📄 We posted our preprint on agentic reinforcement learning to <a href=\"https://arxiv.org/abs/2604.18401v5\" target=\"_blank\" rel=\"noopener\"><strong>arXiv</strong></a>. Its revised title is <strong>CAPO: Critic-Guided Action-Aligned Policy Optimization for Advancing LLM Agent Capabilities</strong>.",
             "news.castclawDocs": "<strong>[Apr. 2026]</strong> 📘 We released the <strong>CastClaw（星辰）</strong> <a href=\"https://ustc-time-series.github.io/cast-claw/docs/\" target=\"_blank\" rel=\"noopener\"><strong>user documentation</strong></a>, covering installation, configuration, and usage for <strong>agentic time series forecasting</strong>.",
             "news.acl2026Paper": "<strong>[Apr. 2026]</strong> Congratulations to <strong>Jiawei Cao</strong> on his paper being accepted to <strong>ACL 2026 Main Conference</strong>!",
             "news.tkde2026Paper": "<strong>[Apr. 2026]</strong> Congratulations to <strong>Qingyang Mao</strong> on his paper being accepted to <strong>IEEE Transactions on Knowledge and Data Engineering (IEEE TKDE)</strong>!",
@@ -315,6 +316,7 @@
           title: '最新动态',
           subtitle: 'USTC AGI Research Group 的最新动态。',
           content: {
+            "news.capoAaai2027": "<strong>[2026 年 12 月]</strong> 我们的论文 <strong>CAPO</strong> 已被 <strong>AAAI 2027</strong> 录用！",
             "news.geomindKdd2027": "<strong>[2026 年 11 月]</strong> 🎉 祝贺我们的论文 <strong>GeoMind</strong> 被 <strong>ACM SIGKDD 2027 研究轨（8 月轮次）</strong> 录用！",
             "news.wsdm2027Papers": "<strong>[2026 年 11 月]</strong> 🎉 祝贺我们的论文 <strong>AdaCast</strong>、<strong>PaperArena</strong> 和 <strong>SheetCompass</strong> 被 <strong>ACM WSDM 2027</strong> 录用！",
             "news.icml2027AC": "<strong>[2026 年 10 月]</strong> 我即将担任 <strong>ICML 2027</strong> 的<strong>领域主席（Area Chair，AC）</strong>。",
@@ -341,7 +343,7 @@
             "news.icml2026Papers": "<strong>[2026 年 5 月]</strong> 祝贺 <strong>Yaguo Liu</strong> 和 <strong>Xiaoyu Tao</strong>，我们的论文 <strong>CoGenCast</strong> 和 <strong>MemCast</strong> 被 <strong>ICML 2026</strong> 录用！",
             "news.contextualCognitionSurvey": "<strong>[2026 年 4 月]</strong> 📄 我们在 <a href=\"https://www.preprints.org/manuscript/202604.0935\" target=\"_blank\" rel=\"noopener\"><strong>Preprints.org</strong></a> 发布了从<strong>情境认知视角</strong>研究<strong>大模型智能体</strong>的综述预印本：<strong>“A Comprehensive Survey of the LLM-Based Agent: The Contextual Cognition Perspective”</strong>。",
             "news.geomindPreprint": "<strong>[2026 年 4 月]</strong> 📄 我们在 <a href=\"https://arxiv.org/abs/2604.21501\" target=\"_blank\" rel=\"noopener\"><strong>arXiv</strong></a> 发布了 <strong>GeoMind</strong> 的预印本：<strong>“GeoMind: An Agentic Workflow for Lithology Classification with Reasoned Tool Invocation”</strong>。",
-            "news.steppoPreprint": "<strong>[2026 年 4 月]</strong> 📄 我们在 <a href=\"https://arxiv.org/abs/2604.18401v1\" target=\"_blank\" rel=\"noopener\"><strong>arXiv</strong></a> 发布了智能体强化学习算法 <strong>StepPO</strong> 的预印本：<strong>“StepPO: Step-Aligned Policy Optimization for Agentic Reinforcement Learning”</strong>。",
+            "news.capoPreprint": "<strong>[2026 年 4 月]</strong> 📄 我们在 <a href=\"https://arxiv.org/abs/2604.18401v5\" target=\"_blank\" rel=\"noopener\"><strong>arXiv</strong></a> 发布了关于智能体强化学习的预印本，修订版题为 <strong>CAPO: Critic-Guided Action-Aligned Policy Optimization for Advancing LLM Agent Capabilities</strong>。",
             "news.castclawDocs": "<strong>[2026 年 4 月]</strong> 📘 我们发布了 <strong>CastClaw（星辰）</strong> 的<a href=\"https://ustc-time-series.github.io/cast-claw/docs/\" target=\"_blank\" rel=\"noopener\"><strong>用户文档</strong></a>，介绍<strong>智能体时间序列预测</strong>的安装、配置与使用方法。",
             "news.acl2026Paper": "<strong>[2026 年 4 月]</strong> 祝贺 <strong>Jiawei Cao</strong> 的论文被 <strong>ACL 2026 主会</strong>录用！",
             "news.tkde2026Paper": "<strong>[2026 年 4 月]</strong> 祝贺 <strong>Qingyang Mao</strong> 的论文被 <strong>IEEE Transactions on Knowledge and Data Engineering（IEEE TKDE）</strong> 录用！",

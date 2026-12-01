@@ -748,7 +748,7 @@ for (const [page] of pages) {
     for (const prefix of ['CastWorld:', 'NeoResearch:', 'SheetCompass:']) {
       assert.ok(tagsFor(prefix).includes('ai4ds'), `${page}: ${prefix} belongs to AI for AI`);
     }
-    for (const prefix of ['StepPO:', 'ConvTimeNet:']) {
+    for (const prefix of ['CAPO:', 'ConvTimeNet:']) {
       assert.equal(tagsFor(prefix).includes('ai4ds'), false, `${page}: ${prefix} stays outside AI for AI`);
     }
   });
@@ -851,7 +851,7 @@ test('year and list fragments reveal collapsed publications on load and hash cha
 });
 
 for (const [page, source] of pages) {
-  test(`${page} leads 2027 with GeoMind acceptance and retains the three WSDM acceptances`, () => {
+  test(`${page} lists the 2027 SIGKDD, WSDM, and AAAI acceptances`, () => {
     const section = sectionBetween(source, '<!-- ===== 2027 ===== -->', '<!-- ===== 2026 ===== -->');
     assert.match(section, /<h3\b[^>]*\bid="year-2027"/);
     const entries = publicationEntries(section);
@@ -860,7 +860,8 @@ for (const [page, source] of pages) {
       geoMindTitle,
       'One Forecast, One World: Adaptive Evidence Reasoning for Context-Aware Time Series Forecasting',
       'PaperArena: An Evaluation Benchmark for Tool-Augmented Agentic Reasoning on Scientific Literature',
-      'SheetCompass: Hierarchical Relation Graphs for Agentic Spreadsheet Reasoning'
+      'SheetCompass: Hierarchical Relation Graphs for Agentic Spreadsheet Reasoning',
+      'CAPO: Critic-Guided Action-Aligned Policy Optimization for Advancing LLM Agent Capabilities'
     ]);
     for (const entry of entries) {
       assert.match(textFromHtml(entry), /accepted/i);
@@ -872,7 +873,7 @@ for (const [page, source] of pages) {
     assert.match(geoMind, /<em>ACM SIGKDD 2027 Research Track \(August Cycle\) Accepted<\/em>/);
     assert.match(geoMind, /<a href="https:\/\/arxiv\.org\/pdf\/2604\.21501" target="_blank" rel="noopener">PDF<\/a>/);
     assert.doesNotMatch(sectionBetween(source, '<!-- ===== Preprint ===== -->', '<!-- ===== 2027 ===== -->'), /GeoMind|2604\.21501/, `${page}: GeoMind must not remain in commented preprints`);
-    for (const entry of entries.slice(1)) assert.match(textFromHtml(entry), /WSDM\s*2027/i);
+    for (const entry of entries.slice(1, 4)) assert.match(textFromHtml(entry), /WSDM\s*2027/i);
     const paperArena = entries[2];
     assert.ok(paperArena.includes('href="https://arxiv.org/pdf/2510.10909"'));
     assert.ok(paperArena.includes('href="https://github.com/ustc-ai4science/PaperArena"'));
@@ -917,7 +918,7 @@ for (const [page, source] of pages) {
     const preprintSection = sectionBetween(source, '<!-- ===== Preprint ===== -->', '<!-- ===== 2027 ===== -->');
     const preprintList = preprintSection.match(/<ol\b[^>]*>[\s\S]*?<\/ol>/)?.[0] || '';
     const entries = publicationEntries(preprintList);
-    assert.equal(entries.length, 9, `${page} must contain nine preprints in one list`);
+    assert.equal(entries.length, 8, `${page} must contain eight preprints in one list`);
     const entry = entries.find((candidate) => publicationTitle(candidate) === title);
     assert.ok(entry, `${page} must include the survey in the preprint list`);
     assert.equal(publicationRecords(source, page).filter(record => record.title === title).length, 1);
@@ -989,26 +990,24 @@ test('TokenCast keeps arXiv 2508.09191 on the complete Publications page', () =>
   assert.deepEqual(record.arxivIds, ['2508.09191']);
 });
 
-test('StepPO title and authors stay pinned to the matching arXiv v1', () => {
-  const title = 'StepPO: Step-Aligned Policy Optimization for Agentic Reinforcement Learning';
-  const authors = 'Daoyu Wang, Qingchuan Li, <strong>Mingyue Cheng</strong>, Jie Ouyang, Shuo Yu, Qi Liu, Enhong Chen';
-  const record = findRecord('publications.html', title);
-  assert.ok(
-    record.html.startsWith(`<li data-tags="agent llm">${authors}, <strong>${title}</strong>.`),
-    'the StepPO v1 author order must remain synchronized with its pinned title'
-  );
-  assert.ok(
-    record.html.includes('href="https://arxiv.org/pdf/2604.18401v1"'),
-    'the StepPO PDF must not drift to the renamed latest arXiv version'
-  );
+test('CAPO lists the AAAI 2027 authors with a labeled link to the arXiv PDF', () => {
+  const title = 'CAPO: Critic-Guided Action-Aligned Policy Optimization for Advancing LLM Agent Capabilities';
+  const authors = 'Daoyu Wang, Qingchuan Li, <strong>Mingyue Cheng*</strong>, Shuo Yu, Jie Ouyang, Chunli Liu, Shijin Wang';
+  for (const [page, source] of pages) {
+    const record = findRecord(page, title);
+    assert.ok(record.html.startsWith(`<li data-tags="agent llm">${authors}, <strong>${title}</strong>.`));
+    assert.ok(record.html.includes('<em>AAAI 2027 Accepted</em>'));
+    assert.ok(record.html.includes('<a href="https://arxiv.org/pdf/2604.18401v5" target="_blank" rel="noopener">arXiv PDF</a>'));
+    assert.doesNotMatch(sectionBetween(source, '<!-- ===== Preprint ===== -->', '<!-- ===== 2027 ===== -->'), /CAPO:|2604\.18401/);
+  }
 
   const newsItem = publicationEntries(
     newsHtml.replace(/<li class="news-item"/g, '<li data-tags="news"')
   ).find((entry) => entry.includes(title)) || '';
-  assert.ok(newsItem, 'the StepPO news item should remain present');
+  assert.ok(newsItem, 'the historical CAPO preprint news item should remain present');
   assert.ok(
-    newsItem.includes('href="https://arxiv.org/abs/2604.18401v1"'),
-    'the StepPO news link must point to the title-matching arXiv v1'
+    newsItem.includes('href="https://arxiv.org/abs/2604.18401v5"'),
+    'the CAPO news link must point to the title-matching arXiv v5'
   );
 });
 

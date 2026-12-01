@@ -70,7 +70,13 @@ function keyedMarkup(html, attribute, key) {
 }
 
 for (const lang of ['en', 'zh']) {
-  test(`${lang}: November GeoMind and WSDM announcements match the homepage and the News page`, () => {
+  test(`${lang}: CAPO, GeoMind, and WSDM announcements match the homepage and the News page`, () => {
+    const capoKey = 'news.capoAaai2027';
+    const capo = homeCopy[lang][capoKey];
+    assert.equal(sharedCopy[lang].pages['news.html'].content[capoKey], capo);
+    assert.equal(keyedMarkup(home, 'data-i18n', capoKey), homeCopy.en[capoKey]);
+    assert.equal(keyedMarkup(read('news.html'), 'data-page-i18n', capoKey), homeCopy.en[capoKey]);
+    assert.match(plain(capo), lang === 'en' ? /\[Dec\. 2026\].*CAPO.*accepted to AAAI 2027/ : /\[2026 年 12 月\].*CAPO.*AAAI 2027 录用/);
     const geoMindKey = 'news.geomindKdd2027';
     const expectedGeoMind = lang === 'en'
       ? '<strong>[Nov. 2026]</strong> 🎉 Congratulations on our paper <strong>GeoMind</strong> being accepted to the <strong>ACM SIGKDD 2027 Research Track (August Cycle)</strong>!'
@@ -456,7 +462,7 @@ test('Research updates its own footer while public pages retain shared-asset ver
     const contentVersion = path === 'index.html' ? '20261122-research-alignment' : '20261107-concise';
     assert.ok(html.includes(`site-content.css?v=${contentVersion}`), path);
     if (path !== 'index.html') {
-      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261123-news-emoji', 'projects.html': '20261119-agentworld', 'publications.html': '20261201-publication-types' };
+      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261201-capo-aaai', 'projects.html': '20261119-agentworld', 'publications.html': '20261201-publication-types' };
       const version = versions[path] ?? '20261107-concise';
       assert.ok(html.includes(`site-language.js?v=${version}`), path);
     }

@@ -202,7 +202,7 @@ test('homepage selected-publication filters and year groups remain accessible', 
   const visibleEntries = [...publications.replace(/<!--[\s\S]*?-->/g, '').matchAll(
     /<li data-tags="[^"]+">[\s\S]*?<\/li>/g
   )];
-  assert.equal(visibleEntries.length, 78);
+  assert.equal(visibleEntries.length, 77);
   assert.match(publications, /<a\b[^>]*href="publications\.html"[^>]*>Browse publications →<\/a>/);
   for (const [key, label] of [
     ['pub.preprint', 'Preprints'],
@@ -752,41 +752,14 @@ test('knowledge-oriented RAG survey leads the complete 2026 publication list', (
   }
 });
 
-test('OneCast TKDD acceptance is synchronized in the 2026 publication list', () => {
-  const title = 'OneCast: Structured Decomposition and Modular Generation for Cross-Domain Time Series Forecasting';
-  const authors = 'Tingyue Pan, <strong>Mingyue Cheng*</strong>, Shilong Zhang, Zhiding Liu, Xiaoyu Tao, Yucong Luo, Jintao Zhang, Qi Liu';
-  const status = '<em>ACM Transactions on Knowledge Discovery from Data (ACM TKDD) Accepted</em>.';
-  const pdf = 'https://arxiv.org/pdf/2510.24028';
-  const homepageSelected = sectionBetween(
-    indexHtml,
-    '<!-- ===== Selected Publications ===== -->',
-    '<!-- ===== Open Source Projects ===== -->'
-  );
-  const locations = [
-    {
-      name: 'homepage',
-      entries: [...homepageSelected.matchAll(/<li data-tags="[^"]+">[\s\S]*?<\/li>/g)].map((match) => match[0]),
-      isCompleteList: false
-    },
-    {
-      name: 'publications page',
-      entries: [...sectionBetween(publicationsHtml, '<!-- ===== 2026 ===== -->', '<!-- ===== 2025 ===== -->')
-        .matchAll(/<li data-tags="[^"]+">[\s\S]*?<\/li>/g)].map((match) => match[0]),
-      isCompleteList: true
-    }
-  ];
-
-  for (const location of locations) {
-    const entry = location.entries.find((candidate) => candidate.includes(title)) || '';
-
-    assert.match(entry, /^<li data-tags="timeseries">/, `${location.name} OneCast tags`);
-    assert.equal(entry.includes(authors), true, `${location.name} OneCast authors`);
-    assert.equal(entry.includes(status), true, `${location.name} OneCast status`);
-    assert.equal(entry.includes(`href="${pdf}"`), true, `${location.name} OneCast PDF`);
-    assert.equal(location.entries.filter((candidate) => candidate.includes(title)).length, 1, `${location.name} OneCast count`);
-    if (location.isCompleteList) {
-      assert.equal(location.entries[3], entry, `${location.name} OneCast follows the three accepted surveys`);
-    }
+test('OneCast and TKDD are hidden from the homepage and the publication and service pages', () => {
+  for (const [page, source] of [
+    ['homepage', indexHtml],
+    ['publications page', publicationsHtml],
+    ['service page', serviceHtml]
+  ]) {
+    const displayedSource = source.replace(/<!--[\s\S]*?-->/g, '');
+    assert.doesNotMatch(displayedSource, /\b(?:OneCast|TKDD)\b|Transactions on Knowledge Discovery from Data/i, page);
   }
 });
 
@@ -859,23 +832,26 @@ test('CIKM 2026 Demo Track papers remain at the end of the complete 2026 list', 
 test('CIKM 2026 main-track papers are synchronized and removed from Preprint', () => {
   const papers = [
     {
-      title: 'Mind2Report: A Cognitive Deep Research Agent for Expert-Level Commercial Report Synthesis',
+      title: 'Mind2Report: Expert-Level Commercial Report Synthesis via Cognitive Deep Research Agent',
       authors: '<strong>Mingyue Cheng</strong>, Daoyu Wang, Qi Liu*, Shuo Yu, Xiaoyu Tao, Yuqian Wang, Chengzhong Chu, Yu Duan, Mingkang Long, Enhong Chen',
       tags: 'llm agent',
+      pages: '671–682',
       pdf: 'https://arxiv.org/pdf/2601.04879',
       code: 'https://github.com/Melmaphother/Mind2Report'
     },
     {
-      title: 'Time Series Forecasting as Reasoning: A Slow-Thinking Approach with Reinforced LLMs',
-      authors: 'Yitong Zhou, Yucong Luo, <strong>Mingyue Cheng*</strong>, Jiahao Wang, Daoyu Wang, Tingyue Pan, Jintao Zhang, Qi Liu, Enhong Chen',
+      title: 'Time Series Forecasting via Reasoning: A Slow-Thinking Approach with Reinforcement Fine-Tuned LLMs',
+      authors: 'Yitong Zhou, Yucong Luo, <strong>Mingyue Cheng*</strong>, Qi Liu, Jiahao Wang, Daoyu Wang, Enhong Chen',
       tags: 'timeseries llm reasoning',
+      pages: '6667–6678',
       pdf: 'https://arxiv.org/pdf/2506.10630',
       code: 'https://github.com/lqzxt/Time-R1'
     },
     {
-      title: 'AlphaCast: A Human Wisdom-LLM Intelligence Co-Reasoning Framework for Interactive Time Series Forecasting',
+      title: 'AlphaCast: A Human Wisdom-LLM Intelligence Co-Reasoning Framework for Time Series Forecasting',
       authors: 'Xiaohan Zhang, Tian Gao, <strong>Mingyue Cheng*</strong>, Bokai Pan, Ze Guo, Yaguo Liu, Xiaoyu Tao, Qi Liu',
       tags: 'timeseries agent llm reasoning',
+      pages: '6322–6333',
       pdf: 'https://arxiv.org/pdf/2511.08947',
       code: 'https://github.com/SkyeGT/AlphaCast_Official'
     }
@@ -905,7 +881,7 @@ test('CIKM 2026 main-track papers are synchronized and removed from Preprint', (
       const entry = entries.find((candidate) => candidate.includes(paper.title)) || '';
       assert.match(entry, new RegExp(`^<li data-tags="${paper.tags}(?: ai4ds)?">`), `${location.name} tags for ${paper.title}`);
       assert.equal(entry.includes(paper.authors), true, `${location.name} authors for ${paper.title}`);
-      assert.match(entry, /<em>ACM CIKM 2026 Accepted<\/em>\./, `${location.name} status for ${paper.title}`);
+      assert.ok(entry.includes(`<em>ACM CIKM</em>, pp. ${paper.pages}, Rome, Italy, 2026.`), `${location.name} proceedings citation for ${paper.title}`);
       assert.equal(entry.includes(`href="${paper.pdf}"`), true, `${location.name} PDF for ${paper.title}`);
       assert.equal(entry.includes(`href="${paper.code}"`), true, `${location.name} code for ${paper.title}`);
       assert.equal(entries.filter((candidate) => candidate.includes(paper.title)).length, 1, `${location.name} count for ${paper.title}`);

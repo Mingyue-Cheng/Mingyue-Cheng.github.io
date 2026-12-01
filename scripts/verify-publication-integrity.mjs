@@ -544,8 +544,8 @@ test('in-memory conflict fixtures expose one arXiv ID mapped to different titles
   );
 });
 
-test('publication title baseline locks the complete 78-paper order on both publication surfaces', () => {
-  assert.equal(titleBaseline.publications.length, 78, 'fixture must intentionally list 78 publications');
+test('publication title baseline locks the displayed order on both publication surfaces', () => {
+  assert.equal(titleBaseline.publications.length, 77, 'fixture must intentionally list 77 visible publications');
   assert.deepEqual(
     publicationRecords(publicationsHtml, 'publications.html').map((record) => record.title),
     titleBaseline.publications
@@ -651,7 +651,7 @@ for (const [page] of pages) {
     for (const prefix of ['NeurJudge:', 'LawyerPAN:', 'Nested Named Entity Recognition', 'Graph Adaptive Semantic Transfer']) {
       assert.equal(tagsFor(prefix).some(tag => ['llm', 'reasoning', 'agent'].includes(tag)), false, `${page}: legacy NLP must not become LLM reasoning`);
     }
-    for (const prefix of ['Time Series Forecasting as Reasoning:', 'Towards Context-aware Reasoning-enhanced Generative Searching', 'MemWeaver:', 'Revisiting the Solution of Meta KDD Cup 2024:']) {
+    for (const prefix of ['Time Series Forecasting via Reasoning:', 'Towards Context-aware Reasoning-enhanced Generative Searching', 'MemWeaver:', 'Revisiting the Solution of Meta KDD Cup 2024:']) {
       assert.equal(tagsFor(prefix).includes('agent'), false, `${page}: ${prefix} lacks an autonomous-agent classification`);
     }
     for (const prefix of ['CastWorld:', 'NeoResearch:', 'SheetCompass:']) {
@@ -859,8 +859,8 @@ for (const [page, source] of pages) {
 }
 
 test('Time-R1 uses the approved CIKM 2026 citation on both publication surfaces', () => {
-  const title = 'Time Series Forecasting as Reasoning: A Slow-Thinking Approach with Reinforced LLMs';
-  const authors = 'Yitong Zhou, Yucong Luo, <strong>Mingyue Cheng*</strong>, Jiahao Wang, Daoyu Wang, Tingyue Pan, Jintao Zhang, Qi Liu, Enhong Chen';
+  const title = 'Time Series Forecasting via Reasoning: A Slow-Thinking Approach with Reinforcement Fine-Tuned LLMs';
+  const authors = 'Yitong Zhou, Yucong Luo, <strong>Mingyue Cheng*</strong>, Qi Liu, Jiahao Wang, Daoyu Wang, Enhong Chen';
 
   for (const page of ['index.html', 'publications.html']) {
     const record = findRecord(page, title);
@@ -868,7 +868,7 @@ test('Time-R1 uses the approved CIKM 2026 citation on both publication surfaces'
       record.html.replace(/^(<li data-tags="[^"]*) ai4ds">/, '$1">').startsWith(`<li data-tags="timeseries llm reasoning">${authors}, <strong>${title}</strong>.`),
       `${page} Time-R1 exact author order`
     );
-    assert.match(record.html, /<em>ACM CIKM 2026 Accepted<\/em>\./, `${page} Time-R1 status`);
+    assert.ok(record.html.includes('<em>ACM CIKM</em>, pp. 6667–6678, Rome, Italy, 2026.'), `${page} Time-R1 proceedings citation`);
     assert.ok(
       record.html.includes('href="https://arxiv.org/pdf/2506.10630"'),
       `${page} Time-R1 PDF must use arXiv 2506.10630`
@@ -893,7 +893,7 @@ test('one arXiv identifier never maps to different normalized publication titles
 test('TokenCast keeps arXiv 2508.09191 on the complete Publications page', () => {
   const record = findRecord(
     'publications.html',
-    'From Values to Tokens: An LLM-Driven Framework for Context-aware Time Series Forecasting via Symbolic Discretization'
+    'From Values to Tokens: An LLM-Driven Framework for Context-Aware Time Series Forecasting via Symbolic Discretization'
   );
   assert.deepEqual(record.arxivIds, ['2508.09191']);
 });
@@ -961,8 +961,8 @@ test('homepage presents the complete year-grouped publication catalog with a lin
 
   assert.equal(
     selectedEntries.length,
-    78,
-    `Selected Publications must contain the complete 78-paper catalog; found ${selectedEntries.length}`
+    requiredTitles.length,
+    `Selected Publications must match the public catalog; found ${selectedEntries.length}`
   );
   assert.match(selected, /<a\b[^>]*href="publications\.html"[^>]*>/, 'link to full publication list');
   for (const title of requiredTitles) {
@@ -973,7 +973,7 @@ test('homepage presents the complete year-grouped publication catalog with a lin
     );
   }
   const completeEntries = publicationEntries(publicationsHtml);
-  assert.equal(completeEntries.length, 78, `Publications page must retain the complete list; found ${completeEntries.length}`);
+  assert.equal(completeEntries.length, requiredTitles.length, `Publications page must match the public catalog; found ${completeEntries.length}`);
   assert.deepEqual(selectedEntries.map(normalizeText), completeEntries.map(normalizeText));
 });
 

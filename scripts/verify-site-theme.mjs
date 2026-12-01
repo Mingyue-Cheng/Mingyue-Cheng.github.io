@@ -582,8 +582,9 @@ for (const page of pages) {
     assert.equal(styles.filter((style) => style.includes('research-page.css')).length, page === 'research.html' ? 1 : 0);
   });
 
-  test(`${page} uses the shared browser color and retains no former brand-blue accents`, () => {
-    assert.ok(/<meta name="theme-color" content="#003153">/.test(html), 'browser theme must use Prussian blue');
+  test(`${page} uses its intended browser color and retains no former brand-blue accents`, () => {
+    const browserColor = page === 'index.html' ? '#edf3f6' : '#003153';
+    assert.ok(html.includes(`<meta name="theme-color" content="${browserColor}">`));
     assert.equal(html.match(oldBlue)?.[0], undefined, 'old brand-blue accent remains');
   });
 }

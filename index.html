@@ -6,7 +6,7 @@
   <title>Mingyue Cheng | Homepage</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="canonical" href="https://mingyue-cheng.github.io/">
-  <meta name="theme-color" content="#003153">
+  <meta name="theme-color" content="#edf3f6">
   <meta name="google-site-verification" content="kyHylTDUEgzODHrPnUw-S_22ahgQoswvjR1ui-JvdNk" />
   <meta name="description" content="Mingyue Cheng at USTC: LLM-driven reasoning and AI agents for complex tasks in time-series mining and AI for Science.">
   <meta name="keywords" content="Mingyue Cheng, LLMs and Agentic AI, Time Series Mining, Prediction Intelligence, AI for Science, Recommender Systems, USTC">
@@ -89,14 +89,16 @@ body {
 }
 
 /* ===== Sticky Nav ===== */
+.site-header.home-header {
+  background: #edf3f6;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 .site-header {
   position: sticky;
   top: 0;
-  background: rgba(255,255,255,0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid #e3ebef;
-  box-shadow: 0 2px 12px rgba(var(--accent-rgb), 0.025);
   z-index: 100;
   padding: 12px 0;
 }
@@ -222,9 +224,7 @@ body {
 .profile-section {
   padding: 38px 0 42px;
   border-bottom: 1px solid #e3ebef;
-  background:
-    radial-gradient(ellipse at 0 10%, #eaf2f6 0%, transparent 65%),
-    linear-gradient(110deg, #f7fafb 0%, #fff 75%);
+  background: var(--bg);
   text-align: left;
 }
 .profile-wrap {
@@ -1083,7 +1083,7 @@ html[lang="zh-CN"] .footer-title {
   padding: 10px 13px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--bg-alt);
+  background: var(--bg);
   color: inherit;
   font: inherit;
   font-weight: inherit;
@@ -1181,9 +1181,7 @@ html[lang="zh-CN"] .footer-title {
   margin-top: 22px;
   padding: 14px 0 28px;
   border-top: 1px solid var(--border);
-  background:
-    radial-gradient(circle at top left, rgba(var(--accent-rgb), 0.08), transparent 35%),
-    linear-gradient(180deg, #f7fafb 0%, #ffffff 100%);
+  background: var(--bg);
 }
 .footer-shell {
   max-width: var(--max-w);
@@ -1593,7 +1591,7 @@ html[lang="zh-CN"] .footer-title {
 <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
 
 <!-- ===== Navigation ===== -->
-<header class="site-header">
+<header class="site-header home-header">
   <div class="container">
     <div class="nav-inner">
       <a href="index.html#home" class="nav-logo" aria-current="page" data-i18n="nav.logo">Homepage</a>

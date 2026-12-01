@@ -6,10 +6,12 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
 const root = css.match(/:root\s*\{([^}]+)\}/)[1];
 
-test('homepage uses the requested Prussian blue for its accent and browser theme', () => {
+test('homepage keeps its Prussian blue accent and matches the browser bar to the navigation', () => {
   assert.match(root, /--accent:\s*#003153\s*;/i);
   assert.match(root, /--accent-rgb:\s*0,\s*49,\s*83\s*;/);
-  assert.match(html, /<meta name="theme-color" content="#003153">/i);
+  const navColor = css.match(/\.site-header\.home-header\s*\{\s*background:\s*(#[\da-f]{6});/i)[1];
+  assert.equal(navColor, '#edf3f6');
+  assert.ok(html.includes(`<meta name="theme-color" content="${navColor}">`));
 });
 
 test('homepage does not retain the previous royal-blue accents', () => {
@@ -21,12 +23,16 @@ test('back-to-top button follows the shared homepage palette', () => {
   assert.match(css, /#back-to-top:hover\s*\{[^}]*background-color:\s*var\(--accent-dark\)/);
 });
 
-test('muted hero text remains readable on the pale blue gradient', () => {
+test('muted hero text remains readable on the white page surface', () => {
   const luminance = (hex) => hex.slice(1).match(/../g).map((channel) => {
     const value = parseInt(channel, 16) / 255;
     return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
   }).reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
-  const surface = css.match(/radial-gradient\(ellipse at 0 10%, (#[\da-f]{6})/i)[1];
+  assert.match(root, /--bg:\s*#fff\s*;/i);
+  for (const selector of ['profile-section', 'pub-year-toggle', 'site-footer']) {
+    assert.match(css, new RegExp(`\\.${selector}\\s*\\{[^}]*background:\\s*var\\(--bg\\);`));
+  }
+  const surface = '#ffffff';
   for (const name of ['profile-title', 'profile-contact']) {
     const rule = css.match(new RegExp(`\\.${name}\\s*\\{([^}]+)\\}`))[1];
     const color = rule.match(/(?:^|;)\s*color:\s*(#[\da-f]{6})/i)[1];

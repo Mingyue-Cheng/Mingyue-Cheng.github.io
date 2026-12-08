@@ -713,27 +713,17 @@ test('table mining survey shows the ACM CSUR issue and online publication date o
   }
 });
 
-test('ACM CSUR survey is selected on the homepage and filed in the complete 2026 list', () => {
+test('ACM CSUR survey is filed in the 2027 list on both publication surfaces', () => {
   const title = 'A Survey on Table Mining with Large Language Models: Challenges, Advancements and Prospects';
-  const homepageSelected = sectionBetween(
-    indexHtml,
-    '<!-- ===== Selected Publications ===== -->',
-    '<!-- ===== Open Source Projects ===== -->'
-  );
-  const preprints = sectionBetween(
-    publicationsHtml,
-    '<!-- ===== Preprint ===== -->',
-    '<!-- ===== 2027 ===== -->'
-  );
-  const publications2026 = sectionBetween(
-    publicationsHtml,
-    '<!-- ===== 2026 ===== -->',
-    '<!-- ===== 2025 ===== -->'
-  );
+  for (const [name, source] of [['homepage', indexHtml], ['publications page', publicationsHtml]]) {
+    const preprints = sectionBetween(source, '<!-- ===== Preprint ===== -->', '<!-- ===== 2027 ===== -->');
+    const publications2027 = sectionBetween(source, '<!-- ===== 2027 ===== -->', '<!-- ===== 2026 ===== -->');
+    const publications2026 = sectionBetween(source, '<!-- ===== 2026 ===== -->', '<!-- ===== 2025 ===== -->');
 
-  assert.equal(homepageSelected.includes(title), true, 'homepage representative selection');
-  assert.equal(preprints.includes(title), false, 'publications page stale preprint placement');
-  assert.equal(publications2026.includes(title), true, 'publications page 2026 placement');
+    assert.equal(publications2027.includes(title), true, `${name} 2027 placement`);
+    assert.equal(publications2026.includes(title), false, `${name} stale 2026 placement`);
+    assert.equal(preprints.includes(title), false, `${name} stale preprint placement`);
+  }
 });
 
 test('knowledge-oriented RAG survey leads the complete 2026 publication list', () => {

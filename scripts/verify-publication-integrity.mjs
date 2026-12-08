@@ -580,11 +580,10 @@ test('publication title baseline locks the displayed order on both publication s
 
 test('both publication lists group each year by paper type and retain all entries', () => {
   const journalTitles = [
-    ['2027', []],
+    ['2027', ['A Survey on Table Mining with Large Language Models: Challenges, Advancements and Prospects']],
     ['2026', [
       'A Survey on Knowledge-Oriented Retrieval-Augmented Generation',
       'A Comprehensive Survey of Time Series Forecasting: Concepts, Challenges, and Future Directions',
-      'A Survey on Table Mining with Large Language Models: Challenges, Advancements and Prospects',
       'InstructTime++: Time Series Classification with Multimodal Language Modeling via Implicit Feature Enhancement'
     ]],
     ['2025', ['Hierarchical Multimodal LLMs with Semantic Space Alignment for Enhanced Time Series Classification']],
@@ -854,7 +853,8 @@ for (const [page, source] of pages) {
   test(`${page} lists the 2027 SIGKDD, WSDM, and AAAI acceptances`, () => {
     const section = sectionBetween(source, '<!-- ===== 2027 ===== -->', '<!-- ===== 2026 ===== -->');
     assert.match(section, /<h3\b[^>]*\bid="year-2027"/);
-    const entries = publicationEntries(section);
+    const conference = section.match(/<section class="pub-type" data-pub-type="conference">([\s\S]*?)<\/section>/)?.[1] || '';
+    const entries = publicationEntries(conference);
     const geoMindTitle = 'GeoMind: An Agentic Workflow for Lithology Classification with Reasoned Tool Invocation';
     assert.deepEqual(entries.map(publicationTitle), [
       geoMindTitle,

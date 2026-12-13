@@ -253,7 +253,7 @@ for (const lang of ['en', 'zh']) {
       assert.equal(content[key], homeCopy[lang][key], key);
       keyedMarkup(read('projects.html'), 'data-page-i18n', key);
     }
-    for (const key of ['opensource.agentR1', 'opensource.agentWorld', 'opensource.alphaCast', 'opensource.castFsr', 'opensource.adaCast', 'opensource.castMind', 'opensource.castClaw', 'opensource.neoResearch', 'opensource.paperScout', 'opensource.academicSearch', 'datasets.world2ts', 'datasets.castWorld', 'datasets.paperArena', 'datasets.scholarQuest', 'datasets.chemTable', 'datasets.kuaiSearch', 'datasets.hoh']) {
+    for (const key of ['opensource.agentR1', 'opensource.agentWorld', 'opensource.alphaCast', 'opensource.castFsr', 'opensource.adaCast', 'opensource.castClaw', 'opensource.neoResearch', 'opensource.paperScout', 'opensource.academicSearch', 'datasets.world2ts', 'datasets.castWorld', 'datasets.paperArena', 'datasets.scholarQuest', 'datasets.chemTable', 'datasets.kuaiSearch', 'datasets.hoh']) {
       const summary = plain(homeCopy[lang][key]);
       assert.ok(summary.length > 10, key);
       assert.ok(summary.length < plain(content[key]).length, `${key} is summarized only on the homepage`);
@@ -418,7 +418,7 @@ test('complete project and dataset pages use the homepage categories without dro
     assert.deepEqual(values(active(home)), expected);
   }
   const names = [...projects.matchAll(/<div class="os-card-name">([\s\S]*?)<\/div>/g)].map((match) => plain(match[1]));
-  assert.deepEqual(names, ['Agent-R1', 'AgentWorld', 'AlphaCast', 'CastFSR', 'AdaCast', 'CastMind（星思）', 'CastClaw（星辰）', 'CastFactory（炼星坊）', 'NeoResearch', 'PaperScout（科言乐问）', 'Academic Search']);
+  assert.deepEqual(names, ['Agent-R1', 'AgentWorld', 'AlphaCast', 'CastFSR', 'AdaCast', 'CastClaw（星辰）', 'CastFactory（炼星坊）', 'NeoResearch', 'PaperScout（科言乐问）', 'Academic Search']);
   for (const source of [active(home), projects]) {
     const datasetNames = html => [...html.matchAll(/<span class="dataset-name">([^<]+)<\/span>/g)].map(match => match[1]);
     assert.deepEqual(datasetNames(source), ['World2TS', 'CastWorld', 'PaperArena', 'ScholarQuest', 'ChemTable', 'KuaiSearch', 'HoH']);
@@ -432,7 +432,8 @@ test('complete project and dataset pages use the homepage categories without dro
       'https://arxiv.org/abs/2611.15262',
       'https://castworld-bench.github.io/',
       'https://github.com/CastWorld-Bench/CastWorld',
-      'https://github.com/CastWorld-Bench/CastWorld/blob/main/docs/AB_DATA.md'
+      'https://github.com/CastWorld-Bench/CastWorld/blob/main/docs/AB_DATA.md',
+      'https://github.com/CastWorld-Bench/CastWorld/stargazers'
     ].sort());
     const science = source.match(/<section\b[^>]*data-dataset-category="science"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(science, 'Science datasets retain their category');

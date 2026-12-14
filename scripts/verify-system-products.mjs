@@ -42,12 +42,12 @@ function boundElements(html = section, attribute = 'data-i18n') {
     }));
 }
 
-test('Systems Product is a standalone labelled section immediately before Open Source', () => {
+test('Systems Product is a standalone labelled section immediately before Open Foundation Model', () => {
   assert.ok(section, 'Homepage must include the Systems Product module');
   assert.equal((home.match(/id="systems-product"/g) || []).length, 1);
   assert.match(section, /<section class="section systems-products" aria-labelledby="systems-product">/);
   assert.match(section, /<h2 id="systems-product" class="section-heading" data-i18n="systems.heading">Systems Product<\/h2>/);
-  assert.match(home, /<!-- ===== \/Systems Product ===== -->\s*<!-- ===== Open Source Projects ===== -->/);
+  assert.match(home, /<!-- ===== \/Systems Product ===== -->\s*<!-- ===== Open Foundation Model ===== -->/);
 });
 
 test('the two system cards preserve the requested names, order and safe website destinations', () => {

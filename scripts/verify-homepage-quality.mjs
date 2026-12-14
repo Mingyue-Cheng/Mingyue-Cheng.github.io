@@ -379,6 +379,16 @@ test('accepted open-source cards display their venue badges', () => {
     '<div class="os-card-name">Agent-R1</div>',
     '<div class="os-card-desc"'
   );
+  const clawR1Meta = sectionBetween(
+    indexHtml,
+    '<div class="os-card-name">Claw-R1</div>',
+    '<div class="os-card-desc"'
+  );
+  const castClawMeta = sectionBetween(
+    indexHtml,
+    '<div class="os-card-name" data-i18n="opensource.name.castClaw">CastClaw</div>',
+    '<div class="os-card-desc"'
+  );
   const tabClawMeta = sectionBetween(
     projectsHtml,
     '<div class="os-card-name">TabClaw</div>',
@@ -392,9 +402,14 @@ test('accepted open-source cards display their venue badges', () => {
 
   assert.match(
     agentR1Meta,
-    /<span class="os-year">2025\.04<\/span>\s*<span class="os-venue">CIKM 2026<\/span>\s*<a class="os-github" href="https:\/\/github\.com\/AgentR1\/Agent-R1"/
+    /<span class="os-year">2025\.04<\/span>\s*<span class="os-venue">CIKM 2026 Demo Track<\/span>\s*<a class="os-github" href="https:\/\/github\.com\/AgentR1\/Agent-R1"/
   );
   assert.equal(count(agentR1Meta, /CIKM 2026/g), 1);
+  assert.match(agentR1Meta, /href="https:\/\/doi\.org\/10\.1145\/3799682\.3840255"[^>]*>Paper<\/a>/);
+  assert.match(clawR1Meta, /<span class="os-venue">ICDM 2026 Demo Track<\/span>/);
+  assert.match(clawR1Meta, /href="https:\/\/arxiv\.org\/abs\/2606\.09138v2"[^>]*>Paper<\/a>/);
+  assert.match(castClawMeta, /<span class="os-venue">ICDM 2026 Demo Track<\/span>/);
+  assert.match(castClawMeta, /href="https:\/\/arxiv\.org\/abs\/2608\.30976"[^>]*>Paper<\/a>/);
   assert.match(
     tabClawMeta,
     /<span class="os-year">2026\.03<\/span>\s*<span class="os-venue">CIKM 2026<\/span>\s*<a class="os-github" href="https:\/\/github\.com\/ustc-table-mining\/TabClaw"/

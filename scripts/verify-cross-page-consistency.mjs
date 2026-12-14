@@ -253,7 +253,7 @@ for (const lang of ['en', 'zh']) {
       assert.equal(content[key], homeCopy[lang][key], key);
       keyedMarkup(read('projects.html'), 'data-page-i18n', key);
     }
-    for (const key of ['opensource.agentR1', 'opensource.agentWorld', 'opensource.alphaCast', 'opensource.castFsr', 'opensource.adaCast', 'opensource.castClaw', 'opensource.neoResearch', 'opensource.paperScout', 'opensource.academicSearch', 'datasets.world2ts', 'datasets.castWorld', 'datasets.paperArena', 'datasets.scholarQuest', 'datasets.chemTable', 'datasets.kuaiSearch', 'datasets.hoh']) {
+    for (const key of ['opensource.agentR1', 'opensource.agentWorld', 'opensource.alphaCast', 'opensource.castFsr', 'opensource.adaCast', 'opensource.castClaw', 'opensource.neoResearch', 'opensource.scienceStar', 'opensource.paperScout', 'opensource.academicSearch', 'datasets.world2ts', 'datasets.castWorld', 'datasets.paperArena', 'datasets.scholarQuest', 'datasets.chemTable', 'datasets.kuaiSearch', 'datasets.hoh']) {
       const summary = plain(homeCopy[lang][key]);
       assert.ok(summary.length > 10, key);
       assert.ok(summary.length < plain(content[key]).length, `${key} is summarized only on the homepage`);
@@ -418,7 +418,7 @@ test('complete project and dataset pages use the homepage categories without dro
     assert.deepEqual(values(active(home)), expected);
   }
   const names = [...projects.matchAll(/<div class="os-card-name">([\s\S]*?)<\/div>/g)].map((match) => plain(match[1]));
-  assert.deepEqual(names, ['Agent-R1', 'AgentWorld', 'AlphaCast', 'CastFSR', 'AdaCast', 'CastClaw（星辰）', 'CastFactory（炼星坊）', 'NeoResearch', 'PaperScout（科言乐问）', 'Academic Search']);
+  assert.deepEqual(names, ['Agent-R1', 'Claw-R1', 'AlphaCast', 'CastFSR', 'AdaCast', 'CastClaw（星辰）', 'CastFactory（炼星坊）', 'NeoResearch', 'Science-Star', 'PaperScout（科言乐问）', 'Academic Search']);
   for (const source of [active(home), projects]) {
     const datasetNames = html => [...html.matchAll(/<span class="dataset-name">([^<]+)<\/span>/g)].map(match => match[1]);
     assert.deepEqual(datasetNames(source), ['World2TS', 'CastWorld', 'PaperArena', 'ScholarQuest', 'ChemTable', 'KuaiSearch', 'HoH']);
@@ -463,7 +463,7 @@ test('Research updates its own footer while public pages retain shared-asset ver
     const contentVersion = path === 'index.html' ? '20261122-research-alignment' : '20261107-concise';
     assert.ok(html.includes(`site-content.css?v=${contentVersion}`), path);
     if (path !== 'index.html') {
-      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261201-capo-aaai', 'projects.html': '20261119-agentworld', 'publications.html': '20261201-publication-types' };
+      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261201-capo-aaai', 'projects.html': '20261214-claw-r1', 'publications.html': '20261201-publication-types' };
       const version = versions[path] ?? '20261107-concise';
       assert.ok(html.includes(`site-language.js?v=${version}`), path);
     }

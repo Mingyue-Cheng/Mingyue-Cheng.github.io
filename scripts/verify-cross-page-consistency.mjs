@@ -386,9 +386,21 @@ test('science project and dataset fallback headings use their requested labels o
   }
 });
 
-test('academic organization fallback text matches the full service archive translations', () => {
+test('academic organization text and links match on the homepage and service archive', () => {
+  const archive = read('service.html');
   for (const [suffix, expected] of Object.entries(organizationCopy.en)) {
-    assert.equal(plain(keyedMarkup(read('service.html'), 'data-page-i18n', `service.${suffix}`)), expected);
+    const key = `service.${suffix}`;
+    assert.equal(plain(keyedMarkup(home, 'data-i18n', key)), expected);
+    assert.equal(plain(keyedMarkup(archive, 'data-page-i18n', key)), expected);
+    for (const lang of ['en', 'zh']) {
+      assert.equal(homeCopy[lang][key], organizationCopy[lang][suffix]);
+    }
+  }
+  for (const [suffix, href] of [
+    ['ieeeDeal', 'https://cis.taskforce.ieee.org/deal/'],
+    ['ieeeAi4tst', 'https://cis.taskforce.ieee.org/ai4tst/']
+  ]) {
+    assert.ok(home.includes(`<a href="${href}" target="_blank" rel="noopener" data-i18n="service.${suffix}">`));
   }
 });
 

@@ -515,13 +515,14 @@ test('service archive preserves the full conference order', () => {
   assert.deepEqual(order, serviceOrder);
 });
 
-test('new ICDM and EMNLP service entries do not invent reviewing years', () => {
+test('ICDM, EMNLP and DASFAA service entries list the confirmed PC years', () => {
   const servicePc = sectionBetween(serviceHtml, '<!-- Program Committee -->', '<!-- Journal Reviewer -->');
-  for (const [abbr, fullName] of [
-    ['ICDM', 'IEEE International Conference on Data Mining'],
-    ['EMNLP', 'Conference on Empirical Methods in Natural Language Processing']
+  for (const [abbr, years, fullName] of [
+    ['ICDM', '2026', 'IEEE International Conference on Data Mining'],
+    ['EMNLP', '2026', 'Conference on Empirical Methods in Natural Language Processing'],
+    ['DASFAA', '2024, 2025, 2026, 2027', 'Database Systems for Advanced Applications']
   ]) {
-    assert.ok(servicePc.includes(`<span class="venue-abbr">${abbr}</span>\n          </div>\n          <div class="venue-years"></div>\n          <div class="venue-name">${fullName}</div>`));
+    assert.ok(servicePc.includes(`<span class="venue-abbr">${abbr}</span>\n          </div>\n          <div class="venue-years">${years}</div>\n          <div class="venue-name">${fullName}</div>`));
   }
 });
 
@@ -534,6 +535,7 @@ test('service subpage groups IEEE, CCF and CIPS in a separate academic organizat
   assert.match(organizations, /class="section-heading" data-page-i18n="service.organizations">Academic Organization Service<\/h2>/);
   assert.deepEqual([...organizations.matchAll(/class="venue-abbr">([^<]+)<\/span>/g)].map((match) => match[1]), ['IEEE DEAL', 'IEEE TF', 'CCF', 'CIPS']);
   assert.deepEqual([...organizations.matchAll(/data-page-i18n="service\.(ieeeDeal|ieeeAi4tst|ccfAipr|cipsIr)"/g)].map((match) => match[1]), ['ieeeDeal', 'ieeeAi4tst', 'ccfAipr', 'cipsIr']);
+  assert.match(organizations, /href="https:\/\/cis\.taskforce\.ieee\.org\/deal\/"[^>]*data-page-i18n="service.ieeeDeal"/);
   assert.match(organizations, /href="https:\/\/cis\.taskforce\.ieee\.org\/ai4tst\/"[^>]*data-page-i18n="service.ieeeAi4tst"/);
   assert.doesNotMatch(organizations, /class="venue-years"/, 'no appointment dates were supplied');
 });
@@ -985,7 +987,7 @@ test('homepage separates four service summaries from four bilingual academic act
   const rows = [...service.matchAll(/<li data-i18n="service\.summary\.([^"]+)">([\s\S]*?)<\/li>/g)];
   assert.deepEqual(rows.map(match => match[1]), ['ac', 'spc', 'pc', 'review']);
   const dictionary = JSON.parse(indexHtml.match(/const i18n = (\{[\s\S]*?\n\});\n\nlet currentLang/)[1]);
-  const facts = { ac: ['WWW', 'ICML', 'ICLR', '2027'], spc: ['IJCAI', '2026'], pc: ['KDD', 'WWW', 'NeurIPS', 'ACL'], review: ['TKDE', 'TPAMI', 'TNNLS', 'TMLR'] };
+  const facts = { ac: ['WWW', 'ICML', 'ICLR', '2027'], spc: ['IJCAI', '2026'], pc: ['ICDM 2026', 'EMNLP 2026', 'DASFAA 2026–2027', 'KDD', 'WWW', 'NeurIPS', 'ACL'], review: ['TKDE', 'TPAMI', 'TNNLS', 'TMLR'] };
   for (const [, key, markup] of rows) {
     assert.equal(markup, dictionary.en[`service.summary.${key}`]);
     for (const lang of ['en', 'zh']) for (const fact of facts[key]) assert.ok(dictionary[lang][`service.summary.${key}`].includes(fact), `${lang}/${key}/${fact}`);

@@ -561,7 +561,7 @@ test('in-memory conflict fixtures expose one arXiv ID mapped to different titles
 });
 
 test('publication title baseline locks the displayed order on both publication surfaces', () => {
-  assert.equal(titleBaseline.publications.length, 77, 'fixture must intentionally list 77 visible publications');
+  assert.equal(titleBaseline.publications.length, 78, 'fixture must intentionally list 78 visible publications');
   assert.deepEqual(
     publicationRecords(publicationsHtml, 'publications.html').map((record) => record.title),
     titleBaseline.publications
@@ -850,23 +850,29 @@ test('year and list fragments reveal collapsed publications on load and hash cha
 });
 
 for (const [page, source] of pages) {
-  test(`${page} lists the 2027 SIGKDD, WSDM, and AAAI acceptances`, () => {
+  test(`${page} lists the 2027 SIGKDD, WSDM, AAAI, and ICLR acceptances`, () => {
     const section = sectionBetween(source, '<!-- ===== 2027 ===== -->', '<!-- ===== 2026 ===== -->');
     assert.match(section, /<h3\b[^>]*\bid="year-2027"/);
     const conference = section.match(/<section class="pub-type" data-pub-type="conference">([\s\S]*?)<\/section>/)?.[1] || '';
     const entries = publicationEntries(conference);
     const geoMindTitle = 'GeoMind: An Agentic Workflow for Lithology Classification with Reasoned Tool Invocation';
+    const scholarQuestTitle = 'ScholarQuest: A Taxonomy-Guided Benchmark for Agentic Academic Paper Search in Open Literature Environments';
     assert.deepEqual(entries.map(publicationTitle), [
       geoMindTitle,
       'One Forecast, One World: Adaptive Evidence Reasoning for Context-Aware Time Series Forecasting',
       'PaperArena: An Evaluation Benchmark for Tool-Augmented Agentic Reasoning on Scientific Literature',
       'SheetCompass: Hierarchical Relation Graphs for Agentic Spreadsheet Reasoning',
-      'CAPO: Critic-Guided Action-Aligned Policy Optimization for Advancing LLM Agent Capabilities'
+      'CAPO: Critic-Guided Action-Aligned Policy Optimization for Advancing LLM Agent Capabilities',
+      scholarQuestTitle
     ]);
     for (const entry of entries) {
       assert.match(textFromHtml(entry), /accepted/i);
       assert.doesNotMatch(textFromHtml(entry), /preprint|under review/i);
     }
+    const scholarQuest = entries.at(-1);
+    assert.equal(textFromHtml(scholarQuest).split(scholarQuestTitle)[0].trim(), 'Tingyue Pan, Mingyue Cheng*, Daoyu Wang, Yitong Zhou, Jie Ouyang, Qi Liu,');
+    assert.match(scholarQuest, /<em>ICLR 2027 Accepted<\/em>/);
+    assert.match(scholarQuest, /href="https:\/\/arxiv\.org\/abs\/2606\.20235"[^>]*>arXiv version<\/a>/);
     const geoMind = entries[0];
     assert.equal(textFromHtml(geoMind).split(geoMindTitle)[0].trim(), 'Mingyue Cheng, Yitong Zhou, Jiahao Wang, Qingyang Mao, Qi Liu*,');
     assert.equal(attributeValue(geoMind.match(/^<li\b[^>]*>/)[0], 'data-tags'), 'agent llm ai4science reasoning');

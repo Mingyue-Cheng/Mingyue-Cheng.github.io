@@ -70,7 +70,13 @@ function keyedMarkup(html, attribute, key) {
 }
 
 for (const lang of ['en', 'zh']) {
-  test(`${lang}: CAPO, GeoMind, and WSDM announcements match the homepage and the News page`, () => {
+  test(`${lang}: conference acceptances match the homepage and the News page`, () => {
+    const scholarQuestKey = 'news.scholarQuestIclr2027';
+    const scholarQuest = homeCopy[lang][scholarQuestKey];
+    assert.equal(sharedCopy[lang].pages['news.html'].content[scholarQuestKey], scholarQuest);
+    assert.equal(keyedMarkup(home, 'data-i18n', scholarQuestKey), homeCopy.en[scholarQuestKey]);
+    assert.equal(keyedMarkup(read('news.html'), 'data-page-i18n', scholarQuestKey), homeCopy.en[scholarQuestKey]);
+    assert.match(plain(scholarQuest), lang === 'en' ? /\[Dec\. 2026\].*ScholarQuest.*accepted to ICLR 2027/ : /\[2026 年 12 月\].*ScholarQuest.*ICLR 2027 录用/);
     const capoKey = 'news.capoAaai2027';
     const capo = homeCopy[lang][capoKey];
     assert.equal(sharedCopy[lang].pages['news.html'].content[capoKey], capo);
@@ -475,7 +481,7 @@ test('Research updates its own footer while public pages retain shared-asset ver
     const contentVersion = path === 'index.html' ? '20261122-research-alignment' : '20261107-concise';
     assert.ok(html.includes(`site-content.css?v=${contentVersion}`), path);
     if (path !== 'index.html') {
-      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261201-capo-aaai', 'projects.html': '20261214-claw-r1', 'publications.html': '20261201-publication-types' };
+      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261217-scholarquest-iclr', 'projects.html': '20261214-claw-r1', 'publications.html': '20261201-publication-types' };
       const version = versions[path] ?? '20261107-concise';
       assert.ok(html.includes(`site-language.js?v=${version}`), path);
     }

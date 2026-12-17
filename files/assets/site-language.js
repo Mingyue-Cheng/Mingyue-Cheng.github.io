@@ -55,6 +55,7 @@
           title: 'News & Updates',
           subtitle: 'Latest news from USTC AGI Research Group.',
           content: {
+            "news.scholarQuestIclr2027": "<strong>[Dec. 2026]</strong> Our paper <strong>ScholarQuest</strong> has been accepted to <strong>ICLR 2027</strong>!",
             "news.capoAaai2027": "<strong>[Dec. 2026]</strong> Our paper <strong>CAPO</strong> has been accepted to <strong>AAAI 2027</strong>!",
             "news.geomindKdd2027": "<strong>[Nov. 2026]</strong> 🎉 Congratulations on our paper <strong>GeoMind</strong> being accepted to the <strong>ACM SIGKDD 2027 Research Track (August Cycle)</strong>!",
             "news.wsdm2027Papers": "<strong>[Nov. 2026]</strong> 🎉 Congratulations on our papers <strong>AdaCast</strong>, <strong>PaperArena</strong>, and <strong>SheetCompass</strong> being accepted to <strong>ACM WSDM 2027</strong>!",
@@ -315,6 +316,7 @@
           title: '最新动态',
           subtitle: 'USTC AGI Research Group 的最新动态。',
           content: {
+            "news.scholarQuestIclr2027": "<strong>[2026 年 12 月]</strong> 我们的论文 <strong>ScholarQuest</strong> 已被 <strong>ICLR 2027</strong> 录用！",
             "news.capoAaai2027": "<strong>[2026 年 12 月]</strong> 我们的论文 <strong>CAPO</strong> 已被 <strong>AAAI 2027</strong> 录用！",
             "news.geomindKdd2027": "<strong>[2026 年 11 月]</strong> 🎉 祝贺我们的论文 <strong>GeoMind</strong> 被 <strong>ACM SIGKDD 2027 研究轨（8 月轮次）</strong> 录用！",
             "news.wsdm2027Papers": "<strong>[2026 年 11 月]</strong> 🎉 祝贺我们的论文 <strong>AdaCast</strong>、<strong>PaperArena</strong> 和 <strong>SheetCompass</strong> 被 <strong>ACM WSDM 2027</strong> 录用！",

@@ -158,24 +158,18 @@ for (const lang of ['en', 'zh']) {
     assert.doesNotMatch(research, /Research collections:|href="https:\/\/(?:agentr1|ustc-time-series|ustcagi-sci)\.github\.io\/"/);
   });
 
-  test(`${lang}: homepage direction cards retain their identities and introduction states cognitive intelligence`, () => {
-    const homeScience = plain(homeCopy[lang]['research.science']);
-    assert.equal(homeScience.includes('SciToken'), false);
-    assert.equal(homeScience.includes('SciTime'), false);
-
-    const homeTimeseries = plain(homeCopy[lang]['research.timeseries']);
-    assert.equal(homeTimeseries.includes('SciTime'), false);
-    assert.equal(homeTimeseries.includes('SciToken'), false);
-    const intro = plain(homeCopy[lang]['research.intro']);
-    assert.match(intro, lang === 'en' ? /cognitive intelligence/ : /认知智能/);
-    assert.match(intro, lang === 'en' ? /scientific literature,? and tools/ : /科技文献与科学工具/);
+  test(`${lang}: homepage describes both autonomous learning and harness engineering`, () => {
+    const learning = plain(homeCopy[lang]['research.autonomousLearning']);
+    assert.match(learning, lang === 'en' ? /^Autonomous Learning.*capability diagnosis.*autonomous data synthesis.*Agentic RL/ : /^大模型自主学习.*模型能力诊断.*数据自主合成.*Agentic RL/);
+    const harness = plain(homeCopy[lang]['research.harnessEngineering']);
+    assert.match(harness, lang === 'en' ? /^Harness Engineering.*experiential memory.*world modeling.*tool orchestration.*continual agent evolution/ : /^智能体基础设施构建.*经验记忆.*世界模型.*工具编排.*持续进化机制/);
   });
 
-  test(`${lang}: homepage Scientific Knowledge Mining keeps a concise literature focus`, () => {
-    const body = plain(homeCopy[lang]['research.science']);
-    assert.match(body, lang === 'en' ? /^Scientific Knowledge Mining: I study how to retrieve scientific literature/ : /^科学知识挖掘：以科技文献为研究对象/);
-    assert.match(body, lang === 'en' ? /extract knowledge|reason across papers/i : /知识抽取|推理/);
-    assert.ok(body.length < (lang === 'en' ? 400 : 180), 'Homepage direction is a summary');
+  test(`${lang}: homepage describes temporal intelligence and AI for Science`, () => {
+    const temporal = plain(homeCopy[lang]['research.temporalIntelligence']);
+    assert.match(temporal, lang === 'en' ? /^Temporal Intelligence.*context-aware.*forecasting.*temporal world models/i : /^时序智能.*情境感知.*预测.*时序世界模型/);
+    const science = plain(homeCopy[lang]['research.aiForScience']);
+    assert.match(science, lang === 'en' ? /^AI for Science.*scientific data and literature mining.*autonomous scientific discovery/i : /^科学智能.*科学数据与科技文献挖掘.*自主科学发现/);
   });
 
   test(`${lang}: science project and dataset headings use their requested labels on both pages`, () => {
@@ -207,7 +201,7 @@ for (const lang of ['en', 'zh']) {
 
   test(`${lang}: homepage introduction remains concise and distinct from the full Research page`, () => {
     const intro = plain(homeCopy[lang]['research.intro']);
-    assert.match(intro, lang === 'en' ? /cognitive intelligence/i : /认知智能/);
+    assert.match(intro, lang === 'en' ? /contextual cognition as a foundation for LLM capability enhancement/ : /以情境认知为核心学术思想，聚焦大模型能力增强/);
     assert.ok(intro.length < (lang === 'en' ? 450 : 200));
     assert.equal(plain(keyedMarkup(home, 'data-i18n', 'research.intro')), plain(homeCopy.en['research.intro']));
   });
@@ -216,12 +210,6 @@ for (const lang of ['en', 'zh']) {
     const research = sharedCopy[lang].pages['research.html'];
     const hrefs = (html) => [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(hrefs(research.join), hrefs(homeCopy[lang]['research.join']));
-    for (const key of ['agent', 'timeseries', 'science']) {
-      assert.equal(typeof homeCopy[lang][`research.${key}`], 'string');
-    }
-    assert.equal(plain(homeCopy[lang]['research.applications']), lang === 'en'
-      ? 'Application Areas: Prediction Intelligence (time series forecasting for decision support and user behavior prediction for personalized recommendations), AI for AI (enhancing LLM capabilities and continual agent evolution), and AI for Science (autonomous scientific research and AI for chemistry).'
-      : '应用方向：预测智能（面向智能决策的时序预测、面向个性化推荐的用户行为预测）、AI for AI（大模型能力增强与智能体持续进化）、AI for Science（自主科研与化学智能）。');
     const researchDirections = ['forecasting', 'ai', 'science'].map((prefix) => plain(research.scenarios[`${prefix}Title`]));
     for (const [index, phrase] of ['Prediction Intelligence', 'AI for AI', 'AI for Science'].entries()) assert.ok(researchDirections[index].includes(phrase), phrase);
     assert.equal(research.scenarios.applicationsSummary, undefined);
@@ -331,9 +319,10 @@ test('homepage language switching preserves the requested project labels and dis
   }
 });
 
-test('homepage Scientific Knowledge Mining and Research directions match their own English runtime translations', () => {
-  const homepageDirection = keyedMarkup(home, 'data-i18n', 'research.science');
-  assert.equal(homepageDirection, homeCopy.en['research.science']);
+test('homepage research group headings and Research page directions match their English runtime translations', () => {
+  for (const key of ['research.directionsHeading', 'research.domainsHeading']) {
+    assert.equal(keyedMarkup(home, 'data-i18n', key), homeCopy.en[key]);
+  }
   const research = read('research.html');
   for (const prefix of ['forecasting', 'ai', 'science']) {
     for (const suffix of ['Title', 'Body', 'Role']) {

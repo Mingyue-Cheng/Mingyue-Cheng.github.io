@@ -469,7 +469,7 @@ test('homepage translatePage applies surviving content and accessible-name trans
   assert.equal(document.documentElement.lang, 'zh-CN');
   assert.equal(profileTitle.innerHTML, '博士 &nbsp;·&nbsp; 副研究员');
   assert.equal(researchIntro.innerHTML, dictionaryContext.dictionary.zh['research.intro']);
-  for (const keyword of ['认知智能', '大模型智能体与自主学习', '时序数据', '科技文献与科学工具']) {
+  for (const keyword of ['情境认知', '大模型能力增强', '情境与模型响应', '推理、交互与自主学习']) {
     assert.ok(researchIntro.innerHTML.includes(keyword));
   }
   assert.equal(profileHome.attributes.get('aria-label'), '程明月 — 主页');

@@ -402,16 +402,16 @@ test('shared stylesheet implements the approved visual and responsive contract',
   assert.doesNotMatch(scenarioCss, /\.scenario-card-list\b/);
 });
 
-test('homepage application areas use one bilingual paragraph in the requested order', () => {
+test('homepage presents one bilingual long-term research vision', () => {
   const researchArea = sectionBetween(indexHtml, '<!-- ===== Research Interests ===== -->', '<!-- ===== Latest News ===== -->');
   assert.doesNotMatch(researchArea, /<article class="scenario-card/);
-  const paragraphs = [...researchArea.matchAll(/<p\b[^>]*data-i18n="research\.applications"[^>]*>([\s\S]*?)<\/p>/g)];
-  assert.equal(paragraphs.length, 1, 'Application areas need one translatable paragraph');
-  assert.match(paragraphs[0][0], /class="research-applications"/);
-  const expectedEnglish = '<strong>Application Areas:</strong> Prediction Intelligence (time series forecasting for decision support and user behavior prediction for personalized recommendations), AI for AI (enhancing LLM capabilities and continual agent evolution), and AI for Science (autonomous scientific research and AI for chemistry).';
-  const expectedChinese = '<strong>应用方向：</strong>预测智能（面向智能决策的时序预测、面向个性化推荐的用户行为预测）、AI for AI（大模型能力增强与智能体持续进化）、AI for Science（自主科研与化学智能）。';
+  const paragraphs = [...researchArea.matchAll(/<p\b[^>]*data-i18n="research\.vision"[^>]*>([\s\S]*?)<\/p>/g)];
+  assert.equal(paragraphs.length, 1, 'Research vision needs one translatable paragraph');
+  assert.match(paragraphs[0][0], /class="research-vision"/);
+  const expectedEnglish = 'My long-term vision is to develop <strong>context-aware, self-improving intelligent systems</strong> that advance real-world decision-making and scientific discovery.';
+  const expectedChinese = '长期研究愿景是构建<strong>具备情境认知与自主进化能力的智能系统</strong>，服务于复杂现实问题求解与科学发现。';
   assert.equal(paragraphs[0][1], expectedEnglish);
-  assert.deepEqual(decodedTranslationEntries('research.applications'), [expectedEnglish, expectedChinese]);
+  assert.deepEqual(decodedTranslationEntries('research.vision'), [expectedEnglish, expectedChinese]);
 });
 
 
@@ -426,17 +426,26 @@ test('homepage application areas use one bilingual paragraph in the requested or
 
 
 
-test('homepage keeps three concise primary directions without collection links', () => {
+test('homepage groups two research directions and two domains under their respective headings', () => {
   const section = sectionBetween(indexHtml, '<!-- ===== Research Interests ===== -->', '<!-- ===== Latest News ===== -->');
-  const directions = [...section.matchAll(/<li\b(?![^>]*\bhidden\b)[^>]*data-i18n="research\.(agent|timeseries|science)"[^>]*>([\s\S]*?)<\/li>/g)];
-  assert.deepEqual(directions.map(match => match[1]), ['agent', 'timeseries', 'science']);
-  for (const [, key, markup] of directions) {
-    const [en, zh] = decodedTranslationEntries(`research.${key}`);
-    assert.equal(markup, en);
-    assert.ok(visibleText(en).length < 450, key);
-    assert.ok(visibleText(zh).length < 200, key);
+  const groups = [...section.matchAll(/<ul\b[^>]*aria-labelledby="([^"]+)"[^>]*>([\s\S]*?)<\/ul>/g)];
+  assert.deepEqual(groups.map(match => match[1]), ['research-directions-heading', 'research-domains-heading']);
+  const expectedKeys = [
+    ['autonomousLearning', 'harnessEngineering'],
+    ['temporalIntelligence', 'aiForScience']
+  ];
+  for (const [index, [, headingId, list]] of groups.entries()) {
+    assert.ok(section.includes(`id="${headingId}"`));
+    const items = [...list.matchAll(/<li\b(?![^>]*\bhidden\b)[^>]*data-i18n="research\.([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+    assert.deepEqual(items.map(match => match[1]), expectedKeys[index]);
+    for (const [, key, markup] of items) {
+      const [en, zh] = decodedTranslationEntries(`research.${key}`);
+      assert.equal(markup, en);
+      assert.ok(visibleText(en).length < 450, key);
+      assert.ok(visibleText(zh).length < 200, key);
+    }
   }
-  assert.doesNotMatch(section, /data-i18n="research\.collections"|primary-direction--prediction/);
+  assert.doesNotMatch(section, /data-i18n="research\.(collections|applications)"/);
 });
 
 test('research foundations use three responsive columns and directions remain in canonical vertical order', () => {

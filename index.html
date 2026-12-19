@@ -452,6 +452,14 @@ body {
 .research-section .research-note {
   text-align: justify;
 }
+.research-section .research-group-heading {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.research-section .research-group-heading + .primary-directions {
+  margin-top: 6px;
+}
 .research-list {
   list-style: none;
   display: grid;
@@ -1668,13 +1676,18 @@ html[lang="zh-CN"] .footer-title {
 <div class="section research-section">
   <div class="container">
     <h2 id="Research" class="section-heading" data-i18n="research.heading">Research Interests</h2>
-    <p data-i18n="research.intro">My research focuses on <strong>cognitive intelligence</strong>, with <strong>LLM agents and autonomous learning</strong> as general mechanisms and <strong>time series, scientific literature, and tools</strong> as core research objects. I study how intelligent systems reason, interact, and improve through experience.</p>
-    <ul class="research-list primary-directions">
-      <li class="primary-direction primary-direction--agent" data-i18n="research.agent"><span class="research-label"><strong>LLMs and Agentic AI:</strong></span> Autonomous learning in LLMs through agentic reinforcement learning (Agentic RL), continual agent evolution through harness engineering (including experience memory and world models), and domain-specific applications. I also study how agents turn context into action (Context2Action) and analyze the mechanisms behind their behavior.</li>
-      <li class="primary-direction primary-direction--timeseries" data-i18n="research.timeseries"><span class="research-label"><strong>Sequence Data Mining:</strong></span> LLM-driven, context-aware analysis and forecasting of time series recorded from dynamical systems and sequences from scientific observations. My work covers multimodal semantic understanding, slow-thinking deliberative reasoning, counterfactual simulation and imagination of future trends, and autonomous agent interaction. Applications include decision support in power and energy systems and the natural sciences.</li>
-      <li class="primary-direction primary-direction--science" data-i18n="research.science"><span class="research-label"><strong>Scientific Knowledge Mining:</strong></span> I study how to retrieve scientific literature, understand multimodal documents, extract knowledge, and use evidence to reason across papers.</li>
+    <p data-i18n="research.intro">My research centers on <strong>contextual cognition as a foundation for LLM capability enhancement</strong>. I investigate the mechanisms underlying context-dependent model responses and translate these insights into methods that enable LLMs to reason, act, and learn more effectively.</p>
+    <h3 class="research-group-heading" id="research-directions-heading" data-i18n="research.directionsHeading">Complementary Research Directions</h3>
+    <ul class="research-list primary-directions" aria-labelledby="research-directions-heading">
+      <li data-i18n="research.autonomousLearning"><span class="research-label"><strong>Autonomous Learning</strong></span> — Strengthening the intrinsic capabilities of LLMs through capability diagnosis, experience-driven learning, autonomous data synthesis, and agentic reinforcement learning (Agentic RL).</li>
+      <li data-i18n="research.harnessEngineering"><span class="research-label"><strong>Harness Engineering</strong></span> — Advancing the system-level capabilities of LLM agents through experiential memory, world modeling, tool orchestration, and continual agent evolution.</li>
     </ul>
-    <p class="research-applications" data-i18n="research.applications"><strong>Application Areas:</strong> Prediction Intelligence (time series forecasting for decision support and user behavior prediction for personalized recommendations), AI for AI (enhancing LLM capabilities and continual agent evolution), and AI for Science (autonomous scientific research and AI for chemistry).</p>
+    <h3 class="research-group-heading" id="research-domains-heading" data-i18n="research.domainsHeading">Key Research Domains</h3>
+    <ul class="research-list primary-directions" aria-labelledby="research-domains-heading">
+      <li data-i18n="research.temporalIntelligence"><span class="research-label"><strong>Temporal Intelligence</strong></span> — Context-aware temporal modeling, reasoning, forecasting, and temporal world models.</li>
+      <li data-i18n="research.aiForScience"><span class="research-label"><strong>AI for Science</strong></span> — Scientific data and literature mining, scientific reasoning, and autonomous scientific discovery.</li>
+    </ul>
+    <p class="research-vision" data-i18n="research.vision">My long-term vision is to develop <strong>context-aware, self-improving intelligent systems</strong> that advance real-world decision-making and scientific discovery.</p>
     <a class="section-more" href="research.html" data-i18n="research.more">Research overview &amp; representative work →</a>
     <p class="research-contact" id="join-collaborate" data-i18n="research.join">For research opportunities and collaboration, visit the <a href="https://ustcagi.github.io/" target="_blank" rel="noopener">USTC-AGI Group</a> or <a href="mailto:mycheng@ustc.edu.cn">email me</a>.</p>
   </div>
@@ -2628,10 +2641,14 @@ const i18n = {
     "bio.heading": "Biography",
     "bio.body": "I am an Associate Researcher at the <a href=\"https://cs.ustc.edu.cn/\" target=\"_blank\" rel=\"noopener\">School of Computer Science and Technology</a>, <a href=\"https://www.ustc.edu.cn/\" target=\"_blank\" rel=\"noopener\">University of Science and Technology of China (USTC)</a>, affiliated with the <a href=\"https://cogskl.iflytek.com/\" target=\"_blank\" rel=\"noopener\">State Key Laboratory of Cognitive Intelligence</a>. I received my Ph.D. in Computer Science and Technology from USTC in 2023, supervised by <a href=\"http://staff.ustc.edu.cn/~qiliuql/\" target=\"_blank\" rel=\"noopener\">Prof. Qi Liu</a>. My research is conducted in collaboration with <a href=\"http://staff.ustc.edu.cn/~cheneh/\" target=\"_blank\" rel=\"noopener\">Prof. Enhong Chen</a> and Prof. Qi Liu.",
     "research.heading": "Research Interests",
-    "research.intro": "My research focuses on <strong>cognitive intelligence</strong>, with <strong>LLM agents and autonomous learning</strong> as general mechanisms and <strong>time series, scientific literature, and tools</strong> as core research objects. I study how intelligent systems reason, interact, and improve through experience.",
-    "research.agent": "<span class=\"research-label\"><strong>LLMs and Agentic AI:</strong></span> Autonomous learning in LLMs through agentic reinforcement learning (Agentic RL), continual agent evolution through harness engineering (including experience memory and world models), and domain-specific applications. I also study how agents turn context into action (Context2Action) and analyze the mechanisms behind their behavior.",
-    "research.timeseries": "<span class=\"research-label\"><strong>Sequence Data Mining:</strong></span> LLM-driven, context-aware analysis and forecasting of time series recorded from dynamical systems and sequences from scientific observations. My work covers multimodal semantic understanding, slow-thinking deliberative reasoning, counterfactual simulation and imagination of future trends, and autonomous agent interaction. Applications include decision support in power and energy systems and the natural sciences.",
-    "research.science": "<span class=\"research-label\"><strong>Scientific Knowledge Mining:</strong></span> I study how to retrieve scientific literature, understand multimodal documents, extract knowledge, and use evidence to reason across papers.",
+    "research.intro": "My research centers on <strong>contextual cognition as a foundation for LLM capability enhancement</strong>. I investigate the mechanisms underlying context-dependent model responses and translate these insights into methods that enable LLMs to reason, act, and learn more effectively.",
+    "research.directionsHeading": "Complementary Research Directions",
+    "research.autonomousLearning": "<span class=\"research-label\"><strong>Autonomous Learning</strong></span> — Strengthening the intrinsic capabilities of LLMs through capability diagnosis, experience-driven learning, autonomous data synthesis, and agentic reinforcement learning (Agentic RL).",
+    "research.harnessEngineering": "<span class=\"research-label\"><strong>Harness Engineering</strong></span> — Advancing the system-level capabilities of LLM agents through experiential memory, world modeling, tool orchestration, and continual agent evolution.",
+    "research.domainsHeading": "Key Research Domains",
+    "research.temporalIntelligence": "<span class=\"research-label\"><strong>Temporal Intelligence</strong></span> — Context-aware temporal modeling, reasoning, forecasting, and temporal world models.",
+    "research.aiForScience": "<span class=\"research-label\"><strong>AI for Science</strong></span> — Scientific data and literature mining, scientific reasoning, and autonomous scientific discovery.",
+    "research.vision": "My long-term vision is to develop <strong>context-aware, self-improving intelligent systems</strong> that advance real-world decision-making and scientific discovery.",
     "research.join": "For research opportunities and collaboration, visit the <a href=\"https://ustcagi.github.io/\" target=\"_blank\" rel=\"noopener\">USTC-AGI Group</a> or <a href=\"mailto:mycheng@ustc.edu.cn\">email me</a>.",
     "news.heading": "Latest News",
     "news.scholarQuestIclr2027": "<strong>[Dec. 2026]</strong> Our paper <strong>ScholarQuest</strong> has been accepted to <strong>ICLR 2027</strong>!",
@@ -2782,7 +2799,6 @@ const i18n = {
     "grant.completed": "Period ended",
     "grant.industrial": "Industry Support",
     "grant.industrySupport": "Research partially supported by industrial grants from iFLYTEK, Huawei, Tencent, and Kuaishou.",
-    "research.applications": "<strong>Application Areas:</strong> Prediction Intelligence (time series forecasting for decision support and user behavior prediction for personalized recommendations), AI for AI (enhancing LLM capabilities and continual agent evolution), and AI for Science (autonomous scientific research and AI for chemistry).",
     "research.more": "Research overview &amp; representative work →",
     "opensource.more": "All projects &amp; technical details →",
     "datasets.more": "All benchmarks &amp; datasets →",
@@ -2829,10 +2845,14 @@ const i18n = {
     "bio.heading": "个人简介",
     "bio.body": "我现任<a href=\"https://www.ustc.edu.cn/\" target=\"_blank\" rel=\"noopener\">中国科学技术大学</a><a href=\"https://cs.ustc.edu.cn/\" target=\"_blank\" rel=\"noopener\">计算机科学与技术学院</a>副研究员，依托<a href=\"https://cogskl.iflytek.com/\" target=\"_blank\" rel=\"noopener\">认知智能全国重点实验室</a>开展研究。2023 年获得中国科学技术大学计算机科学与技术博士学位，导师为<a href=\"http://staff.ustc.edu.cn/~qiliuql/\" target=\"_blank\" rel=\"noopener\">刘淇教授</a>，并与<a href=\"http://staff.ustc.edu.cn/~cheneh/\" target=\"_blank\" rel=\"noopener\">陈恩红教授</a>和刘淇教授合作开展研究。",
     "research.heading": "研究兴趣",
-    "research.intro": "我的研究面向<strong>认知智能</strong>，以<strong>大模型智能体与自主学习</strong>为通用机制，以<strong>时序数据、科技文献与科学工具</strong>为核心研究对象，探索智能系统的推理、交互与持续学习方法。",
-    "research.agent": "<span class=\"research-label\"><strong>大语言模型与智能体 AI：</strong></span>研究大模型自主学习（Agentic RL）、智能体持续进化（Harness Engineering，涵盖经验记忆与世界模型）及其领域应用。同时开展智能体机制研究，关注从情境到行动的决策过程（Context2Action）和智能体行为分析。",
-    "research.timeseries": "<span class=\"research-label\"><strong>序列数据挖掘：</strong></span>关注动态系统观测时序与科学观测序列，研究大模型驱动的情境感知分析与预测方法。研究涵盖多模态语义理解、慢思考认知推理、反事实未来推演与智能体自主交互。重点探索这些方法在电力能源、自然科学等领域的智能决策支持应用。",
-    "research.science": "<span class=\"research-label\"><strong>科学知识挖掘：</strong></span>以科技文献为研究对象，探索文献检索、多模态文档理解、知识抽取与基于证据的跨文献推理方法。",
+    "research.intro": "我的研究以<strong>情境认知</strong>为核心学术思想，聚焦<strong>大模型能力增强</strong>，致力于揭示情境与模型响应之间的内在关联机制，并以此为基础探索新的学习与认知方法，提升大模型的推理、交互与自主学习能力。",
+    "research.directionsHeading": "互补技术路径",
+    "research.autonomousLearning": "<span class=\"research-label\"><strong>大模型自主学习</strong></span>——通过模型能力诊断、经验驱动学习、数据自主合成与智能体强化学习（Agentic RL），增强大模型的内在能力。",
+    "research.harnessEngineering": "<span class=\"research-label\"><strong>智能体基础设施构建（Harness Engineering）</strong></span>——通过经验记忆、世界模型、工具编排与持续进化机制，增强大模型智能体的系统能力。",
+    "research.domainsHeading": "重点研究领域",
+    "research.temporalIntelligence": "<span class=\"research-label\"><strong>时序智能</strong></span>——情境感知的时序数据建模、认知推理、预测与时序世界模型。",
+    "research.aiForScience": "<span class=\"research-label\"><strong>科学智能</strong></span>——科学数据与科技文献挖掘、科学推理及自主科学发现。",
+    "research.vision": "长期研究愿景是构建<strong>具备情境认知与自主进化能力的智能系统</strong>，服务于复杂现实问题求解与科学发现。",
     "research.join": "欢迎访问 <a href=\"https://ustcagi.github.io/\" target=\"_blank\" rel=\"noopener\">USTC-AGI Group</a> 了解研究机会，或<a href=\"mailto:mycheng@ustc.edu.cn\">邮件联系</a>开展合作。",
     "news.heading": "最新动态",
     "news.scholarQuestIclr2027": "<strong>[2026 年 12 月]</strong> 我们的论文 <strong>ScholarQuest</strong> 已被 <strong>ICLR 2027</strong> 录用！",
@@ -2983,7 +3003,6 @@ const i18n = {
     "grant.completed": "执行期已结束",
     "grant.industrial": "产业支持",
     "grant.industrySupport": "研究工作得到科大讯飞、华为、腾讯与快手的部分产业项目资助。",
-    "research.applications": "<strong>应用方向：</strong>预测智能（面向智能决策的时序预测、面向个性化推荐的用户行为预测）、AI for AI（大模型能力增强与智能体持续进化）、AI for Science（自主科研与化学智能）。",
     "research.more": "研究方向与代表成果 →",
     "opensource.more": "全部项目与技术介绍 →",
     "datasets.more": "全部评测基准与数据集 →",

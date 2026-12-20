@@ -206,10 +206,10 @@ for (const lang of ['en', 'zh']) {
     assert.equal(plain(keyedMarkup(home, 'data-i18n', 'research.intro')), plain(homeCopy.en['research.intro']));
   });
 
-  test(`${lang}: Research directions and recruitment preserve their identities and destinations`, () => {
+  test(`${lang}: the Research subpage preserves its directions and contact links`, () => {
     const research = sharedCopy[lang].pages['research.html'];
-    const hrefs = (html) => [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(hrefs(research.join), hrefs(homeCopy[lang]['research.join']));
+    const hrefs = [...research.join.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(hrefs, ['https://ustcagi.github.io/', 'mailto:mycheng@ustc.edu.cn']);
     const researchDirections = ['forecasting', 'ai', 'science'].map((prefix) => plain(research.scenarios[`${prefix}Title`]));
     for (const [index, phrase] of ['Prediction Intelligence', 'AI for AI', 'AI for Science'].entries()) assert.ok(researchDirections[index].includes(phrase), phrase);
     assert.equal(research.scenarios.applicationsSummary, undefined);

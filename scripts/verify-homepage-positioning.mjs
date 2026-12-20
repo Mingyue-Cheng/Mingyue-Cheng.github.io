@@ -527,7 +527,7 @@ test('homepage dictionaries omit retired action translation keys', () => {
 });
 
 test('homepage retains the sections previously targeted by action links', () => {
-  assert.match(indexHtml, /id="join-collaborate"[^>]*data-i18n="research\.join"/);
+  assert.match(indexHtml, /<p class="research-note" id="join-collaborate" lang="zh-CN">/);
   assert.match(indexHtml, /id="selected-publications"[^>]*data-i18n="pub\.heading"/);
 });
 

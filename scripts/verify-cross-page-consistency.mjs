@@ -158,16 +158,16 @@ for (const lang of ['en', 'zh']) {
     assert.doesNotMatch(research, /Research collections:|href="https:\/\/(?:agentr1|ustc-time-series|ustcagi-sci)\.github\.io\/"/);
   });
 
-  test(`${lang}: homepage describes both autonomous learning and harness engineering`, () => {
+  test(`${lang}: homepage describes autonomous learning of LLMs and agentic systems`, () => {
     const learning = plain(homeCopy[lang]['research.autonomousLearning']);
     assert.match(learning, lang === 'en' ? /^Autonomous Learning.*capability diagnosis.*autonomous data synthesis.*Agentic RL/ : /^大模型自主学习.*模型能力诊断.*数据自主合成.*Agentic RL/);
-    const harness = plain(homeCopy[lang]['research.harnessEngineering']);
-    assert.match(harness, lang === 'en' ? /^Harness Engineering.*experiential memory.*world modeling.*tool orchestration.*continual agent evolution/ : /^智能体基础设施构建.*经验记忆.*世界模型.*工具编排.*持续进化机制/);
+    const systems = plain(homeCopy[lang]['research.harnessEngineering']);
+    assert.match(systems, lang === 'en' ? /^Agentic Systems.*experiential memory.*world modeling.*tool orchestration.*continual agent evolution/ : /^智能体系统.*经验记忆.*世界模型.*工具编排.*持续进化机制/);
   });
 
-  test(`${lang}: homepage describes temporal intelligence and AI for Science`, () => {
+  test(`${lang}: homepage describes Time Series Intelligence and AI for Science`, () => {
     const temporal = plain(homeCopy[lang]['research.temporalIntelligence']);
-    assert.match(temporal, lang === 'en' ? /^Temporal Intelligence.*context-aware.*forecasting.*temporal world models/i : /^时序智能.*情境感知.*预测.*时序世界模型/);
+    assert.match(temporal, lang === 'en' ? /^Time Series Intelligence.*context-aware.*forecasting.*temporal world models/i : /^时序智能.*情境感知.*预测.*时序世界模型/);
     const science = plain(homeCopy[lang]['research.aiForScience']);
     assert.match(science, lang === 'en' ? /^AI for Science.*scientific data and literature mining.*autonomous scientific discovery/i : /^科学智能.*科学数据与科技文献挖掘.*自主科学发现/);
   });

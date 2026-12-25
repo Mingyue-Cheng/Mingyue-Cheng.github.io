@@ -108,12 +108,15 @@ for (const lang of ['en', 'zh']) {
     assert.match(text, /One Forecast, One World|AdaCast/);
     assert.match(text, /PaperArena/);
     assert.match(text, /SheetCompass/);
-    const celebrationKeys = ['news.geomindKdd2027', 'news.wsdm2027Papers', 'news.castclawBaai', 'news.jindouyunOffers'].sort();
+    const celebrationKeys = [
+      scholarQuestKey, capoKey, geoMindKey, key,
+      'news.cikm2026Papers', 'news.castclawBaai', 'news.jindouyunOffers',
+    ].sort();
     for (const copy of [homeCopy[lang], sharedCopy[lang].pages['news.html'].content]) {
       const actualKeys = Object.entries(copy)
         .filter(([key, value]) => key.startsWith('news.') && value.includes('🎉'))
         .map(([key]) => key).sort();
-      assert.deepEqual(actualKeys, celebrationKeys, 'Both news surfaces reserve celebration markers for the same four milestones');
+      assert.deepEqual(actualKeys, celebrationKeys, 'Both news surfaces use celebration markers for the same milestones');
     }
     assert.match(sharedCopy[lang].pages['news.html'].content['news.agenticTsfPosition'], /<\/strong> 📄 /);
     assert.equal(keyedMarkup(read('news.html'), 'data-page-i18n', 'news.agenticTsfPosition'), sharedCopy.en.pages['news.html'].content['news.agenticTsfPosition']);
@@ -470,7 +473,7 @@ test('Research updates its own footer while public pages retain shared-asset ver
     const contentVersion = path === 'index.html' ? '20261122-research-alignment' : '20261107-concise';
     assert.ok(html.includes(`site-content.css?v=${contentVersion}`), path);
     if (path !== 'index.html') {
-      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261217-scholarquest-iclr', 'projects.html': '20261214-claw-r1', 'publications.html': '20261201-publication-types' };
+      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261223-news-emoji', 'projects.html': '20261214-claw-r1', 'publications.html': '20261201-publication-types' };
       const version = versions[path] ?? '20261107-concise';
       assert.ok(html.includes(`site-language.js?v=${version}`), path);
     }

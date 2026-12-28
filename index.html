@@ -1550,6 +1550,26 @@ html[lang="zh-CN"] .footer-title {
   }
 }
 
+/* ===== Foundation model artwork ===== */
+.foundation-model-feature {
+  display: grid;
+  gap: 4px 16px;
+}
+
+.foundation-model-artwork {
+  display: block;
+  align-self: center;
+  width: min(100%, 280px);
+  height: auto;
+  margin: 0 auto 12px;
+}
+
+@media (min-width: 900px) {
+  .foundation-model-feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ===== Back to Top Button ===== */
 #back-to-top {
   position: fixed;
@@ -2008,20 +2028,30 @@ html[lang="zh-CN"] .footer-title {
     <h2 id="foundation-models" class="section-heading" data-i18n="foundationModels.heading">Open Foundation Model</h2>
     <div class="system-product-grid">
       <a class="system-product-card" href="https://xinghe-science.github.io/" target="_blank" rel="noopener noreferrer" aria-labelledby="foundation-model-xinghe">
-        <div class="system-product-header">
-          <h3 id="foundation-model-xinghe" class="system-product-name">Xinghe-X1</h3>
+        <div class="foundation-model-feature">
+          <div>
+            <div class="system-product-header">
+              <h3 id="foundation-model-xinghe" class="system-product-name">Xinghe-X1</h3>
+            </div>
+            <p class="system-product-desc" data-i18n="foundationModels.xinghe">A foundation model for scientific research.</p>
+          </div>
+          <img class="foundation-model-artwork" src="files/assets/system-products/xinghe-banner.webp" alt="" width="960" height="480" loading="lazy" decoding="async">
         </div>
-        <p class="system-product-desc" data-i18n="foundationModels.xinghe">A foundation model for scientific research.</p>
         <div class="system-product-footer">
           <span class="system-product-domain">xinghe-science.github.io</span>
           <span class="system-product-action"><span data-i18n="foundationModels.visit">Project website</span><span aria-hidden="true">↗</span></span>
         </div>
       </a>
       <a class="system-product-card" href="https://castmind.github.io/" target="_blank" rel="noopener noreferrer" aria-labelledby="foundation-model-castmind">
-        <div class="system-product-header">
-          <h3 id="foundation-model-castmind" class="system-product-name" data-i18n="foundationModels.castMindName">CastMind-M1</h3>
+        <div class="foundation-model-feature">
+          <div>
+            <div class="system-product-header">
+              <h3 id="foundation-model-castmind" class="system-product-name" data-i18n="foundationModels.castMindName">CastMind-M1</h3>
+            </div>
+            <p class="system-product-desc" data-i18n="foundationModels.castMind">A time series foundation model for context-aware forecasting and reasoning about future trends.</p>
+          </div>
+          <img class="foundation-model-artwork" src="files/assets/system-products/castmind-banner.webp" alt="" width="960" height="480" loading="lazy" decoding="async">
         </div>
-        <p class="system-product-desc" data-i18n="foundationModels.castMind">A time series foundation model for context-aware forecasting and reasoning about future trends.</p>
         <div class="system-product-footer">
           <span class="system-product-domain">castmind.github.io</span>
           <span class="system-product-action"><span data-i18n="foundationModels.visit">Project website</span><span aria-hidden="true">↗</span></span>

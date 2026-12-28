@@ -55,6 +55,8 @@
           title: 'News & Updates',
           subtitle: 'Latest news from USTC AGI Research Group.',
           content: {
+            "news.castMindRelease": "<strong>[Dec. 28, 2026]</strong> 🚀 We have open-sourced <strong>CastMind (星思)</strong>, our foundation model for context-aware time series forecasting and reasoning. <a href=\"https://castmind.github.io/\" target=\"_blank\" rel=\"noopener\"><strong>Project website</strong></a>",
+            "news.xingheRelease": "<strong>[Dec. 17, 2026]</strong> 🚀 We have open-sourced <strong>Xinghe (星河)</strong>, our large language model for scientific reasoning, focused on <strong>scientific knowledge reasoning</strong> and <strong>reasoning through tool interaction</strong>. <a href=\"https://xinghe-science.github.io/\" target=\"_blank\" rel=\"noopener\"><strong>Project website</strong></a>",
             "news.scholarQuestIclr2027": "<strong>[Dec. 2026]</strong> 🎉 Our paper <strong>ScholarQuest</strong> has been accepted to <strong>ICLR 2027</strong>!",
             "news.capoAaai2027": "<strong>[Dec. 2026]</strong> 🎉 Our paper <strong>CAPO</strong> has been accepted to <strong>AAAI 2027</strong>!",
             "news.geomindKdd2027": "<strong>[Nov. 2026]</strong> 🎉 Congratulations on our paper <strong>GeoMind</strong> being accepted to the <strong>ACM SIGKDD 2027 Research Track (August Cycle)</strong>!",
@@ -316,6 +318,8 @@
           title: '最新动态',
           subtitle: 'USTC AGI Research Group 的最新动态。',
           content: {
+            "news.castMindRelease": "<strong>[2026 年 12 月 28 日]</strong> 🚀 我们的时序推演基础模型 <strong>星思 CastMind</strong> 正式开源！<a href=\"https://castmind.github.io/\" target=\"_blank\" rel=\"noopener\"><strong>项目主页</strong></a>",
+            "news.xingheRelease": "<strong>[2026 年 12 月 17 日]</strong> 🚀 我们正式开源了科学推理大模型 <strong>星河 Xinghe</strong>，聚焦<strong>科学知识推理</strong>与<strong>工具交互推理</strong>。<a href=\"https://xinghe-science.github.io/\" target=\"_blank\" rel=\"noopener\"><strong>项目主页</strong></a>",
             "news.scholarQuestIclr2027": "<strong>[2026 年 12 月]</strong> 🎉 我们的论文 <strong>ScholarQuest</strong> 已被 <strong>ICLR 2027</strong> 录用！",
             "news.capoAaai2027": "<strong>[2026 年 12 月]</strong> 🎉 我们的论文 <strong>CAPO</strong> 已被 <strong>AAAI 2027</strong> 录用！",
             "news.geomindKdd2027": "<strong>[2026 年 11 月]</strong> 🎉 祝贺我们的论文 <strong>GeoMind</strong> 被 <strong>ACM SIGKDD 2027 研究轨（8 月轮次）</strong> 录用！",

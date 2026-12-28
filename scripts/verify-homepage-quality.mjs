@@ -905,16 +905,20 @@ function latestNewsLists() {
   ];
 }
 
-test('December ScholarQuest and CAPO announcements lead both news surfaces', () => {
+test('December model releases and paper announcements lead both news surfaces', () => {
+  const castMind = '<strong>[Dec. 28, 2026]</strong> 🚀 We have open-sourced <strong>CastMind (星思)</strong>, our foundation model for context-aware time series forecasting and reasoning. <a href="https://castmind.github.io/" target="_blank" rel="noopener"><strong>Project website</strong></a>';
+  const xinghe = '<strong>[Dec. 17, 2026]</strong> 🚀 We have open-sourced <strong>Xinghe (星河)</strong>, our large language model for scientific reasoning, focused on <strong>scientific knowledge reasoning</strong> and <strong>reasoning through tool interaction</strong>. <a href="https://xinghe-science.github.io/" target="_blank" rel="noopener"><strong>Project website</strong></a>';
   const scholarQuest = '<strong>[Dec. 2026]</strong> 🎉 Our paper <strong>ScholarQuest</strong> has been accepted to <strong>ICLR 2027</strong>!';
   const capo = '<strong>[Dec. 2026]</strong> 🎉 Our paper <strong>CAPO</strong> has been accepted to <strong>AAAI 2027</strong>!';
   const expected = '<strong>[Nov. 2026]</strong> 🎉 Congratulations on our paper <strong>GeoMind</strong> being accepted to the <strong>ACM SIGKDD 2027 Research Track (August Cycle)</strong>!';
   for (const entries of latestNewsLists()) {
-    assert.deepEqual(entries.slice(0, 3), [scholarQuest, capo, expected]);
+    assert.deepEqual(entries.slice(0, 5), [castMind, xinghe, scholarQuest, capo, expected]);
+    assert.equal(entries.filter(entry => entry === castMind).length, 1);
+    assert.equal(entries.filter(entry => entry === xinghe).length, 1);
     assert.equal(entries.filter(entry => entry === scholarQuest).length, 1);
     assert.equal(entries.filter(entry => entry === capo).length, 1);
     assert.equal(entries.filter(entry => entry === expected).length, 1);
-    assert.match(entries[3], /WSDM\s*2027/);
+    assert.match(entries[5], /WSDM\s*2027/);
     assert.equal(entries.filter(entry => /WSDM\s*2027/.test(entry)).length, 1);
     assert.equal(entries.filter(entry => entry.includes('🎉')).length, 7, 'Seven selected milestones carry a celebration marker');
   }
@@ -924,7 +928,7 @@ test('December ScholarQuest and CAPO announcements lead both news surfaces', () 
 test('October 2026 ICML Area Chair announcement follows the WSDM news on both surfaces once', () => {
   const expected = '<strong>[Oct. 2026]</strong> I will serve as an <strong>Area Chair (AC)</strong> for <strong>ICML 2027</strong>.';
   for (const entries of latestNewsLists()) {
-    assert.equal(entries[4], expected);
+    assert.equal(entries[6], expected);
     assert.equal(entries.filter(entry => entry === expected).length, 1);
   }
 });
@@ -932,7 +936,7 @@ test('October 2026 ICML Area Chair announcement follows the WSDM news on both su
 test('October 2026 WWW Area Chair announcement remains after the ICML announcement once', () => {
   const expected = '<strong>[Oct. 2026]</strong> I will serve as an <strong>Area Chair (AC)</strong> for <strong>The Web Conference 2027 (WWW 2027)</strong>.';
   for (const entries of latestNewsLists()) {
-    assert.equal(entries[5], expected);
+    assert.equal(entries[7], expected);
     assert.equal(entries.filter(entry => entry === expected).length, 1);
   }
 });
@@ -940,7 +944,7 @@ test('October 2026 WWW Area Chair announcement remains after the ICML announceme
 test('September 2026 ICDM demo acceptance follows the WWW Area Chair announcement', () => {
   const expected = '<strong>[Sep. 2026]</strong> Congratulations on our demo papers <strong>CastClaw</strong> and <strong>AgentWorld</strong> being accepted to the <strong>IEEE ICDM 2026 Demo Track</strong>!';
   for (const entries of latestNewsLists()) {
-    assert.equal(entries[6], expected);
+    assert.equal(entries[8], expected);
     assert.equal(entries.filter(entry => entry === expected).length, 1);
   }
 });
@@ -948,7 +952,7 @@ test('September 2026 ICDM demo acceptance follows the WWW Area Chair announcemen
 test('September 2026 TKDE survey acceptance follows the ICDM demo news', () => {
   const expected = '<strong>[Sep. 2026]</strong> 📄 Congratulations on our survey <strong>A Comprehensive Survey of Time Series Forecasting: Concepts, Challenges, and Future Directions</strong> being accepted by <strong>IEEE Transactions on Knowledge and Data Engineering (IEEE TKDE)</strong>!';
   for (const entries of latestNewsLists()) {
-    assert.equal(entries[7], expected);
+    assert.equal(entries[9], expected);
     assert.equal(entries.filter((entry) => entry === expected).length, 1);
   }
   assert.ok(newsHtml.includes('<strong>[Apr. 2025]</strong> 📄 We preprinted a new survey: <strong>A Comprehensive Survey of Time Series Forecasting</strong>'), 'Keep the historical preprint announcement');

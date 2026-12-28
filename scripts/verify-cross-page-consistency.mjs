@@ -470,7 +470,7 @@ test('Research updates its own footer while public pages retain shared-asset ver
     const updatedDay = path === 'research.html' ? 14 : 7;
     assert.ok(html.includes(`© 2026 Mingyue Cheng. Last updated on November ${updatedDay}, 2026.`), path);
     assert.match(html, /site-theme\.css\?v=20260917-consistency/, path);
-    const contentVersion = path === 'index.html' ? '20261122-research-alignment' : '20261107-concise';
+    const contentVersion = ['index.html', 'publications.html'].includes(path) ? '20261226-pub-impact' : '20261107-concise';
     assert.ok(html.includes(`site-content.css?v=${contentVersion}`), path);
     if (path !== 'index.html') {
       const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261223-news-emoji', 'projects.html': '20261214-claw-r1', 'publications.html': '20261201-publication-types' };

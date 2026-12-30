@@ -44,7 +44,7 @@ test('removing Zhenya Huang from Related Links preserves publication credits', (
   const related = sectionBetween(indexHtml, '<!-- ===== Related Links ===== -->', '<!-- ===== Back to Top Button ===== -->');
   assert.doesNotMatch(related, /Zhenya Huang|~huangzhy\//);
   for (const html of [indexHtml, publicationsHtml]) {
-    assert.match(html, /Zhi Li, Zhenya Huang, Enhong Chen, Longfei Li, Jun Zhou, <strong>Empowering Sequential Recommender Systems/);
+    assert.match(html, /Zhi Li, Zhenya Huang, Enhong Chen, Jun Zhou, Longfei Li, <strong>Empowering Sequential Recommendation from Collaborative Signals and Semantic Relatedness/);
   }
 });
 
@@ -676,9 +676,9 @@ test('both publication lists keep the requested preprint order and links', () =>
   }
 });
 
-test('PaperScout Findings of EMNLP 2026 acceptance is synchronized on both publication lists', () => {
+test('PaperScout has its Findings of EMNLP 2026 proceedings citation on both publication lists', () => {
   const title = 'PaperScout: An Autonomous Agent for Academic Paper Search with Process-Aware Sequence-Level Policy Optimization';
-  const authors = 'Tingyue Pan, Jie Ouyang, <strong>Mingyue Cheng</strong>, Qingchuan Li, Zirui Liu, Daoyu Wang, Mingfan Pan, Shuo Yu, Qi Liu';
+  const authors = 'Tingyue Pan, Jie Ouyang, <strong>Mingyue Cheng*</strong>, Qingchuan Li, Zirui Liu, Daoyu Wang, Mingfan Pan, Shuo Yu, Qi Liu, Enhong Chen';
   const pdf = 'https://arxiv.org/pdf/2601.10029.pdf';
   const homepageSelected = sectionBetween(
     indexHtml,
@@ -706,7 +706,7 @@ test('PaperScout Findings of EMNLP 2026 acceptance is synchronized on both publi
     const entry = location.entries.find((candidate) => candidate.includes(title)) || '';
     assert.match(entry, /^<li data-tags="agent llm ai4science">/, `${location.name} tags`);
     assert.equal(entry.includes(authors), true, `${location.name} authors`);
-    assert.match(entry, /<em>Findings of EMNLP 2026 Accepted<\/em>\./, `${location.name} status`);
+    assert.ok(entry.includes('<em>Findings of EMNLP</em>, pp. 37294–37310, Budapest, Hungary, 2026.'), `${location.name} proceedings citation`);
     assert.equal(entry.includes(`href="${pdf}"`), true, `${location.name} PDF`);
     assert.equal(location.entries.filter((candidate) => candidate.includes(title)).length, 1, `${location.name} entry count`);
   }
@@ -773,7 +773,7 @@ test('OneCast and TKDD are hidden from the homepage and the publication and serv
 const icdmDemoPapers = [
   {
     name: 'CastClaw',
-    title: 'CastClaw: A Human-in-the-Loop Autonomous Agent for Interactive Time Series Forecasting',
+    title: 'CastClaw: A Human-in-the-Loop Autonomous Agent for Industry Time Series Forecasting',
     authors: 'Xiaoyu Tao, <strong>Mingyue Cheng</strong>, Ze Guo, Bokai Pan, Qi Liu, Shijin Wang, Enhong Chen',
     tags: 'timeseries agent llm',
     code: 'https://github.com/ustc-time-series/CastClaw',
@@ -789,7 +789,7 @@ const icdmDemoPapers = [
 
 for (const paper of icdmDemoPapers) {
   test(`${paper.name} ICDM 2026 Demo Track acceptance matches the supplied author order on both lists`, () => {
-    const expected = `<li data-tags="${paper.tags}">${paper.authors}, <strong>${paper.title}</strong>. <em>IEEE ICDM 2026 Demo Track Accepted</em>. [<a href="${paper.code}" target="_blank" rel="noopener">Code</a>]</li>`;
+    const expected = `<li data-tags="${paper.tags}">${paper.authors}, <strong>${paper.title}</strong>. <em>IEEE ICDM, Demo Track</em>, Shenyang, China, 2026 (accepted). [<a href="${paper.code}" target="_blank" rel="noopener">Code</a>]</li>`;
     for (const [name, source] of [['homepage', indexHtml], ['publications', publicationsHtml]]) {
       const year = sectionBetween(source, '<!-- ===== 2026 ===== -->', '<!-- ===== 2025 ===== -->').replace(/<!--[\s\S]*?-->/g, '');
       const entries = [...year.matchAll(/<li data-tags="[^"]+">[\s\S]*?<\/li>/g)].map(match => match[0]);
@@ -800,15 +800,11 @@ for (const paper of icdmDemoPapers) {
   });
 }
 
-test('CIKM 2026 Demo Track papers remain at the end of the complete 2026 list', () => {
+test('CIKM 2026 Demo Track papers have distinct page ranges at the end of both 2026 lists', () => {
   const agentR1Title = 'Agent-R1: A Unified and Modular Framework for Agentic Reinforcement Learning';
   const tabClawTitle = 'TabClaw: An Interactive and Self-Evolving Agent for Spreadsheet Manipulation and Table Reasoning';
-  const sections = [[
-    'publications page',
-    sectionBetween(publicationsHtml, '<!-- ===== 2026 ===== -->', '<!-- ===== 2025 ===== -->')
-  ]];
-
-  for (const [name, source] of sections) {
+  for (const [name, html] of [['homepage', indexHtml], ['publications page', publicationsHtml]]) {
+    const source = sectionBetween(html, '<!-- ===== 2026 ===== -->', '<!-- ===== 2025 ===== -->');
     const entries = [...source.matchAll(/<li data-tags="[^"]+">[\s\S]*?<\/li>/g)].map((match) => match[0]);
     const agentR1Entry = entries.find((entry) => entry.includes(agentR1Title)) || '';
     const tabClawEntry = entries.find((entry) => entry.includes(tabClawTitle)) || '';
@@ -818,7 +814,7 @@ test('CIKM 2026 Demo Track papers remain at the end of the complete 2026 list', 
     assert.match(agentR1Entry, /^<li data-tags="llm agent">/, `${name} Agent-R1 tags`);
     assert.match(
       agentR1Entry,
-      /<strong>Mingyue Cheng<\/strong>, Shuo Yu, Daoyu Wang, Qingchuan Li, Xiaoyu Tao, Jie Ouyang, Yucong Luo, Yitong Zhou, Qi Liu\*, Enhong Chen, <strong>Agent-R1: A Unified and Modular Framework for Agentic Reinforcement Learning<\/strong>\. <em>ACM CIKM 2026 Demo Track Accepted<\/em>\./,
+      /<strong>Mingyue Cheng<\/strong>, Shuo Yu, Daoyu Wang, Qingchuan Li, Xiaoyu Tao, Jie Ouyang, Yucong Luo, Yitong Zhou, Qi Liu\*, Enhong Chen, <strong>Agent-R1: A Unified and Modular Framework for Agentic Reinforcement Learning<\/strong>\. <em>ACM CIKM, Demo Track<\/em>, pp\. 9092–9096, Rome, Italy, 2026\./,
       `${name} Agent-R1 metadata`
     );
     assert.doesNotMatch(agentR1Entry, /<a\b/, `${name} Agent-R1 links`);
@@ -826,7 +822,7 @@ test('CIKM 2026 Demo Track papers remain at the end of the complete 2026 list', 
     assert.match(tabClawEntry, /^<li data-tags="table agent llm reasoning(?: ai4ds)?">/, `${name} TabClaw tags`);
     assert.match(
       tabClawEntry,
-      /<strong>Mingyue Cheng<\/strong>, Shuo Yu, Daoyu Wang, Qingchuan Li, Xiaoyu Tao, Qingyang Mao, Yitong Zhou, Qi Liu\*, <strong>TabClaw: An Interactive and Self-Evolving Agent for Spreadsheet Manipulation and Table Reasoning<\/strong>\. <em>ACM CIKM 2026 Demo Track Accepted<\/em>\./,
+      /<strong>Mingyue Cheng<\/strong>, Shuo Yu, Daoyu Wang, Qingchuan Li, Xiaoyu Tao, Qingyang Mao, Yitong Zhou, Qi Liu\*, <strong>TabClaw: An Interactive and Self-Evolving Agent for Spreadsheet Manipulation and Table Reasoning<\/strong>\. <em>ACM CIKM, Demo Track<\/em>, pp\. 9097–9101, Rome, Italy, 2026\./,
       `${name} TabClaw metadata`
     );
     assert.doesNotMatch(tabClawEntry, /<a\b/, `${name} TabClaw links`);

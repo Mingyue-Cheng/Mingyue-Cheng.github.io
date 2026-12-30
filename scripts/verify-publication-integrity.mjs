@@ -578,6 +578,31 @@ test('publication title baseline locks the displayed order on both publication s
   );
 });
 
+test('proceedings volumes and IJCAI 2025 presentation locations match on both lists', () => {
+  const citations = [
+    'ACM SIGKDD, vol. 2, pp. 13099–13110, Jeju, South Korea, 2026.',
+    'ICML, PMLR 306, pp. 119553–119569, Seoul, South Korea, 2026.',
+    'ICML, PMLR 306, pp. 18941–18965, Seoul, South Korea, 2026.',
+    'ACL, vol. 1 (Long Papers), pp. 25735–25760, San Diego, California, USA, 2026.',
+    'AAAI, vol. 40, no. 37, pp. 31671–31679, Singapore, 2026.',
+    'AAAI, vol. 40, no. 18, pp. 15189–15197, Singapore, 2026.',
+    'ACL, vol. 1 (Long Papers), pp. 6036–6063, Vienna, Austria, 2025.',
+    'DASFAA, LNCS 13946, pp. 353–369, Tianjin, China, 2023.',
+    'CAAI CICAI, LNCS 13606, pp. 248–259, Beijing, China, 2022.'
+  ];
+  for (const [page, source] of pages) {
+    const entries = publicationEntries(source).map(textFromHtml);
+    for (const citation of citations) {
+      assert.equal(entries.filter(entry => entry.includes(citation)).length, 1, page + ' ' + citation);
+    }
+    const ijcai = entries.filter(entry => entry.includes('IJCAI, pp.') && entry.includes('2025.'));
+    assert.equal(ijcai.length, 4, page);
+    for (const entry of ijcai) {
+      assert.ok(entry.includes('Montréal, Canada (satellite event in Guangzhou, China), 2025.'), entry);
+    }
+  }
+});
+
 test('both publication lists group each year by paper type and retain all entries', () => {
   const journalTitles = [
     ['2027', ['A Survey on Table Mining with Large Language Models: Challenges, Advancements and Prospects']],
@@ -587,7 +612,7 @@ test('both publication lists group each year by paper type and retain all entrie
       'InstructTime++: Time Series Classification with Multimodal Language Modeling via Implicit Feature Enhancement'
     ]],
     ['2025', ['Hierarchical Multimodal LLMs with Semantic Space Alignment for Enhanced Time Series Classification']],
-    ['2024', ['A General Tail Item Representation Enhancement Framework for Sequential Recommender Systems']],
+    ['2024', ['A general tail item representation enhancement framework for sequential recommendation']],
     ['2023 and Before', [
       '基于用户重购行为的产品推荐方法',
       'Collaborative List-and-Pairwise Filtering from Implicit Feedback',
@@ -871,15 +896,17 @@ for (const [page, source] of pages) {
     }
     const scholarQuest = entries.at(-1);
     assert.equal(textFromHtml(scholarQuest).split(scholarQuestTitle)[0].trim(), 'Tingyue Pan, Mingyue Cheng*, Daoyu Wang, Yitong Zhou, Jie Ouyang, Qi Liu,');
-    assert.match(scholarQuest, /<em>ICLR 2027 Accepted<\/em>/);
+    assert.ok(scholarQuest.includes('<em>ICLR</em>, San Francisco, California, USA, 2027 (accepted).'));
     assert.match(scholarQuest, /href="https:\/\/arxiv\.org\/abs\/2606\.20235"[^>]*>arXiv version<\/a>/);
     const geoMind = entries[0];
     assert.equal(textFromHtml(geoMind).split(geoMindTitle)[0].trim(), 'Mingyue Cheng, Yitong Zhou, Jiahao Wang, Qingyang Mao, Qi Liu*,');
     assert.equal(attributeValue(geoMind.match(/^<li\b[^>]*>/)[0], 'data-tags'), 'agent llm ai4science reasoning');
-    assert.match(geoMind, /<em>ACM SIGKDD 2027 Research Track \(August Cycle\) Accepted<\/em>/);
+    assert.ok(geoMind.includes('<em>ACM SIGKDD, Research Track (August Cycle)</em>, San Jose, California, USA, 2027 (accepted).'));
     assert.match(geoMind, /<a href="https:\/\/arxiv\.org\/pdf\/2604\.21501" target="_blank" rel="noopener">PDF<\/a>/);
     assert.doesNotMatch(sectionBetween(source, '<!-- ===== Preprint ===== -->', '<!-- ===== 2027 ===== -->'), /GeoMind|2604\.21501/, `${page}: GeoMind must not remain in commented preprints`);
-    for (const entry of entries.slice(1, 4)) assert.match(textFromHtml(entry), /WSDM\s*2027/i);
+    for (const entry of entries.slice(1, 4)) {
+      assert.ok(entry.includes('<em>ACM WSDM</em>, Hong Kong, China, 2027 (accepted).'));
+    }
     const paperArena = entries[2];
     assert.ok(paperArena.includes('href="https://arxiv.org/pdf/2510.10909"'));
     assert.ok(paperArena.includes('href="https://github.com/ustc-ai4science/PaperArena"'));
@@ -933,6 +960,21 @@ for (const [page, source] of pages) {
     assert.match(entry, /^<li data-tags="agent llm">/);
     assert.match(entry, /\. \(Preprint\) \[<a href="https:\/\/www\.preprints\.org\/manuscript\/202604\.0935" target="_blank" rel="noopener">Preprint<\/a>\]/);
     assert.doesNotMatch(source, /year-survey|publication-list-surveys|pub\.survey|Released Survey|已发布综述/);
+  });
+
+  test(`${page} follows published bylines for Re3 and TableTime`, () => {
+    // The ACL paper's first page differs from the metadata for Re3.
+    const bylines = new Map([
+      ['Re3:', 'Jiawei Cao, Jie Ouyang, Mingyue Cheng*, Zhaomeng Zhou, Yupeng Li, Zirui Liu, Chunli Liu, Shijin Wang'],
+      ['TableTime:', 'Jiahao Wang, Mingyue Cheng*, Qingyang Mao, Yitong Zhou, Daoyu Wang, Qi Liu, Feiyang Xu, Xin Li']
+    ]);
+    const records = publicationRecords(source, page);
+    for (const [prefix, authors] of bylines) {
+      const matches = records.filter(record => record.title.startsWith(prefix));
+      assert.equal(matches.length, 1, prefix);
+      const { html, title } = matches[0];
+      assert.equal(textFromHtml(html).split(title)[0].trim(), authors + ',', prefix);
+    }
   });
 
   test(`${page} keeps the requested author order for the time-series forecasting survey`, () => {
@@ -1002,7 +1044,7 @@ test('CAPO lists the AAAI 2027 authors with a labeled link to the arXiv PDF', ()
   for (const [page, source] of pages) {
     const record = findRecord(page, title);
     assert.ok(record.html.startsWith(`<li data-tags="agent llm">${authors}, <strong>${title}</strong>.`));
-    assert.ok(record.html.includes('<em>AAAI 2027 Accepted</em>'));
+    assert.ok(record.html.includes('<em>AAAI</em>, Montréal, Canada, 2027 (accepted).'));
     assert.ok(record.html.includes('<a href="https://arxiv.org/pdf/2604.18401v5" target="_blank" rel="noopener">arXiv PDF</a>'));
     assert.doesNotMatch(sectionBetween(source, '<!-- ===== Preprint ===== -->', '<!-- ===== 2027 ===== -->'), /CAPO:|2604\.18401/);
   }

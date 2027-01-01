@@ -1,19 +1,4 @@
 /* Shared reading surfaces. Load after the page styles and site-theme.css. */
-.os-card,
-.dataset-card {
-  border-color: #dce6eb;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 3px 14px rgba(var(--accent-rgb), 0.04);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.os-card::before,
-.dataset-card::before,
-.dataset-card::after {
-  display: none;
-}
-
 .os-card:hover,
 .dataset-card:hover {
   border-color: #b8cdd9;
@@ -24,7 +9,6 @@
 /* Let the full title and every metadata item use the available line. */
 .os-card-title-row,
 .dataset-card-title-row,
-.dataset-title-main,
 .os-card-meta,
 .dataset-card-meta {
   min-width: 0;
@@ -35,21 +19,21 @@
 
 .os-card-meta,
 .dataset-card-meta {
+  display: flex;
   align-items: center;
   gap: 7px;
 }
 
 .os-card-name,
-.dataset-name,
-.dataset-card:hover .dataset-name {
+.dataset-name {
   color: var(--accent);
   font-weight: 700;
-  line-height: 1.4;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 
-.os-card-meta .os-year,
-.dataset-card-meta .os-year,
 .os-venue,
 .dataset-venue {
   display: inline-flex;
@@ -60,26 +44,14 @@
   border: 1px solid #dce6eb;
   border-radius: 6px;
   font-size: 12px;
-  font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
-}
-
-.os-card-meta .os-year,
-.dataset-card-meta .os-year {
-  background: #f5f8fa;
-  color: #617581;
-}
-
-.os-venue,
-.dataset-venue {
   background: var(--accent-light);
   color: var(--accent);
   font-weight: 600;
 }
 
-a.os-github,
-.os-card-title a.os-github,
+.os-github,
 .dataset-repo-link {
   display: inline-flex;
   min-height: 28px;
@@ -97,8 +69,7 @@ a.os-github,
   transition: border-color 0.2s, background-color 0.2s;
 }
 
-a.os-github:hover,
-.os-card-title a.os-github:hover,
+.os-github:hover,
 .dataset-repo-link:hover {
   border-color: #b8cdd9;
   background: var(--accent-light);
@@ -106,6 +77,10 @@ a.os-github:hover,
 
 .os-stars,
 .dataset-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
   min-height: 28px;
   font-size: 12px;
   line-height: 1.4;
@@ -113,50 +88,40 @@ a.os-github:hover,
 }
 
 .github-stars {
+  display: inline-block;
+  min-width: 1ch;
+  color: var(--accent);
   font-weight: 600;
+  line-height: 1;
 }
 
-.dataset-kicker,
-.dataset-card:hover .dataset-kicker {
-  color: #617581;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.035em;
-  transform: none;
-}
-
-.dataset-topic,
 .os-inline-highlight {
-  border-color: #dce6eb;
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid #dce6eb;
+  border-radius: 999px;
   background: #f0f5f8;
+  color: var(--accent);
+  font-size: 12px;
   font-weight: 500;
-}
-
-.dataset-topic {
-  max-width: 100%;
-  overflow-wrap: anywhere;
+  line-height: 1.5;
+  vertical-align: baseline;
 }
 
 .os-card-desc,
-.dataset-card-desc,
-.dataset-card:hover .dataset-card-desc {
+.dataset-card-desc {
+  margin-top: 4px;
   color: #516773;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.75;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .os-card-desc strong,
-.dataset-card-desc strong,
-.dataset-card:hover .dataset-card-desc strong {
+.dataset-card-desc strong {
   color: #354e5b;
   font-weight: 600;
-}
-
-.dataset-card:hover .dataset-topic,
-.dataset-card:hover .dataset-card-title .os-year,
-.dataset-card:hover .dataset-repo-link {
-  box-shadow: none;
-  transform: none;
 }
 
 /* Application cards use the homepage's approved surface on both research pages. */
@@ -307,6 +272,78 @@ a.os-github:hover,
   font-size: 17px;
   font-weight: 700;
   line-height: 1.5;
+}
+
+/* Each project or benchmark category has its own timeline, from first dot to last. */
+.os-grid,
+.dataset-grid {
+  --row-gap: 10px;
+  --axis-offset: 14px;
+  --title-center: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--row-gap);
+  padding-left: 82px;
+}
+
+.os-card,
+.dataset-card {
+  position: relative;
+  padding: 10px 14px 12px;
+  border: 1px solid #dce6eb;
+  border-radius: 7px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.os-card::after,
+.dataset-card::after,
+.os-card:not(:last-child)::before,
+.dataset-card:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--title-center);
+  left: calc(-1 * var(--axis-offset));
+  pointer-events: none;
+}
+
+.os-card:not(:last-child)::before,
+.dataset-card:not(:last-child)::before {
+  width: 1px;
+  /* Include the gap and both card borders, even for multi-line descriptions. */
+  height: calc(100% + var(--row-gap) + 2px);
+  background: #c5d9e5;
+}
+
+.os-card::after,
+.dataset-card::after {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px #fff;
+  transform: translate(-50%, -50%);
+}
+
+.os-date,
+.dataset-date {
+  position: absolute;
+  top: 10px;
+  right: calc(100% + var(--axis-offset) + 13px);
+  line-height: 28px;
+  color: #516773;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.os-card-title-row,
+.dataset-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
 }
 
 .pub-filters {
@@ -476,16 +513,62 @@ html[lang] .outcome-panel p {
 
 @media (max-width: 680px) {
 
+  /* Keep the rail, but move the date beside the name to free up text width. */
+  .os-grid,
+  .dataset-grid {
+    padding-left: 16px;
+    --axis-offset: 12px;
+  }
+
+  .os-card,
+  .dataset-card {
+    padding-inline: 10px;
+  }
+
   .os-card-title-row,
   .dataset-card-title-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 9px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 6px;
+  }
+
+  .os-date,
+  .dataset-date {
+    position: static;
   }
 
   .os-card-meta,
   .dataset-card-meta {
-    margin-left: 0;
+    grid-column: 1 / -1;
+    display: block;
+    text-wrap: balance;
+    line-height: 34px;
+  }
+
+  .os-github,
+  .dataset-repo-link,
+  .os-venue,
+  .dataset-venue {
+    padding-inline: 4px;
+  }
+
+  .os-card-meta > *,
+  .dataset-card-meta > * {
+    vertical-align: middle;
+  }
+
+  .os-card-desc,
+  .dataset-card-desc {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .os-card-name,
+  .dataset-name {
+    font-size: 16px;
+    text-wrap: balance;
   }
 }
 
@@ -630,12 +713,7 @@ html[lang="zh-CN"] .pub-impact-copy[lang="en"] {
   .dataset-card,
   .research-section .scenario-card,
   .research-main .scenario-card,
-  .dataset-kicker,
-  .dataset-name,
-  .dataset-card-desc,
-  .dataset-card-desc strong,
-  .dataset-topic,
-  .os-card-title a.os-github,
+  .os-github,
   .dataset-repo-link,
   .pub-filter-btn {
     transition: none;

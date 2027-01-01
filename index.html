@@ -598,396 +598,6 @@ html[lang="zh-CN"] .footer-title {
 }
 .toggle-button:hover { background: var(--accent-light); border-color: var(--accent); }
 
-/* ===== Open Source Cards ===== */
-.os-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-.os-card {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px 18px;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fafb 100%);
-  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.05);
-  overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-}
-.os-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent) 0%, #3acc3a 100%);
-}
-.os-logo-shell {
-  width: 102px;
-  min-height: 102px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px;
-  border-radius: 14px;
-  background: #fff;
-  border: 1px solid var(--border);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.85);
-  flex-shrink: 0;
-}
-.os-logo {
-  width: 88px;
-  height: 88px;
-  border-radius: 10px;
-  object-fit: cover;
-  display: block;
-  border: 1px solid #eaf0f3;
-}
-.os-body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.os-card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 12px 30px rgba(var(--accent-rgb), 0.1);
-  transform: translateY(-1px);
-}
-.os-card-header {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.os-card-title-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.os-card-name {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-.os-card-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.os-card-title {
-  margin-bottom: 0;
-}
-.os-card-title .os-year {
-  margin-left: 0;
-}
-.os-venue,
-.dataset-venue {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border: 1px solid #c7d9e3;
-  border-radius: 999px;
-  background: var(--accent-light);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-}
-.os-card-title .os-github {
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: #fff;
-}
-.os-card-title a.os-github {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-  transition: all 0.15s;
-}
-.os-card-title a.os-github:hover {
-  background: var(--accent-light);
-  border-color: #c7d9e3;
-}
-.os-stars {
-  font-size: 13px;
-  color: var(--text-muted);
-  font-weight: 400;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: transparent;
-  border: 0;
-  padding: 0;
-}
-.github-stars {
-  display: inline-block;
-  min-width: 1ch;
-  color: var(--accent);
-  font-weight: 700;
-  line-height: 1;
-  background: transparent;
-}
-.os-card-desc {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.65;
-  margin-bottom: 0;
-  text-align: justify;
-  text-align-last: left;
-}
-.os-card-desc strong { color: var(--accent); }
-.os-inline-highlight {
-  display: inline-block;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--accent-light);
-  color: var(--accent);
-  border: 1px solid #c7d9e3;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.5;
-  vertical-align: baseline;
-}
-.os-card-footer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-.os-card-footer a {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 600;
-}
-.os-card-footer a:hover { text-decoration: underline; }
-.os-year {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-muted);
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 1px 6px;
-  margin-left: 6px;
-  vertical-align: middle;
-}
-
-/* ===== Dataset Cards ===== */
-.dataset-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-.dataset-card {
-  position: relative;
-  padding: 16px 18px 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fafb 100%);
-  box-shadow: 0 8px 28px rgba(var(--accent-rgb), 0.05);
-  overflow: hidden;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
-}
-.dataset-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent) 0%, #3acc3a 100%);
-  transition: height 0.22s ease, opacity 0.22s ease;
-}
-.dataset-card::after {
-  content: "";
-  position: absolute;
-  inset: -32% auto auto -12%;
-  width: 180px;
-  height: 180px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.12) 0%, rgba(var(--accent-rgb), 0) 72%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s ease;
-  transform: translate3d(-10px, -10px, 0);
-}
-.dataset-card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 14px 34px rgba(var(--accent-rgb), 0.11);
-  transform: translateY(-3px);
-}
-.dataset-card:hover::before {
-  height: 4px;
-  opacity: 1;
-}
-.dataset-card:hover::after {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-.dataset-kicker {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 8px;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-.dataset-card-header {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.dataset-card-title-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.dataset-title-main {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.dataset-card-title {
-  margin-bottom: 0;
-}
-.dataset-name {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  transition: color 0.2s ease;
-}
-.dataset-card-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-left: auto;
-}
-.dataset-card-title .os-year,
-.dataset-repo-link {
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: #fff;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-}
-.dataset-card-title .os-year {
-  margin-left: 0;
-}
-.dataset-repo-link {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-  transition: all 0.15s;
-}
-.dataset-repo-link:hover {
-  background: var(--accent-light);
-  border-color: #c7d9e3;
-}
-.dataset-stars {
-  font-size: 13px;
-  color: var(--text-muted);
-  font-weight: 400;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: transparent;
-  border: 0;
-  padding: 0;
-}
-.dataset-card-title a.dataset-inline-link {
-  border-bottom: 1px solid transparent;
-}
-.dataset-card-title a.dataset-inline-link:hover {
-  border-bottom-color: var(--accent);
-}
-.dataset-card-title {
-  margin-bottom: 6px;
-}
-.dataset-topic {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #eaf2f6;
-  color: var(--accent);
-  border: 1px solid #c7d9e3;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.4;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-}
-.dataset-inline-link {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-  transition: border-color 0.15s, color 0.15s ease;
-}
-.dataset-card-desc {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.65;
-  margin-bottom: 0;
-  transition: color 0.2s ease;
-}
-.dataset-card-desc strong {
-  color: var(--text);
-  transition: color 0.2s ease;
-}
-.dataset-card:hover .dataset-kicker {
-  color: var(--accent-dark);
-  transform: translateX(2px);
-}
-.dataset-card:hover .dataset-name,
-.dataset-card:hover .dataset-card-desc,
-.dataset-card:hover .dataset-card-desc strong {
-  color: var(--accent-dark);
-}
-.dataset-card:hover .dataset-topic,
-.dataset-card:hover .dataset-card-title .os-year,
-.dataset-card:hover .dataset-repo-link {
-  border-color: #c7d9e3;
-  background: #f2f7f9;
-  box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.08);
-  transform: translateY(-1px);
-}
-.dataset-card:hover .dataset-inline-link {
-  color: var(--accent-dark);
-}
-.dataset-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-size: 13px;
-}
-.dataset-links a {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 600;
-}
-.dataset-links a:hover {
-  text-decoration: underline;
-}
-
 /* ===== Publication Filters ===== */
 .pub-filters {
   display: flex;
@@ -1456,27 +1066,6 @@ html[lang="zh-CN"] .footer-title {
   .profile-affil { margin-bottom: 18px; }
   .profile-badges { gap: 6px; }
   .profile-badges .badge { padding: 6px 10px; font-size: 12px; }
-  .os-grid { grid-template-columns: 1fr; }
-  .os-card {
-    flex-direction: column;
-    gap: 14px;
-  }
-  .os-logo-shell {
-    width: 96px;
-    min-height: 96px;
-  }
-  .os-card-title-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .dataset-grid { grid-template-columns: 1fr; }
-  .dataset-card-title-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .dataset-card-meta {
-    margin-left: 0;
-  }
   .related-grid { grid-template-columns: 1fr; }
   .nav-links { gap: 14px; }
   .profile-name { font-size: 30px; }
@@ -1613,7 +1202,7 @@ html[lang="zh-CN"] .footer-title {
   <link rel="stylesheet" href="files/assets/scenario-cards.css?v=20260815">
   <link rel="stylesheet" href="files/assets/system-products.css?v=20261011-compact">
   <link rel="stylesheet" href="files/assets/site-theme.css?v=20260917-consistency">
-  <link rel="stylesheet" href="files/assets/site-content.css?v=20261226-pub-impact">
+  <link rel="stylesheet" href="files/assets/site-content.css?v=20270101-project-timelines">
 </head>
 <body>
 <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
@@ -2071,217 +1660,172 @@ html[lang="zh-CN"] .footer-title {
       <section class="os-category" aria-labelledby="opensource-agents" data-os-category="agents">
         <h3 id="opensource-agents" class="os-category-heading" data-i18n="opensource.category.agents">LLMs and Agentic AI</h3>
         <div class="os-grid">
-          <div class="os-card">
-            <div class="os-body">
-              <div class="os-card-header">
-                <div class="os-card-title os-card-title-row">
-                  <div class="os-card-name">Agent-R1</div>
-                  <div class="os-card-meta">
-                    <span class="os-year">2025.04</span>
-                    <span class="os-venue">CIKM 2026 Demo Track</span>
-                    <a class="os-github" href="https://github.com/AgentR1/Agent-R1" target="_blank" rel="noopener">GitHub</a>
-                    <a class="os-github" href="https://agentr1.github.io/agent-r1/" target="_blank" rel="noopener">Website</a>
-                    <a class="os-github" href="https://agentr1.github.io/agent-r1/docs/" target="_blank" rel="noopener">Docs</a>
-                    <a class="os-github" href="https://doi.org/10.1145/3799682.3840255" target="_blank" rel="noopener">Paper</a>
-                    <a class="os-stars" href="https://github.com/AgentR1/Agent-R1/stargazers" aria-label="AgentR1/Agent-R1: 1661 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="AgentR1/Agent-R1" data-stars="1661">1661</span></a>
-                  </div>
-                </div>
+          <article class="os-card">
+            <div class="os-card-title-row">
+              <h4 class="os-card-name">Claw-R1</h4>
+              <time class="os-date" datetime="2026-03">2026.03</time>
+              <div class="os-card-meta">
+                <span class="os-venue">ICDM 2026 Demo Track</span>
+                <a class="os-github" href="https://github.com/AgentR1/Claw-R1" target="_blank" rel="noopener">GitHub</a>
+                <a class="os-github" href="https://agentr1.github.io/claw-r1/" target="_blank" rel="noopener">Website</a>
+                <a class="os-github" href="https://arxiv.org/abs/2606.09138v2" target="_blank" rel="noopener">Paper</a>
+                <a class="os-stars" href="https://github.com/AgentR1/Claw-R1/stargazers" aria-label="AgentR1/Claw-R1: 194 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="AgentR1/Claw-R1" data-stars="194">194</span></a>
               </div>
-              <div class="os-card-desc" data-i18n="opensource.agentR1">A modular reinforcement learning framework for training LLM agents through multi-turn interactions.</div>
             </div>
-          </div>
+            <div class="os-card-desc" data-i18n="opensource.agentWorld">A data infrastructure for collecting, evaluating, and curating multi-turn interactions to train LLM agents.</div>
+          </article>
 
-          <div class="os-card">
-            <div class="os-body">
-              <div class="os-card-header">
-                <div class="os-card-title os-card-title-row">
-                  <div class="os-card-name">Claw-R1</div>
-                  <div class="os-card-meta">
-                    <span class="os-year">2026.03</span>
-                    <span class="os-venue">ICDM 2026 Demo Track</span>
-                    <a class="os-github" href="https://github.com/AgentR1/Claw-R1" target="_blank" rel="noopener">GitHub</a>
-                    <a class="os-github" href="https://agentr1.github.io/claw-r1/" target="_blank" rel="noopener">Website</a>
-                    <a class="os-github" href="https://arxiv.org/abs/2606.09138v2" target="_blank" rel="noopener">Paper</a>
-                    <a class="os-stars" href="https://github.com/AgentR1/Claw-R1/stargazers" aria-label="AgentR1/Claw-R1: 194 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="AgentR1/Claw-R1" data-stars="194">194</span></a>
-                  </div>
-                </div>
+          <article class="os-card">
+            <div class="os-card-title-row">
+              <h4 class="os-card-name">Agent-R1</h4>
+              <time class="os-date" datetime="2025-04">2025.04</time>
+              <div class="os-card-meta">
+                <span class="os-venue">CIKM 2026 Demo Track</span>
+                <a class="os-github" href="https://github.com/AgentR1/Agent-R1" target="_blank" rel="noopener">GitHub</a>
+                <a class="os-github" href="https://agentr1.github.io/agent-r1/" target="_blank" rel="noopener">Website</a>
+                <a class="os-github" href="https://agentr1.github.io/agent-r1/docs/" target="_blank" rel="noopener">Docs</a>
+                <a class="os-github" href="https://doi.org/10.1145/3799682.3840255" target="_blank" rel="noopener">Paper</a>
+                <a class="os-stars" href="https://github.com/AgentR1/Agent-R1/stargazers" aria-label="AgentR1/Agent-R1: 1661 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="AgentR1/Agent-R1" data-stars="1661">1661</span></a>
               </div>
-              <div class="os-card-desc" data-i18n="opensource.agentWorld">A data infrastructure for collecting, evaluating, and curating multi-turn interactions to train LLM agents.</div>
             </div>
-          </div>
+            <div class="os-card-desc" data-i18n="opensource.agentR1">A modular reinforcement learning framework for training LLM agents through multi-turn interactions.</div>
+          </article>
         </div>
       </section>
 
       <section class="os-category" aria-labelledby="opensource-timeseries" data-os-category="timeseries">
-        <h3 id="opensource-timeseries" class="os-category-heading" data-i18n="opensource.category.timeseries">Time Series Mining（Context-aware Prediction Intelligence）</h3>
+        <h3 id="opensource-timeseries" class="os-category-heading" data-i18n="opensource.category.timeseries">Time Series Intelligence</h3>
         <div class="os-grid">
-          <div class="os-card">
-            <div class="os-body">
-              <div class="os-card-header">
-                <div class="os-card-title os-card-title-row">
-                  <div class="os-card-name">AlphaCast</div>
-                  <div class="os-card-meta">
-                    <span class="os-venue">CIKM 2026</span>
-                    <a class="os-github" href="https://github.com/ustc-time-series/AlphaCast" target="_blank" rel="noopener">GitHub</a>
-                    <a class="os-github" href="https://arxiv.org/abs/2511.08947" target="_blank" rel="noopener">Paper</a>
-                    <a class="os-stars" href="https://github.com/ustc-time-series/AlphaCast/stargazers" aria-label="ustc-time-series/AlphaCast: 28 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-time-series/AlphaCast" data-stars="28">28</span></a>
-                  </div>
-                </div>
+          <article class="os-card">
+            <div class="os-card-title-row">
+              <h4 class="os-card-name">AdaCast</h4>
+              <time class="os-date" datetime="2026-08">2026.08</time>
+              <div class="os-card-meta">
+                <span class="os-venue">WSDM 2027</span>
+                <a class="os-github" href="https://github.com/Xiaoyu-Tao/AdaCast" target="_blank" rel="noopener">GitHub</a>
+                <a class="os-stars" href="https://github.com/Xiaoyu-Tao/AdaCast/stargazers" aria-label="Xiaoyu-Tao/AdaCast: 4 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="Xiaoyu-Tao/AdaCast" data-stars="4">4</span></a>
               </div>
-              <div class="os-card-desc" data-i18n="opensource.alphaCast">A forecasting agent framework that uses temporal features, domain knowledge, and past cases to generate and iteratively refine forecasts.</div>
             </div>
-          </div>
+            <div class="os-card-desc" data-i18n="opensource.adaCast">A context-aware forecasting agent that adapts how it uses evidence to revise time series forecasts.</div>
+          </article>
 
-          <div class="os-card">
-            <div class="os-body">
-              <div class="os-card-header">
-                <div class="os-card-title os-card-title-row">
-                  <div class="os-card-name">CastFSR</div>
-                  <div class="os-card-meta">
-                    <a class="os-github" href="https://github.com/Xiaoyu-Tao/CastFSR" target="_blank" rel="noopener">GitHub</a>
-                    <a class="os-github" href="https://arxiv.org/abs/2608.03031" target="_blank" rel="noopener">Paper</a>
-                    <a class="os-stars" href="https://github.com/Xiaoyu-Tao/CastFSR/stargazers" aria-label="Xiaoyu-Tao/CastFSR: 6 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="Xiaoyu-Tao/CastFSR" data-stars="6">6</span></a>
-                  </div>
-                </div>
+          <article class="os-card">
+            <div class="os-card-title-row">
+              <h4 class="os-card-name">CastFSR</h4>
+              <time class="os-date" datetime="2026-08">2026.08</time>
+              <div class="os-card-meta">
+                <a class="os-github" href="https://github.com/Xiaoyu-Tao/CastFSR" target="_blank" rel="noopener">GitHub</a>
+                <a class="os-github" href="https://arxiv.org/abs/2608.03031" target="_blank" rel="noopener">Paper</a>
+                <a class="os-stars" href="https://github.com/Xiaoyu-Tao/CastFSR/stargazers" aria-label="Xiaoyu-Tao/CastFSR: 6 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="Xiaoyu-Tao/CastFSR" data-stars="6">6</span></a>
               </div>
-              <div class="os-card-desc" data-i18n="opensource.castFsr">A forecasting agent that builds a fast numerical baseline, revises it with contextual evidence when needed, and checks the result through reflection.</div>
             </div>
-          </div>
+            <div class="os-card-desc" data-i18n="opensource.castFsr">A forecasting agent that builds a fast numerical baseline, revises it with contextual evidence when needed, and checks the result through reflection.</div>
+          </article>
 
-          <div class="os-card">
-            <div class="os-body">
-              <div class="os-card-header">
-                <div class="os-card-title os-card-title-row">
-                  <div class="os-card-name">AdaCast</div>
-                  <div class="os-card-meta">
-                    <span class="os-venue">WSDM 2027</span>
-                    <a class="os-github" href="https://github.com/Xiaoyu-Tao/AdaCast" target="_blank" rel="noopener">GitHub</a>
-                    <a class="os-stars" href="https://github.com/Xiaoyu-Tao/AdaCast/stargazers" aria-label="Xiaoyu-Tao/AdaCast: 4 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="Xiaoyu-Tao/AdaCast" data-stars="4">4</span></a>
-                  </div>
-                </div>
+          <article class="os-card">
+            <div class="os-card-title-row">
+              <h4 class="os-card-name" data-i18n="opensource.name.castClaw">CastClaw</h4>
+              <time class="os-date" datetime="2026-04">2026.04</time>
+              <div class="os-card-meta">
+                <span class="os-venue">ICDM 2026 Demo Track</span>
+                <a class="os-github" href="https://github.com/ustc-time-series/CastClaw" target="_blank" rel="noopener">GitHub</a>
+                <a class="os-github" href="https://ustc-time-series.github.io/cast-claw/" target="_blank" rel="noopener">Website</a>
+                <a class="os-github" href="https://ustc-time-series.github.io/cast-claw/docs/" target="_blank" rel="noopener">Docs</a>
+                <a class="os-github" href="https://arxiv.org/abs/2608.30976" target="_blank" rel="noopener">Paper</a>
+                <a class="os-stars" href="https://github.com/ustc-time-series/CastClaw/stargazers" aria-label="ustc-time-series/CastClaw: 47 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-time-series/CastClaw" data-stars="47">47</span></a>
               </div>
-              <div class="os-card-desc" data-i18n="opensource.adaCast">A context-aware forecasting agent that adapts how it uses evidence to revise time series forecasts.</div>
             </div>
-          </div>
+            <div class="os-card-desc" data-i18n="opensource.castClaw">A human–AI collaboration framework for interactive time series forecasting. Users can refine tasks, provide domain knowledge, and review forecasts.</div>
+          </article>
 
-          <div class="os-card">
-            <div class="os-body">
-              <div class="os-card-header">
-                <div class="os-card-title os-card-title-row">
-                  <div class="os-card-name" data-i18n="opensource.name.castClaw">CastClaw</div>
-                  <div class="os-card-meta">
-                    <span class="os-year">2026.04</span>
-                    <span class="os-venue">ICDM 2026 Demo Track</span>
-                    <a class="os-github" href="https://github.com/ustc-time-series/CastClaw" target="_blank" rel="noopener">GitHub</a>
-                    <a class="os-github" href="https://ustc-time-series.github.io/cast-claw/" target="_blank" rel="noopener">Website</a>
-                    <a class="os-github" href="https://ustc-time-series.github.io/cast-claw/docs/" target="_blank" rel="noopener">Docs</a>
-                    <a class="os-github" href="https://arxiv.org/abs/2608.30976" target="_blank" rel="noopener">Paper</a>
-                    <a class="os-stars" href="https://github.com/ustc-time-series/CastClaw/stargazers" aria-label="ustc-time-series/CastClaw: 47 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-time-series/CastClaw" data-stars="47">47</span></a>
-                  </div>
-                </div>
+          <article class="os-card">
+            <div class="os-card-title-row">
+              <h4 class="os-card-name">AlphaCast</h4>
+              <time class="os-date" datetime="2026-04">2026.04</time>
+              <div class="os-card-meta">
+                <span class="os-venue">CIKM 2026</span>
+                <a class="os-github" href="https://github.com/ustc-time-series/AlphaCast" target="_blank" rel="noopener">GitHub</a>
+                <a class="os-github" href="https://arxiv.org/abs/2511.08947" target="_blank" rel="noopener">Paper</a>
+                <a class="os-stars" href="https://github.com/ustc-time-series/AlphaCast/stargazers" aria-label="ustc-time-series/AlphaCast: 28 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-time-series/AlphaCast" data-stars="28">28</span></a>
               </div>
-              <div class="os-card-desc" data-i18n="opensource.castClaw">A human–AI collaboration framework for interactive time series forecasting. Users can refine tasks, provide domain knowledge, and review forecasts.</div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="os-category" aria-labelledby="opensource-ai4ai" data-os-category="ai4ai">
-        <h3 id="opensource-ai4ai" class="os-category-heading" data-i18n="opensource.category.ai4ai">AI for AI</h3>
-        <div class="os-grid">
-          <div class="os-card">
-            <div class="os-body">
-              <div class="os-card-header">
-                <div class="os-card-title os-card-title-row">
-                  <div class="os-card-name">NeoResearch</div>
-                  <div class="os-card-meta">
-                    <a class="os-github" href="https://github.com/Kawai1Angel/NeoResearch" target="_blank" rel="noopener">GitHub</a>
-                    <a class="os-github" href="https://kawai1angel.github.io/NeoResearch/#top" target="_blank" rel="noopener">Website</a>
-                    <a class="os-github" href="https://arxiv.org/html/2611.18235" target="_blank" rel="noopener">Paper</a>
-                    <a class="os-stars" href="https://github.com/Kawai1Angel/NeoResearch/stargazers" aria-label="Kawai1Angel/NeoResearch: 7 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="Kawai1Angel/NeoResearch" data-stars="7">7</span></a>
-                  </div>
-                </div>
-              </div>
-              <div class="os-card-desc" data-i18n="opensource.neoResearch">An autonomous research agent that combines scientific literature and experimental experience to discover and optimize time series forecasting models.</div>
-            </div>
-          </div>
+            <div class="os-card-desc" data-i18n="opensource.alphaCast">A forecasting agent framework that uses temporal features, domain knowledge, and past cases to generate and iteratively refine forecasts.</div>
+          </article>
         </div>
       </section>
 
       <section class="os-category" aria-labelledby="opensource-science" data-os-category="science">
-        <h3 id="opensource-science" class="os-category-heading" data-i18n="opensource.category.science">AI for Science（Scientific Tool and Knowledge）</h3>
+        <h3 id="opensource-science" class="os-category-heading" data-i18n="opensource.category.science">AI for Data Mining &amp; Science</h3>
         <div class="os-grid">
-          <div class="os-card">
-            <div class="os-body">
-              <div class="os-card-header">
-                <div class="os-card-title os-card-title-row">
-                  <div class="os-card-name">Science-Star</div>
-                  <div class="os-card-meta">
-                    <span class="os-year">2025.08</span>
-                    <a class="os-github" href="https://github.com/ustc-ai4science/Science-Star" target="_blank" rel="noopener">GitHub</a>
-                    <a class="os-github" href="https://agentr1.github.io/agent-runtime/#science-star" target="_blank" rel="noopener">Website</a>
-                    <a class="os-stars" href="https://github.com/ustc-ai4science/Science-Star/stargazers" aria-label="ustc-ai4science/Science-Star: 757 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-ai4science/Science-Star" data-stars="757">757</span></a>
-                  </div>
-                </div>
+          <article class="os-card">
+            <div class="os-card-title-row">
+              <h4 class="os-card-name">NeoResearch</h4>
+              <time class="os-date" datetime="2026-11">2026.11</time>
+              <div class="os-card-meta">
+                <a class="os-github" href="https://github.com/Kawai1Angel/NeoResearch" target="_blank" rel="noopener">GitHub</a>
+                <a class="os-github" href="https://kawai1angel.github.io/NeoResearch/#top" target="_blank" rel="noopener">Website</a>
+                <a class="os-github" href="https://arxiv.org/html/2611.18235" target="_blank" rel="noopener">Paper</a>
+                <a class="os-stars" href="https://github.com/Kawai1Angel/NeoResearch/stargazers" aria-label="Kawai1Angel/NeoResearch: 7 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="Kawai1Angel/NeoResearch" data-stars="7">7</span></a>
               </div>
-              <div class="os-card-desc" data-i18n="opensource.scienceStar">An open-source platform for building and evaluating scientific AI agents, with modular tools and support for HLE and GAIA benchmarks.</div>
             </div>
-          </div>
+            <div class="os-card-desc" data-i18n="opensource.neoResearch">An autonomous research agent that combines scientific literature and experimental experience to discover and optimize time series forecasting models.</div>
+          </article>
 
-          <div class="os-card">
-            <div class="os-body">
-              <div class="os-card-header">
-                <div class="os-card-title os-card-title-row">
-                  <div class="os-card-name" data-i18n="opensource.name.paperScout">PaperScout</div>
-                  <div class="os-card-meta">
-                    <span class="os-year">2026.01</span>
-                    <span class="os-venue">EMNLP 2026</span>
-                    <a class="os-github" href="https://github.com/AgentR1/PaperScout" target="_blank" rel="noopener">GitHub</a>
-                    <a class="os-github" href="https://agentr1.github.io/paperscout/" target="_blank" rel="noopener">Website</a>
-                    <a class="os-github" href="https://arxiv.org/abs/2601.10029" target="_blank" rel="noopener">Paper</a>
-                    <a class="os-stars" href="https://github.com/AgentR1/PaperScout/stargazers" aria-label="AgentR1/PaperScout: 9 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="AgentR1/PaperScout" data-stars="9">9</span></a>
-                  </div>
-                </div>
+          <article class="os-card">
+            <div class="os-card-title-row">
+              <h4 class="os-card-name">Academic Search</h4>
+              <time class="os-date" datetime="2026-04">2026.04</time>
+              <div class="os-card-meta">
+                <a class="os-github" href="https://github.com/ustc-ai4science/academic-search" target="_blank" rel="noopener">GitHub</a>
+                <a class="os-stars" href="https://github.com/ustc-ai4science/academic-search/stargazers" aria-label="ustc-ai4science/academic-search: 616 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-ai4science/academic-search" data-stars="616">616</span></a>
               </div>
-              <div class="os-card-desc" data-i18n="opensource.paperScout">An autonomous scientific literature retrieval agent that refines search strategies through multi-turn interaction.</div>
             </div>
-          </div>
+            <div class="os-card-desc" data-i18n="opensource.academicSearch">A literature search tool for AI agents, supporting scholarly retrieval, metadata verification, and BibTeX export.</div>
+          </article>
 
-          <div class="os-card">
-            <div class="os-body">
-              <div class="os-card-header">
-                <div class="os-card-title os-card-title-row">
-                  <div class="os-card-name">Academic Search</div>
-                  <div class="os-card-meta">
-                    <span class="os-year">2026.04</span>
-                    <a class="os-github" href="https://github.com/ustc-ai4science/academic-search" target="_blank" rel="noopener">GitHub</a>
-                    <a class="os-stars" href="https://github.com/ustc-ai4science/academic-search/stargazers" aria-label="ustc-ai4science/academic-search: 616 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-ai4science/academic-search" data-stars="616">616</span></a>
-                  </div>
-                </div>
+          <article class="os-card">
+            <div class="os-card-title-row">
+              <h4 class="os-card-name" data-i18n="opensource.name.paperScout">PaperScout</h4>
+              <time class="os-date" datetime="2026-01">2026.01</time>
+              <div class="os-card-meta">
+                <span class="os-venue">EMNLP 2026</span>
+                <a class="os-github" href="https://github.com/AgentR1/PaperScout" target="_blank" rel="noopener">GitHub</a>
+                <a class="os-github" href="https://agentr1.github.io/paperscout/" target="_blank" rel="noopener">Website</a>
+                <a class="os-github" href="https://arxiv.org/abs/2601.10029" target="_blank" rel="noopener">Paper</a>
+                <a class="os-stars" href="https://github.com/AgentR1/PaperScout/stargazers" aria-label="AgentR1/PaperScout: 9 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="AgentR1/PaperScout" data-stars="9">9</span></a>
               </div>
-              <div class="os-card-desc" data-i18n="opensource.academicSearch">A literature search tool for AI agents, supporting scholarly retrieval, metadata verification, and BibTeX export.</div>
             </div>
-          </div>
+            <div class="os-card-desc" data-i18n="opensource.paperScout">An autonomous scientific literature retrieval agent that refines search strategies through multi-turn interaction.</div>
+          </article>
+
+          <article class="os-card">
+            <div class="os-card-title-row">
+              <h4 class="os-card-name">Science-Star</h4>
+              <time class="os-date" datetime="2025-08">2025.08</time>
+              <div class="os-card-meta">
+                <a class="os-github" href="https://github.com/ustc-ai4science/Science-Star" target="_blank" rel="noopener">GitHub</a>
+                <a class="os-github" href="https://agentr1.github.io/agent-runtime/#science-star" target="_blank" rel="noopener">Website</a>
+                <a class="os-stars" href="https://github.com/ustc-ai4science/Science-Star/stargazers" aria-label="ustc-ai4science/Science-Star: 757 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-ai4science/Science-Star" data-stars="757">757</span></a>
+              </div>
+            </div>
+            <div class="os-card-desc" data-i18n="opensource.scienceStar">An open-source platform for building and evaluating scientific AI agents, with modular tools and support for HLE and GAIA benchmarks.</div>
+          </article>
         </div>
       </section>
     </div>
 
     <!-- Temporarily hidden: CrabShrimp open source project.
-    <div class="os-card">
-      <div class="os-body">
-        <div class="os-card-header">
-          <div class="os-card-title os-card-title-row">
-            <div class="os-card-name">CrabShrimp</div>
-            <div class="os-card-meta">
-              <span class="os-year">2026.03</span>
-              <a class="os-github" href="https://github.com/Xiaoyu-Tao/CrabShrimp" target="_blank" rel="noopener">GitHub</a>
-              <a class="os-stars" href="https://github.com/Xiaoyu-Tao/CrabShrimp/stargazers" aria-label="Xiaoyu-Tao/CrabShrimp: 3 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="Xiaoyu-Tao/CrabShrimp" data-stars="3">3</span></a>
-            </div>
-          </div>
+    <article class="os-card">
+      <div class="os-card-title-row">
+        <h4 class="os-card-name">CrabShrimp</h4>
+        <time class="os-date" datetime="2026-03">2026.03</time>
+        <div class="os-card-meta">
+          <a class="os-github" href="https://github.com/Xiaoyu-Tao/CrabShrimp" target="_blank" rel="noopener">GitHub</a>
+          <a class="os-stars" href="https://github.com/Xiaoyu-Tao/CrabShrimp/stargazers" aria-label="Xiaoyu-Tao/CrabShrimp: 3 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="Xiaoyu-Tao/CrabShrimp" data-stars="3">3</span></a>
         </div>
-        <div class="os-card-desc"><span class="os-inline-highlight">CrabShrimp</span> is an open-source <strong>multi-agent runtime framework</strong> for <strong>collaborative decision-making and autonomous evolution</strong>. It integrates <strong>Dragon-King orchestration</strong> for task planning, <strong>Coral-Meeting</strong> for consensus-based coordination among agents, and <strong>Shell-Molting</strong> for post-task self-evolution driven by performance signals. With built-in roles (Planner, Executor, Critic, Verifier, Summarizer), <strong>SQLite-backed memory</strong>, skill extraction, and resource governance, CrabShrimp enables agent teams that <strong>adapt their composition over time</strong> and support optional human oversight — compatible with multiple LLM backends via LiteLLM.</div>
       </div>
-    </div>
+      <div class="os-card-desc"><span class="os-inline-highlight">CrabShrimp</span> is an open-source <strong>multi-agent runtime framework</strong> for <strong>collaborative decision-making and autonomous evolution</strong>. It integrates <strong>Dragon-King orchestration</strong> for task planning, <strong>Coral-Meeting</strong> for consensus-based coordination among agents, and <strong>Shell-Molting</strong> for post-task self-evolution driven by performance signals. With built-in roles (Planner, Executor, Critic, Verifier, Summarizer), <strong>SQLite-backed memory</strong>, skill extraction, and resource governance, CrabShrimp enables agent teams that <strong>adapt their composition over time</strong> and support optional human oversight — compatible with multiple LLM backends via LiteLLM.</div>
+    </article>
     -->
 
     <a class="section-more" href="projects.html" data-i18n="opensource.more">All projects &amp; technical details →</a>
@@ -2295,108 +1839,80 @@ html[lang="zh-CN"] .footer-title {
     <h2 id="datasets" class="section-heading" data-i18n="datasets.heading">Benchmarks &amp; Datasets</h2>
     <div class="dataset-categories">
       <section class="dataset-category" aria-labelledby="datasets-timeseries" data-dataset-category="timeseries">
-        <h3 id="datasets-timeseries" class="dataset-category-heading" data-i18n="datasets.category.timeseries">Time Series Mining（Context-aware Prediction Intelligence）</h3>
+        <h3 id="datasets-timeseries" class="dataset-category-heading" data-i18n="datasets.category.timeseries">Time Series Intelligence</h3>
         <div class="dataset-grid">
           <article class="dataset-card">
-            <div class="dataset-kicker" data-i18n="datasets.world2tsKicker">Time Series Mining · Real-world Event Context</div>
-            <div class="dataset-card-header">
-              <div class="dataset-card-title dataset-card-title-row">
-                <div class="dataset-title-main">
-                  <span class="dataset-name">World2TS</span>
-                  <a class="dataset-inline-link" href="https://arxiv.org/abs/2610.14861" target="_blank" rel="noopener">Paper</a>
-                </div>
-                <div class="dataset-card-meta">
-                  <span class="os-year">2026.10</span>
-                  <a class="dataset-repo-link" href="https://world2ts.github.io/" target="_blank" rel="noopener">Website</a>
-                  <a class="dataset-repo-link" href="https://github.com/yangjq713/World2TS" target="_blank" rel="noopener">GitHub</a>
-                  <a class="dataset-repo-link" href="https://huggingface.co/datasets/JJqian/world2ts-data" target="_blank" rel="noopener">Dataset</a>
-                  <a class="dataset-stars" href="https://github.com/yangjq713/World2TS/stargazers" aria-label="yangjq713/World2TS: 4 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="yangjq713/World2TS" data-stars="4">4</span></a>
-                </div>
-              </div>
-            </div>
-            <div class="dataset-card-desc" data-i18n="datasets.world2ts">A human-reviewed dataset linking time series across six domains to real-world events for context-aware forecasting.</div>
-          </article>
-
-          <article class="dataset-card">
-            <div class="dataset-kicker" data-i18n="datasets.castWorldKicker">Time Series Mining · Agentic Forecasting Benchmark</div>
-            <div class="dataset-card-header">
-              <div class="dataset-card-title dataset-card-title-row">
-                <div class="dataset-title-main">
-                  <span class="dataset-name">CastWorld</span>
-                  <a class="dataset-inline-link" href="https://arxiv.org/abs/2611.15262" target="_blank" rel="noopener">Paper</a>
-                </div>
-                <div class="dataset-card-meta">
-                  <span class="os-year">2026.11</span>
-                  <a class="dataset-repo-link" href="https://castworld-bench.github.io/" target="_blank" rel="noopener">Website</a>
-                  <a class="dataset-repo-link" href="https://github.com/CastWorld-Bench/CastWorld" target="_blank" rel="noopener">GitHub</a>
-                  <a class="dataset-repo-link" href="https://github.com/CastWorld-Bench/CastWorld/blob/main/docs/AB_DATA.md" target="_blank" rel="noopener">Dataset</a>
-                  <a class="dataset-stars" href="https://github.com/CastWorld-Bench/CastWorld/stargazers" aria-label="CastWorld-Bench/CastWorld: 4 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="CastWorld-Bench/CastWorld" data-stars="4">4</span></a>
-                </div>
+            <div class="dataset-card-title-row">
+              <h4 class="dataset-name">CastWorld</h4>
+              <time class="dataset-date" datetime="2026-11">2026.11</time>
+              <div class="dataset-card-meta">
+                <a class="dataset-repo-link" href="https://github.com/CastWorld-Bench/CastWorld" target="_blank" rel="noopener">GitHub</a>
+                <a class="dataset-repo-link" href="https://castworld-bench.github.io/" target="_blank" rel="noopener">Website</a>
+                <a class="dataset-repo-link" href="https://arxiv.org/abs/2611.15262" target="_blank" rel="noopener">Paper</a>
+                <a class="dataset-repo-link" href="https://github.com/CastWorld-Bench/CastWorld/blob/main/docs/AB_DATA.md" target="_blank" rel="noopener">Dataset</a>
+                <a class="dataset-stars" href="https://github.com/CastWorld-Bench/CastWorld/stargazers" aria-label="CastWorld-Bench/CastWorld: 4 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="CastWorld-Bench/CastWorld" data-stars="4">4</span></a>
               </div>
             </div>
             <div class="dataset-card-desc" data-i18n="datasets.castWorld">A benchmark for context-aware agentic time series forecasting, combining contextual data, interactive tool use, and evaluation beyond predictive accuracy.</div>
           </article>
+
+          <article class="dataset-card">
+            <div class="dataset-card-title-row">
+              <h4 class="dataset-name">World2TS</h4>
+              <time class="dataset-date" datetime="2026-10">2026.10</time>
+              <div class="dataset-card-meta">
+                <a class="dataset-repo-link" href="https://github.com/yangjq713/World2TS" target="_blank" rel="noopener">GitHub</a>
+                <a class="dataset-repo-link" href="https://world2ts.github.io/" target="_blank" rel="noopener">Website</a>
+                <a class="dataset-repo-link" href="https://arxiv.org/abs/2610.14861" target="_blank" rel="noopener">Paper</a>
+                <a class="dataset-repo-link" href="https://huggingface.co/datasets/JJqian/world2ts-data" target="_blank" rel="noopener">Dataset</a>
+                <a class="dataset-stars" href="https://github.com/yangjq713/World2TS/stargazers" aria-label="yangjq713/World2TS: 4 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="yangjq713/World2TS" data-stars="4">4</span></a>
+              </div>
+            </div>
+            <div class="dataset-card-desc" data-i18n="datasets.world2ts">A human-reviewed dataset linking time series across six domains to real-world events for context-aware forecasting.</div>
+          </article>
         </div>
       </section>
       <section class="dataset-category" aria-labelledby="datasets-science" data-dataset-category="science">
-        <h3 id="datasets-science" class="dataset-category-heading" data-i18n="datasets.category.science">AI for Science（Scientific Tool and Knowledge）</h3>
+        <h3 id="datasets-science" class="dataset-category-heading" data-i18n="datasets.category.science">AI for Science</h3>
         <div class="dataset-grid">
           <article class="dataset-card">
-            <div class="dataset-kicker" data-i18n="datasets.paperArenaKicker">Scientific Literature · Agentic Evaluation</div>
-            <div class="dataset-card-header">
-              <div class="dataset-card-title-row">
-                <div class="dataset-title-main">
-                  <span class="dataset-name">PaperArena</span>
-                  <span class="dataset-topic" data-i18n="datasets.topicLiterature">Scientific Literature Mining</span>
-                  <a class="dataset-inline-link" href="https://arxiv.org/pdf/2510.10909" target="_blank" rel="noopener">Paper</a>
-                </div>
-                <div class="dataset-card-meta">
-                  <span class="os-year">2025.10</span>
-                  <span class="dataset-venue">WSDM 2027</span>
-                  <a class="dataset-repo-link" href="https://paperarena-ai.github.io/" target="_blank" rel="noopener">Website</a>
-                  <a class="dataset-repo-link" href="https://github.com/ustc-ai4science/PaperArena" target="_blank" rel="noopener">GitHub</a>
-                  <a class="dataset-stars" href="https://github.com/ustc-ai4science/PaperArena/stargazers" aria-label="ustc-ai4science/PaperArena: 18 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-ai4science/PaperArena" data-stars="18">18</span></a>
-                </div>
-              </div>
-            </div>
-            <div class="dataset-card-desc" data-i18n="datasets.paperArena">A benchmark for evaluating tool-augmented agentic reasoning over scientific literature.</div>
-          </article>
-
-          <article class="dataset-card">
-            <div class="dataset-kicker" data-i18n="datasets.scholarQuestKicker">Scientific Literature · Agentic Paper Search</div>
-            <div class="dataset-card-header">
-              <div class="dataset-card-title-row">
-                <div class="dataset-title-main">
-                  <span class="dataset-name">ScholarQuest</span>
-                  <span class="dataset-topic" data-i18n="datasets.topicLiterature">Scientific Literature Mining</span>
-                  <a class="dataset-inline-link" href="https://arxiv.org/abs/2606.20235" target="_blank" rel="noopener">Paper</a>
-                </div>
-                <div class="dataset-card-meta">
-                  <span class="os-year">2026.06</span>
-                  <a class="dataset-repo-link" href="https://github.com/pty12345/ScholarQuest" target="_blank" rel="noopener">GitHub</a>
-                  <a class="dataset-repo-link" href="https://github.com/pty12345/ScholarQuest/tree/main/datasets" target="_blank" rel="noopener">Dataset</a>
-                  <a class="dataset-stars" href="https://github.com/pty12345/ScholarQuest/stargazers" aria-label="pty12345/ScholarQuest: 4 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="pty12345/ScholarQuest" data-stars="4">4</span></a>
-                </div>
+            <div class="dataset-card-title-row">
+              <h4 class="dataset-name">ScholarQuest</h4>
+              <time class="dataset-date" datetime="2026-06">2026.06</time>
+              <div class="dataset-card-meta">
+                <a class="dataset-repo-link" href="https://github.com/pty12345/ScholarQuest" target="_blank" rel="noopener">GitHub</a>
+                <a class="dataset-repo-link" href="https://arxiv.org/abs/2606.20235" target="_blank" rel="noopener">Paper</a>
+                <a class="dataset-repo-link" href="https://github.com/pty12345/ScholarQuest/tree/main/datasets" target="_blank" rel="noopener">Dataset</a>
+                <a class="dataset-stars" href="https://github.com/pty12345/ScholarQuest/stargazers" aria-label="pty12345/ScholarQuest: 4 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="pty12345/ScholarQuest" data-stars="4">4</span></a>
               </div>
             </div>
             <div class="dataset-card-desc" data-i18n="datasets.scholarQuest">A benchmark that measures how thoroughly and efficiently academic search agents find relevant papers across four research intents.</div>
           </article>
 
           <article class="dataset-card">
-            <div class="dataset-kicker" data-i18n="datasets.chemTableKicker">AI for Science · Chemical Tables</div>
-            <div class="dataset-card-header">
-              <div class="dataset-card-title-row">
-                <div class="dataset-title-main">
-                  <span class="dataset-name">ChemTable</span>
-                  <span class="dataset-topic" data-i18n="datasets.topicLiterature">Scientific Literature Mining</span>
-                  <a class="dataset-inline-link" href="https://arxiv.org/abs/2506.11375" target="_blank" rel="noopener">Paper</a>
-                </div>
-                <div class="dataset-card-meta">
-                  <span class="os-year">2025.06</span>
-                  <span class="dataset-venue">KDD 2026</span>
-                  <a class="dataset-repo-link" href="https://github.com/ustc-ai4science/ChemTable" target="_blank" rel="noopener">GitHub</a>
-                  <a class="dataset-stars" href="https://github.com/ustc-ai4science/ChemTable/stargazers" aria-label="ustc-ai4science/ChemTable: 8 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-ai4science/ChemTable" data-stars="8">8</span></a>
-                </div>
+            <div class="dataset-card-title-row">
+              <h4 class="dataset-name">PaperArena</h4>
+              <time class="dataset-date" datetime="2025-10">2025.10</time>
+              <div class="dataset-card-meta">
+                <span class="dataset-venue">WSDM 2027</span>
+                <a class="dataset-repo-link" href="https://github.com/ustc-ai4science/PaperArena" target="_blank" rel="noopener">GitHub</a>
+                <a class="dataset-repo-link" href="https://paperarena-ai.github.io/" target="_blank" rel="noopener">Website</a>
+                <a class="dataset-repo-link" href="https://arxiv.org/pdf/2510.10909" target="_blank" rel="noopener">Paper</a>
+                <a class="dataset-stars" href="https://github.com/ustc-ai4science/PaperArena/stargazers" aria-label="ustc-ai4science/PaperArena: 18 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-ai4science/PaperArena" data-stars="18">18</span></a>
+              </div>
+            </div>
+            <div class="dataset-card-desc" data-i18n="datasets.paperArena">A benchmark for evaluating tool-augmented agentic reasoning over scientific literature.</div>
+          </article>
+
+          <article class="dataset-card">
+            <div class="dataset-card-title-row">
+              <h4 class="dataset-name">ChemTable</h4>
+              <time class="dataset-date" datetime="2025-06">2025.06</time>
+              <div class="dataset-card-meta">
+                <span class="dataset-venue">KDD 2026</span>
+                <a class="dataset-repo-link" href="https://github.com/ustc-ai4science/ChemTable" target="_blank" rel="noopener">GitHub</a>
+                <a class="dataset-repo-link" href="https://arxiv.org/abs/2506.11375" target="_blank" rel="noopener">Paper</a>
+                <a class="dataset-stars" href="https://github.com/ustc-ai4science/ChemTable/stargazers" aria-label="ustc-ai4science/ChemTable: 8 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="ustc-ai4science/ChemTable" data-stars="8">8</span></a>
               </div>
             </div>
             <div class="dataset-card-desc" data-i18n="datasets.chemTable">A benchmark for recognizing and understanding chemical tables in scientific literature.</div>
@@ -2407,40 +1923,28 @@ html[lang="zh-CN"] .footer-title {
         <h3 id="datasets-retrieval" class="dataset-category-heading" data-i18n="datasets.category.retrieval">Retrieval &amp; Recommendation</h3>
         <div class="dataset-grid">
           <article class="dataset-card">
-            <div class="dataset-kicker" data-i18n="datasets.kuaiSearchKicker">E-Commerce Search · Recall to Relevance</div>
-            <div class="dataset-card-header">
-              <div class="dataset-card-title-row">
-                <div class="dataset-title-main">
-                  <span class="dataset-name">KuaiSearch</span>
-                  <span class="dataset-topic" data-i18n="datasets.topicSearch">Search-based Recommendation</span>
-                  <a class="dataset-inline-link" href="https://arxiv.org/abs/2602.11518" target="_blank" rel="noopener">Paper</a>
-                </div>
-                <div class="dataset-card-meta">
-                  <span class="os-year">2026.02</span>
-                  <a class="dataset-repo-link" href="https://benchen4395.github.io/KuaiSearch/" target="_blank" rel="noopener">Website</a>
-                  <a class="dataset-repo-link" href="https://github.com/benchen4395/KuaiSearch" target="_blank" rel="noopener">GitHub</a>
-                  <a class="dataset-stars" href="https://github.com/benchen4395/KuaiSearch/stargazers" aria-label="benchen4395/KuaiSearch: 31 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="benchen4395/KuaiSearch" data-stars="31">31</span></a>
-                </div>
+            <div class="dataset-card-title-row">
+              <h4 class="dataset-name">KuaiSearch</h4>
+              <time class="dataset-date" datetime="2026-02">2026.02</time>
+              <div class="dataset-card-meta">
+                <a class="dataset-repo-link" href="https://github.com/benchen4395/KuaiSearch" target="_blank" rel="noopener">GitHub</a>
+                <a class="dataset-repo-link" href="https://benchen4395.github.io/KuaiSearch/" target="_blank" rel="noopener">Website</a>
+                <a class="dataset-repo-link" href="https://arxiv.org/abs/2602.11518" target="_blank" rel="noopener">Paper</a>
+                <a class="dataset-stars" href="https://github.com/benchen4395/KuaiSearch/stargazers" aria-label="benchen4395/KuaiSearch: 31 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="benchen4395/KuaiSearch" data-stars="31">31</span></a>
               </div>
             </div>
             <div class="dataset-card-desc" data-i18n="datasets.kuaiSearch">A large-scale e-commerce search dataset covering retrieval, ranking, and relevance assessment.</div>
           </article>
 
           <article class="dataset-card">
-            <div class="dataset-kicker" data-i18n="datasets.hohKicker">RAG Evaluation · Dynamic Benchmark</div>
-            <div class="dataset-card-header">
-              <div class="dataset-card-title-row">
-                <div class="dataset-title-main">
-                  <span class="dataset-name">HoH</span>
-                  <span class="dataset-topic" data-i18n="datasets.topicRag">Retrieval-Augmented Generation</span>
-                  <a class="dataset-inline-link" href="https://aclanthology.org/2025.acl-long.301.pdf" target="_blank" rel="noopener">Paper</a>
-                </div>
-                <div class="dataset-card-meta">
-                  <span class="os-year">2025.06</span>
-                  <span class="dataset-venue">ACL 2025</span>
-                  <a class="dataset-repo-link" href="https://github.com/0russwest0/HoH" target="_blank" rel="noopener">GitHub</a>
-                  <a class="dataset-stars" href="https://github.com/0russwest0/HoH/stargazers" aria-label="0russwest0/HoH: 7 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="0russwest0/HoH" data-stars="7">7</span></a>
-                </div>
+            <div class="dataset-card-title-row">
+              <h4 class="dataset-name">HoH</h4>
+              <time class="dataset-date" datetime="2025-06">2025.06</time>
+              <div class="dataset-card-meta">
+                <span class="dataset-venue">ACL 2025</span>
+                <a class="dataset-repo-link" href="https://github.com/0russwest0/HoH" target="_blank" rel="noopener">GitHub</a>
+                <a class="dataset-repo-link" href="https://aclanthology.org/2025.acl-long.301.pdf" target="_blank" rel="noopener">Paper</a>
+                <a class="dataset-stars" href="https://github.com/0russwest0/HoH/stargazers" aria-label="0russwest0/HoH: 7 GitHub stars" target="_blank" rel="noopener"><span aria-hidden="true">⭐</span> <span class="github-stars" data-repo="0russwest0/HoH" data-stars="7">7</span></a>
               </div>
             </div>
             <div class="dataset-card-desc" data-i18n="datasets.hoh">A dynamic benchmark for evaluating how outdated information affects retrieval-augmented generation.</div>
@@ -2743,19 +2247,16 @@ const i18n = {
     "opensource.scienceStar": "An open-source platform for building and evaluating scientific AI agents, with modular tools and support for HLE and GAIA benchmarks.",
     "opensource.academicSearch": "A literature search tool for AI agents, supporting scholarly retrieval, metadata verification, and BibTeX export.",
     "opensource.category.agents": "LLMs and Agentic AI",
-    "opensource.category.timeseries": "Time Series Mining（Context-aware Prediction Intelligence）",
-    "opensource.category.ai4ai": "AI for AI",
+    "opensource.category.timeseries": "Time Series Intelligence",
     "opensource.name.castClaw": "CastClaw",
     "opensource.name.paperScout": "PaperScout",
-    "opensource.category.science": "AI for Science（Scientific Tool and Knowledge）",
+    "opensource.category.science": "AI for Data Mining &amp; Science",
     "datasets.heading": "Benchmarks &amp; Datasets",
-    "datasets.category.science": "AI for Science（Scientific Tool and Knowledge）",
-    "datasets.category.timeseries": "Time Series Mining（Context-aware Prediction Intelligence）",
+    "datasets.category.science": "AI for Science",
+    "datasets.category.timeseries": "Time Series Intelligence",
     "datasets.category.retrieval": "Retrieval &amp; Recommendation",
     "datasets.world2ts": "A human-reviewed dataset linking time series across six domains to real-world events for context-aware forecasting.",
-    "datasets.world2tsKicker": "Time Series Mining · Real-world Event Context",
     "datasets.castWorld": "A benchmark for context-aware agentic time series forecasting, combining contextual data, interactive tool use, and evaluation beyond predictive accuracy.",
-    "datasets.castWorldKicker": "Time Series Mining · Agentic Forecasting Benchmark",
     "education.heading": "Education",
     "education.phd": "Sep. 2017 ~ Jun. 2023, Major: Computer Science and Technology, Ph.D. degree, <a href=\"http://www.ustc.edu.cn/\" target=\"_blank\" rel=\"noopener\"><strong>University of Science and Technology of China (USTC)</strong></a>, China",
     "education.bachelor": "Sep. 2013 ~ Jul. 2017, Major: Marketing Management, Bachelor of Management, <a href=\"http://www.hfut.edu.cn/\" target=\"_blank\" rel=\"noopener\"><strong>Hefei University of Technology (HFUT)</strong></a>, China",
@@ -2814,19 +2315,11 @@ const i18n = {
     "news.ijcai2026Papers": "<strong>[May. 2026]</strong> Congratulations to <strong>Xiaoyu Tao</strong> and <strong>Bohou Zhang</strong> on our papers (<strong>TokenCast</strong> and <strong>ScholarSum</strong>) being accepted to <strong>IJCAI 2026</strong>!",
     "news.icml2026Papers": "<strong>[May. 2026]</strong> Congratulations to <strong>Yaguo Liu</strong> and <strong>Xiaoyu Tao</strong> on our papers (<strong>CoGenCast</strong> and <strong>MemCast</strong>) being accepted to <strong>ICML 2026</strong>!",
     "news.contextualCognitionSurvey": "<strong>[Apr. 2026]</strong> 📄 We released the preprint version of our survey on <strong>LLM-based agents</strong> from the <strong>contextual cognition perspective</strong> on <a href=\"https://www.preprints.org/manuscript/202604.0935\" target=\"_blank\" rel=\"noopener\"><strong>Preprints.org</strong></a>: <strong>\"A Comprehensive Survey of the LLM-Based Agent: The Contextual Cognition Perspective\"</strong>.",
-    "datasets.topicRag": "Retrieval-Augmented Generation",
-    "datasets.topicSearch": "Search-based Recommendation",
-    "datasets.topicLiterature": "Scientific Literature Mining",
-    "datasets.hohKicker": "RAG Evaluation · Dynamic Benchmark",
-    "datasets.kuaiSearchKicker": "E-Commerce Search · Recall to Relevance",
-    "datasets.chemTableKicker": "AI for Science · Chemical Tables",
-    "datasets.paperArenaKicker": "Scientific Literature · Agentic Evaluation",
     "datasets.hoh": "A dynamic benchmark for evaluating how outdated information affects retrieval-augmented generation.",
     "datasets.kuaiSearch": "A large-scale e-commerce search dataset covering retrieval, ranking, and relevance assessment.",
     "datasets.chemTable": "A benchmark for recognizing and understanding chemical tables in scientific literature.",
     "datasets.paperArena": "A benchmark for evaluating tool-augmented agentic reasoning over scientific literature.",
     "datasets.scholarQuest": "A benchmark that measures how thoroughly and efficiently academic search agents find relevant papers across four research intents.",
-    "datasets.scholarQuestKicker": "Scientific Literature · Agentic Paper Search",
     "opensource.webMind": "<span class=\"os-inline-highlight\">WebMind</span> is a <strong>web-task skill</strong> for <strong>AI agents</strong>. It completes web search, reading, navigation, and interaction in an <strong>isolated, persistent browser environment</strong>, with built-in support for <strong>screenshots</strong>, <strong>mouse and keyboard control</strong>, and <strong>reusable local experience</strong>. It requires <strong>no Google sign-in</strong> and does not use personal data from the user's everyday Chrome profile by default, making it especially suitable for <strong>topic research</strong>, <strong>information collection</strong>, and <strong>repeatable web workflows</strong>.",
     "opensource.tabClaw": "<span class=\"os-inline-highlight\">TabClaw</span> is an open-source agentic framework that empowers LLMs to reason over <strong>complex, real-world tabular data</strong>. It decomposes table-centric tasks into <strong>structured sub-goals</strong>, equips agents with <strong>code execution</strong>, <strong>schema-aware lookup</strong>, and <strong>formula tools</strong>, and coordinates them through <strong>multi-step decision workflows</strong>. TabClaw is designed to tackle challenges beyond flat QA — including <strong>multi-hop joins</strong>, <strong>conditional aggregation</strong>, and <strong>cross-table inference</strong> — making it suitable for enterprise data analysis and scientific table understanding.",
     "opensource.castFactory": "<span class=\"os-inline-highlight\">CastFactory（炼星坊）</span> is an open-source framework for <strong>LLM-driven time series forecasting model training</strong>, designed to make it <strong>extremely easy</strong> for users to build and adapt TSF models with modern large-model pipelines. It provides a unified and practical workflow for <strong>continued pre-training (CPT)</strong>, <strong>supervised fine-tuning (SFT)</strong>, and <strong>reinforcement learning (RL)</strong>, helping researchers and practitioners develop, optimize, and evaluate LLM-based forecasting systems with much lower engineering overhead.",
@@ -2947,19 +2440,16 @@ const i18n = {
     "opensource.scienceStar": "用于构建和评测科学智能体的开源平台，提供模块化工具，支持 HLE 和 GAIA 基准评测。",
     "opensource.academicSearch": "面向 AI 智能体的文献检索工具，支持学术检索、元数据核验与 BibTeX 导出。",
     "opensource.category.agents": "大模型与智能体",
-    "opensource.category.timeseries": "时序数据挖掘（情境感知预测智能）",
-    "opensource.category.ai4ai": "AI for AI",
+    "opensource.category.timeseries": "时序智能",
     "opensource.name.castClaw": "CastClaw（星辰）",
     "opensource.name.paperScout": "PaperScout（科言乐问）",
-    "opensource.category.science": "AI for Science（Scientific Tool and Knowledge）",
+    "opensource.category.science": "AI for Data Mining &amp; Science",
     "datasets.heading": "基准与数据集",
-    "datasets.category.science": "科学智能（科学工具与知识）",
-    "datasets.category.timeseries": "时序数据挖掘（Context-aware Prediction Intelligence）",
+    "datasets.category.science": "科学智能",
+    "datasets.category.timeseries": "时序智能",
     "datasets.category.retrieval": "检索推荐",
     "datasets.world2ts": "经人工审核的情境感知预测数据集，将六个领域的时间序列与真实事件关联。",
-    "datasets.world2tsKicker": "时序数据挖掘 · 真实世界事件情境",
     "datasets.castWorld": "面向情境感知时序预测智能体的基准，整合多样情境数据、工具交互与超越预测准确率的综合评测。",
-    "datasets.castWorldKicker": "时序数据挖掘 · 智能体预测基准",
     "education.heading": "教育经历",
     "education.phd": "2017.09 ~ 2023.06，计算机科学与技术专业，博士，<a href=\"http://www.ustc.edu.cn/\" target=\"_blank\" rel=\"noopener\"><strong>中国科学技术大学（USTC）</strong></a>",
     "education.bachelor": "2013.09 ~ 2017.07，市场营销专业，管理学学士，<a href=\"http://www.hfut.edu.cn/\" target=\"_blank\" rel=\"noopener\"><strong>合肥工业大学（HFUT）</strong></a>",
@@ -3018,19 +2508,11 @@ const i18n = {
     "news.ijcai2026Papers": "<strong>[2026 年 5 月]</strong> 祝贺 <strong>Xiaoyu Tao</strong> 和 <strong>Bohou Zhang</strong>，我们的论文 <strong>TokenCast</strong> 和 <strong>ScholarSum</strong> 被 <strong>IJCAI 2026</strong> 录用！",
     "news.icml2026Papers": "<strong>[2026 年 5 月]</strong> 祝贺 <strong>Yaguo Liu</strong> 和 <strong>Xiaoyu Tao</strong>，我们的论文 <strong>CoGenCast</strong> 和 <strong>MemCast</strong> 被 <strong>ICML 2026</strong> 录用！",
     "news.contextualCognitionSurvey": "<strong>[2026 年 4 月]</strong> 📄 我们在 <a href=\"https://www.preprints.org/manuscript/202604.0935\" target=\"_blank\" rel=\"noopener\"><strong>Preprints.org</strong></a> 发布了从<strong>情境认知视角</strong>研究<strong>大模型智能体</strong>的综述预印本：<strong>“A Comprehensive Survey of the LLM-Based Agent: The Contextual Cognition Perspective”</strong>。",
-    "datasets.topicRag": "检索增强生成",
-    "datasets.topicSearch": "搜索推荐",
-    "datasets.topicLiterature": "科技文献挖掘",
-    "datasets.hohKicker": "RAG 评测 · 动态基准",
-    "datasets.kuaiSearchKicker": "电商搜索 · 从召回到相关性",
-    "datasets.chemTableKicker": "科学智能 · 化学表格",
-    "datasets.paperArenaKicker": "科学文献 · 智能体评测",
     "datasets.hoh": "评测过时信息对检索增强生成影响的动态基准。",
     "datasets.kuaiSearch": "覆盖召回、排序与相关性评估的大规模电商搜索数据集。",
     "datasets.chemTable": "面向科技文献中化学表格识别与理解的评测基准。",
     "datasets.paperArena": "评测智能体借助工具理解科学文献、开展推理的基准。",
     "datasets.scholarQuest": "面向学术文献检索智能体的基准，评测其在四类研究意图下的检索覆盖率与搜索效率。",
-    "datasets.scholarQuestKicker": "科技文献 · 智能体检索",
     "opensource.webMind": "<span class=\"os-inline-highlight\">WebMind</span> 是面向<strong>智能体</strong>的<strong>网页任务 Skill</strong>，在<strong>独立、持久化的浏览器环境</strong>中完成检索、阅读、导航与交互，支持<strong>截图、鼠标键盘操作和可复用的本地经验</strong>。它<strong>无需登录 Google</strong>，默认不使用日常 Chrome 配置中的个人数据，适用于<strong>主题调研、信息采集与可重复的网页工作流</strong>。",
     "opensource.tabClaw": "<span class=\"os-inline-highlight\">TabClaw</span> 是面向<strong>复杂真实表格数据</strong>的开源智能体框架。它将任务分解为<strong>结构化子目标</strong>，结合<strong>代码执行、模式感知检索与公式工具</strong>，通过<strong>多步决策流程</strong>完成推理，支持<strong>多跳连接、条件聚合与跨表推断</strong>，服务于企业数据分析与科学表格理解。",
     "opensource.castFactory": "<span class=\"os-inline-highlight\">CastFactory（炼星坊）</span> 是面向<strong>大模型驱动的时间序列预测模型训练</strong>的开源框架。它提供覆盖<strong>持续预训练（CPT）、监督微调（SFT）与强化学习（RL）</strong>的统一工作流，降低构建、适配、优化与评测时序预测模型的工程成本。",

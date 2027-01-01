@@ -243,7 +243,7 @@ test('homepage selected-publication filters and year groups remain accessible', 
 test('WebMind and the table-agent project are hidden from both project displays', () => {
   for (const html of [indexHtml, projectsHtml]) {
     const visible = html.replace(/<!--[\s\S]*?-->/g, '');
-    assert.doesNotMatch(visible, /<div class="os-card-name">(?:WebMind|TabMind|TabClaw)<\/div>/);
+    assert.doesNotMatch(visible, /<h4 class="os-card-name">(?:WebMind|TabMind|TabClaw)<\/h4>/);
     assert.doesNotMatch(visible, /data-repo="(?:AgentR1\/WebMind|ustc-table-mining\/TabClaw)"/);
     assert.doesNotMatch(visible, /data-(?:page-)?i18n="opensource\.(?:webMind|tabMind|tabClaw)"/);
   }
@@ -258,7 +258,7 @@ test('hidden WebMind and TabClaw cards remain recoverable without removing acade
   const hiddenCards = [...openSource.matchAll(/<!-- Temporarily hidden: (WebMind|TabClaw) open source project\.([\s\S]*?)-->/g)];
   assert.deepEqual(hiddenCards.map(match => match[1]), ['WebMind', 'TabClaw']);
   for (const [, name, markup] of hiddenCards) {
-    assert.ok(markup.includes(`<div class="os-card-name">${name}</div>`));
+    assert.ok(markup.includes(`<h4 class="os-card-name">${name}</h4>`));
     assert.match(markup, /class="os-card-desc"/);
     assert.match(markup, /class="os-github"/);
   }
@@ -266,26 +266,26 @@ test('hidden WebMind and TabClaw cards remain recoverable without removing acade
   assert.match(newsHtml, /<strong>TabClaw<\/strong>/);
 });
 
-test('NeoResearch has its own AI for AI category with current resource links on both project displays', () => {
+test('NeoResearch appears under AI for Data Mining & Science on both project displays', () => {
   for (const [page, html] of [['index.html', indexHtml], ['projects.html', projectsHtml]]) {
     const visible = html.replace(/<!--[\s\S]*?-->/g, '');
     const timeseries = visible.match(/<section\b[^>]*data-os-category="timeseries"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(timeseries, 'Time-series projects retain their category');
-    const timeSeriesNames = [...timeseries.matchAll(/<div class="os-card-name"[^>]*>([^<]+)<\/div>/g)].map(match => match[1]);
+    const timeSeriesNames = [...timeseries.matchAll(/<h4 class="os-card-name"[^>]*>([^<]+)<\/h4>/g)].map(match => match[1]);
     assert.deepEqual(timeSeriesNames, page === 'index.html'
-      ? ['AlphaCast', 'CastFSR', 'AdaCast', 'CastClaw']
-      : ['AlphaCast', 'CastFSR', 'AdaCast', 'CastClaw（星辰）', 'CastFactory（炼星坊）']);
-    const timeSeriesCards = timeseries.split('<div class="os-card">').slice(1);
+      ? ['AdaCast', 'CastFSR', 'CastClaw', 'AlphaCast']
+      : ['AdaCast', 'CastFSR', 'CastFactory（炼星坊）', 'CastClaw（星辰）', 'AlphaCast']);
+    const timeSeriesCards = timeseries.split('<article class="os-card">').slice(1);
     const adaCastCard = timeSeriesCards[timeSeriesNames.indexOf('AdaCast')];
     assert.doesNotMatch(adaCastCard, /<a\b[^>]*>\s*Paper\s*<\/a>/, `${page}: AdaCast has no standalone paper link`);
-    const ai4ai = visible.match(/<section\b[^>]*data-os-category="ai4ai"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-    assert.ok(ai4ai, `${page} includes the AI for AI category`);
-    assert.match(ai4ai, /<h3 id="opensource-ai4ai" class="os-category-heading" data-(?:page-)?i18n="opensource\.category\.ai4ai">AI for AI<\/h3>/);
-    const cards = ai4ai.split('<div class="os-card">').slice(1);
-    const names = cards.map(card => card.match(/<div class="os-card-name"[^>]*>([^<]+)<\/div>/)?.[1]);
-    assert.deepEqual(names, ['NeoResearch']);
-    assert.equal((visible.match(/<div class="os-card-name"[^>]*>NeoResearch<\/div>/g) || []).length, 1);
-    const neoResearch = cards[0];
+    const science = visible.match(/<section\b[^>]*data-os-category="science"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(science, `${page} includes the AI for Data Mining & Science category`);
+    assert.match(science, /<h3 id="opensource-science" class="os-category-heading" data-(?:page-)?i18n="opensource\.category\.science">AI for Data Mining &amp; Science<\/h3>/);
+    const cards = science.split('<article class="os-card">').slice(1);
+    const neoResearch = cards.find(card => card.includes('<h4 class="os-card-name">NeoResearch</h4>'));
+    assert.ok(neoResearch, `${page} groups NeoResearch with the science projects`);
+    assert.match(neoResearch, /<time class="os-date" datetime="2026-11">2026\.11<\/time>/);
+    assert.equal((visible.match(/<h4 class="os-card-name"[^>]*>NeoResearch<\/h4>/g) || []).length, 1);
     assert.deepEqual([...neoResearch.matchAll(/href="([^"]+)"/g)].map(match => match[1]).sort(), [
       'https://github.com/Kawai1Angel/NeoResearch',
       'https://kawai1angel.github.io/NeoResearch/#top',
@@ -310,15 +310,15 @@ test('open-source subpage matches shared homepage projects and venue badges', ()
   const subpageOnlyCardNames = ['CastFactory（炼星坊）'];
   const visible = (source) => source.replace(/<!--[\s\S]*?-->/g, '');
   const cardNames = (source) => [...visible(source).matchAll(
-    /<div class="os-card-name"[^>]*>([^<]+)<\/div>/g
+    /<h4 class="os-card-name"[^>]*>([^<]+)<\/h4>/g
   )].map((match) => ({ 'CastClaw（星辰）': 'CastClaw', 'PaperScout（科言乐问）': 'PaperScout' })[match[1]] || match[1]);
   const sortedCards = (source) => visible(source)
-    .split('<div class="os-card">').slice(1)
+    .split('<article class="os-card">').slice(1)
     .sort((left, right) => cardNames(left)[0].localeCompare(cardNames(right)[0]));
   const sharedSubpageOpenSource = sortedCards(subpageOpenSource)
     .filter((card) => !subpageOnlyCardNames.includes(cardNames(card)[0]))
-    .join('<div class="os-card">');
-  const sortedHomepageOpenSource = sortedCards(homepageOpenSource).join('<div class="os-card">');
+    .join('<article class="os-card">');
+  const sortedHomepageOpenSource = sortedCards(homepageOpenSource).join('<article class="os-card">');
   const normalizedMatches = (source, pattern) => [...visible(source).matchAll(pattern)]
     .map((match) => match[1].replace(/\s+/g, ' ').trim());
   const venueBadges = (source, className) => [...visible(source).matchAll(
@@ -327,7 +327,7 @@ test('open-source subpage matches shared homepage projects and venue badges', ()
 
   assert.deepEqual(cardNames(sharedSubpageOpenSource), cardNames(sortedHomepageOpenSource));
   for (const pattern of [
-    /<span class="os-year">([^<]+)<\/span>/g,
+    /<time class="os-date" datetime="([^"]+)">/g,
     /<a\b[^>]*href="(https?:[^"]+)"[^>]*>/g,
     /data-repo="([^"]+)"/g
   ]) {
@@ -343,7 +343,7 @@ test('open-source subpage matches shared homepage projects and venue badges', ()
   const sortedDatasetCards = (source) => [...visible(source).matchAll(
     /<article class="dataset-card">[\s\S]*?<\/article>/g
   )].map(([card]) => card).sort((left, right) => {
-    const name = (card) => normalizedMatches(card, /<span class="dataset-name">([^<]+)<\/span>/g)[0];
+    const name = (card) => normalizedMatches(card, /<h4 class="dataset-name">([^<]+)<\/h4>/g)[0];
     return name(left).localeCompare(name(right));
   }).join('\n');
   const homepageDatasets = sortedDatasetCards(sectionBetween(
@@ -361,8 +361,8 @@ test('open-source subpage matches shared homepage projects and venue badges', ()
     venueBadges(homepageDatasets, 'dataset-venue')
   );
   for (const pattern of [
-    /<span class="dataset-name">([^<]+)<\/span>/g,
-    /<span class="os-year">([^<]+)<\/span>/g,
+    /<h4 class="dataset-name">([^<]+)<\/h4>/g,
+    /<time class="dataset-date" datetime="([^"]+)">/g,
     /<a\b[^>]*href="(https?:[^"]+)"[^>]*>/g,
     /data-repo="([^"]+)"/g
   ]) {
@@ -376,33 +376,33 @@ test('open-source subpage matches shared homepage projects and venue badges', ()
 test('accepted open-source cards display their venue badges', () => {
   const agentR1Meta = sectionBetween(
     indexHtml,
-    '<div class="os-card-name">Agent-R1</div>',
+    '<h4 class="os-card-name">Agent-R1</h4>',
     '<div class="os-card-desc"'
   );
   const clawR1Meta = sectionBetween(
     indexHtml,
-    '<div class="os-card-name">Claw-R1</div>',
+    '<h4 class="os-card-name">Claw-R1</h4>',
     '<div class="os-card-desc"'
   );
   const castClawMeta = sectionBetween(
     indexHtml,
-    '<div class="os-card-name" data-i18n="opensource.name.castClaw">CastClaw</div>',
+    '<h4 class="os-card-name" data-i18n="opensource.name.castClaw">CastClaw</h4>',
     '<div class="os-card-desc"'
   );
   const tabClawMeta = sectionBetween(
     projectsHtml,
-    '<div class="os-card-name">TabClaw</div>',
+    '<h4 class="os-card-name">TabClaw</h4>',
     '<div class="os-card-desc"'
   );
   const paperScoutMeta = sectionBetween(
     indexHtml,
-    '<div class="os-card-name" data-i18n="opensource.name.paperScout">PaperScout</div>',
+    '<h4 class="os-card-name" data-i18n="opensource.name.paperScout">PaperScout</h4>',
     '<div class="os-card-desc"'
   );
 
   assert.match(
     agentR1Meta,
-    /<span class="os-year">2025\.04<\/span>\s*<span class="os-venue">CIKM 2026 Demo Track<\/span>\s*<a class="os-github" href="https:\/\/github\.com\/AgentR1\/Agent-R1"/
+    /<time class="os-date" datetime="2025-04">2025\.04<\/time>\s*<div class="os-card-meta">\s*<span class="os-venue">CIKM 2026 Demo Track<\/span>\s*<a class="os-github" href="https:\/\/github\.com\/AgentR1\/Agent-R1"/
   );
   assert.equal(count(agentR1Meta, /CIKM 2026/g), 1);
   assert.match(agentR1Meta, /href="https:\/\/doi\.org\/10\.1145\/3799682\.3840255"[^>]*>Paper<\/a>/);
@@ -412,12 +412,12 @@ test('accepted open-source cards display their venue badges', () => {
   assert.match(castClawMeta, /href="https:\/\/arxiv\.org\/abs\/2608\.30976"[^>]*>Paper<\/a>/);
   assert.match(
     tabClawMeta,
-    /<span class="os-year">2026\.03<\/span>\s*<span class="os-venue">CIKM 2026<\/span>\s*<a class="os-github" href="https:\/\/github\.com\/ustc-table-mining\/TabClaw"/
+    /<time class="os-date" datetime="2026-03">2026\.03<\/time>\s*<div class="os-card-meta">\s*<span class="os-venue">CIKM 2026<\/span>\s*<a class="os-github" href="https:\/\/github\.com\/ustc-table-mining\/TabClaw"/
   );
   assert.equal(count(tabClawMeta, /CIKM 2026/g), 1);
   assert.match(
     paperScoutMeta,
-    /<span class="os-year">2026\.01<\/span>\s*<span class="os-venue">EMNLP 2026<\/span>\s*<a class="os-github" href="https:\/\/github\.com\/AgentR1\/PaperScout"/
+    /<time class="os-date" datetime="2026-01">2026\.01<\/time>\s*<div class="os-card-meta">\s*<span class="os-venue">EMNLP 2026<\/span>\s*<a class="os-github" href="https:\/\/github\.com\/AgentR1\/PaperScout"/
   );
   assert.equal(count(paperScoutMeta, /EMNLP 2026/g), 1);
 });
@@ -425,26 +425,26 @@ test('accepted open-source cards display their venue badges', () => {
 test('accepted dataset cards display their venue badges', () => {
   const chemTableMeta = sectionBetween(
     indexHtml,
-    '<span class="dataset-name">ChemTable</span>',
+    '<h4 class="dataset-name">ChemTable</h4>',
     'data-i18n="datasets.chemTable"'
   );
   const hohMeta = sectionBetween(
     indexHtml,
-    '<span class="dataset-name">HoH</span>',
+    '<h4 class="dataset-name">HoH</h4>',
     'data-i18n="datasets.hoh"'
   );
 
   assert.match(
     chemTableMeta,
-    /<span class="os-year">2025\.06<\/span>\s*<span class="dataset-venue">KDD 2026<\/span>\s*<a class="dataset-repo-link" href="https:\/\/github\.com\/ustc-ai4science\/ChemTable"/
+    /<time class="dataset-date" datetime="2025-06">2025\.06<\/time>\s*<div class="dataset-card-meta">\s*<span class="dataset-venue">KDD 2026<\/span>\s*<a class="dataset-repo-link" href="https:\/\/github\.com\/ustc-ai4science\/ChemTable"/
   );
   assert.equal(count(chemTableMeta, /KDD 2026/g), 1);
   assert.match(
     hohMeta,
-    /<span class="os-year">2025\.06<\/span>\s*<span class="dataset-venue">ACL 2025<\/span>\s*<a class="dataset-repo-link" href="https:\/\/github\.com\/0russwest0\/HoH"/
+    /<time class="dataset-date" datetime="2025-06">2025\.06<\/time>\s*<div class="dataset-card-meta">\s*<span class="dataset-venue">ACL 2025<\/span>\s*<a class="dataset-repo-link" href="https:\/\/github\.com\/0russwest0\/HoH"/
   );
   assert.equal(count(hohMeta, /ACL 2025/g), 1);
-  assert.match(indexHtml, /\.os-venue,\s*\.dataset-venue\s*\{/);
+  assert.match(readFileSync(join(root, 'files/assets/site-content.css'), 'utf8'), /\.os-venue,\s*\.dataset-venue\s*\{/);
 });
 
 test('homepage supports visible focus and reduced-motion preferences', () => {

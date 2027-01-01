@@ -89,20 +89,22 @@ function declarations(selector, source = css) {
   return result;
 }
 
-test('open-source and dataset cards share calm white surfaces', () => {
-  for (const selector of ['.os-card', '.dataset-card']) {
-    const rule = declarations(selector);
-    assert.equal(rule.background, '#fff', `${selector} should use a white surface`);
-    assert.equal(rule['border-color'], '#dce6eb');
-    assert.equal(rule['border-radius'], '14px');
-    assert.equal(rule['box-shadow'], '0 3px 14px rgba(var(--accent-rgb), 0.04)');
+test('open projects and benchmarks share a dated timeline with compact outlined cards', () => {
+  for (const prefix of ['os', 'dataset']) {
+    const card = declarations(`.${prefix}-card`);
+    assert.equal(card.background, '#fff');
+    assert.equal(card.border, '1px solid #dce6eb');
+    assert.equal(card.position, 'relative');
+    assert.equal(declarations(`.${prefix}-date`).position, 'absolute');
+    assert.equal(declarations(`.${prefix}-card::after`)['border-radius'], '50%');
+    assert.match(declarations(`.${prefix}-card:not(:last-child)::before`).height, /100%.*var\(--row-gap\)/);
+  }
+  for (const part of ['grid', 'card', 'date', 'card-title-row', 'card-meta', 'card-desc']) {
+    assert.deepEqual(declarations(`.os-${part}`), declarations(`.dataset-${part}`), part);
   }
 });
 
-test('decorative card stripes and glow are removed without hiding card content', () => {
-  for (const selector of ['.os-card::before', '.dataset-card::before', '.dataset-card::after']) {
-    assert.equal(declarations(selector).display, 'none', `${selector} should be hidden`);
-  }
+test('cards do not lift or clip content', () => {
   for (const selector of ['.os-card:hover', '.dataset-card:hover']) {
     assert.equal(declarations(selector).transform, 'none', `${selector} must not lift`);
   }
@@ -110,7 +112,7 @@ test('decorative card stripes and glow are removed without hiding card content',
 });
 
 test('card metadata and project titles can wrap within the available width', () => {
-  for (const selector of ['.os-card-title-row', '.dataset-card-title-row', '.dataset-title-main', '.os-card-meta', '.dataset-card-meta']) {
+  for (const selector of ['.os-card-title-row', '.dataset-card-title-row', '.os-card-meta', '.dataset-card-meta']) {
     const rule = declarations(selector);
     assert.equal(rule['flex-wrap'], 'wrap', `${selector} needs wrapping`);
     assert.equal(rule['min-width'], '0');
@@ -122,16 +124,15 @@ test('card metadata and project titles can wrap within the available width', () 
 });
 
 test('long descriptions retain restrained emphasis even while hovering a dataset card', () => {
-  for (const selector of ['.os-card-desc', '.dataset-card-desc', '.dataset-card:hover .dataset-card-desc']) {
+  for (const selector of ['.os-card-desc', '.dataset-card-desc']) {
     assert.equal(declarations(selector).color, '#516773', selector);
   }
-  for (const selector of ['.os-card-desc strong', '.dataset-card-desc strong', '.dataset-card:hover .dataset-card-desc strong']) {
+  for (const selector of ['.os-card-desc strong', '.dataset-card-desc strong']) {
     const rule = declarations(selector);
     assert.equal(rule['font-weight'], '600', selector);
     assert.equal(rule.color, '#354e5b', selector);
   }
-  assert.equal(declarations('.dataset-card:hover .dataset-kicker').transform, 'none');
-  assert.equal(declarations('.dataset-card:hover .dataset-repo-link').transform, 'none');
+  assert.doesNotMatch(css, /\.dataset-card:hover\s+\.dataset-(?:card-desc|repo-link)/);
 });
 
 test('both research surfaces share the approved Prussian-blue application cards', () => {
@@ -187,10 +188,11 @@ test('shared prose defaults coexist with justified homepage research and left-al
 
 test('mobile card metadata stays beside its own card and filters remain usable touch targets', () => {
   const mobile = mediaBlock('(max-width: 680px)');
-  for (const selector of ['.os-card-title-row', '.dataset-card-title-row']) {
-    assert.equal(declarations(selector, mobile)['flex-direction'], 'column', selector);
+  for (const prefix of ['os', 'dataset']) {
+    assert.equal(declarations(`.${prefix}-date`, mobile).position, 'static');
+    assert.equal(declarations(`.${prefix}-card-title-row`, mobile)['grid-template-columns'], 'minmax(0, 1fr) auto');
+    assert.equal(declarations(`.${prefix}-card-meta`, mobile)['grid-column'], '1 / -1');
   }
-  assert.equal(declarations('.dataset-card-meta', mobile)['margin-left'], '0');
   assert.equal(declarations('.pub-filters')['flex-wrap'], 'wrap');
   assert.ok(Number.parseInt(declarations('.pub-filter-btn')['min-height'], 10) >= 40);
   assert.equal(declarations('.pub-filter-btn')['max-width'], '100%');

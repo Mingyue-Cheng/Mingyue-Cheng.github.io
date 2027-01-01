@@ -14,16 +14,16 @@ const sharedLiteral = sharedScript.match(/const translations = (\{[\s\S]*?\n  \}
 const sharedCopy = vm.runInNewContext(`(${sharedLiteral})`);
 const homepageProjectLabels = {
   en: {
-    'opensource.category.timeseries': 'Time Series Mining（Context-aware Prediction Intelligence）',
-    'opensource.category.ai4ai': 'AI for AI',
-    'opensource.category.science': 'AI for Science（Scientific Tool and Knowledge）',
+    'opensource.category.timeseries': 'Time Series Intelligence',
+    'datasets.category.timeseries': 'Time Series Intelligence',
+    'opensource.category.science': 'AI for Data Mining &amp; Science',
     'opensource.name.castClaw': 'CastClaw',
     'opensource.name.paperScout': 'PaperScout'
   },
   zh: {
-    'opensource.category.timeseries': '时序数据挖掘（情境感知预测智能）',
-    'opensource.category.ai4ai': 'AI for AI',
-    'opensource.category.science': 'AI for Science（Scientific Tool and Knowledge）',
+    'opensource.category.timeseries': '时序智能',
+    'datasets.category.timeseries': '时序智能',
+    'opensource.category.science': 'AI for Data Mining &amp; Science',
     'opensource.name.castClaw': 'CastClaw（星辰）',
     'opensource.name.paperScout': 'PaperScout（科言乐问）'
   }
@@ -144,8 +144,7 @@ for (const lang of ['en', 'zh']) {
 
   test(`${lang}: time-series project and dataset categories use their requested labels`, () => {
     for (const key of ['opensource.category.timeseries', 'datasets.category.timeseries']) {
-      const expected = homepageProjectLabels[lang][key]
-        || `${lang === 'en' ? 'Time Series Mining' : '时序数据挖掘'}（Context-aware Prediction Intelligence）`;
+      const expected = homepageProjectLabels[lang][key];
       assert.equal(homeCopy[lang][key], expected, `Homepage ${key}`);
       assert.equal(sharedCopy[lang].pages['projects.html'].content[key], expected, `Projects ${key}`);
     }
@@ -180,8 +179,8 @@ for (const lang of ['en', 'zh']) {
     assert.equal(homeCopy[lang]['opensource.category.science'], projectLabel);
     assert.equal(sharedCopy[lang].pages['projects.html'].content['opensource.category.science'], projectLabel);
     const expected = lang === 'en'
-      ? 'AI for Science（Scientific Tool and Knowledge）'
-      : '科学智能（科学工具与知识）';
+      ? 'AI for Science'
+      : '科学智能';
     assert.equal(homeCopy[lang]['datasets.category.science'], expected);
     assert.equal(sharedCopy[lang].pages['projects.html'].content['datasets.category.science'], expected);
   });
@@ -246,7 +245,7 @@ for (const lang of ['en', 'zh']) {
 
   test(`${lang}: project categories agree while homepage summaries remain shorter than full descriptions`, () => {
     const content = sharedCopy[lang].pages['projects.html'].content || {};
-    for (const key of Object.keys(homeCopy[lang]).filter((key) => /^(?:opensource|datasets)\.category\./.test(key) || ['datasets.castWorldKicker', 'datasets.scholarQuestKicker'].includes(key))) {
+    for (const key of Object.keys(homeCopy[lang]).filter((key) => /^(?:opensource|datasets)\.category\./.test(key))) {
       assert.equal(content[key], homeCopy[lang][key], key);
       keyedMarkup(read('projects.html'), 'data-page-i18n', key);
     }
@@ -288,8 +287,7 @@ test('project fallback headings and navigation consistently show Open Project', 
 test('time-series category fallback headings use their requested labels on both pages', () => {
   for (const [path, attribute] of [['index.html', 'data-i18n'], ['projects.html', 'data-page-i18n']]) {
     for (const key of ['opensource.category.timeseries', 'datasets.category.timeseries']) {
-      const expected = homepageProjectLabels.en[key]
-        || 'Time Series Mining（Context-aware Prediction Intelligence）';
+      const expected = homepageProjectLabels.en[key];
       assert.equal(plain(keyedMarkup(read(path), attribute, key)), expected, `${path}/${key}`);
     }
   }
@@ -299,7 +297,7 @@ test('homepage language switching preserves the requested project labels and dis
   const translate = home.match(/function translatePage\(lang\) \{[\s\S]*?\n\}\n\nfunction initLanguageToggle/)?.[0]
     .replace(/\n\nfunction initLanguageToggle$/, '');
   assert.ok(translate, 'Homepage translation function must exist');
-  const elements = [...Object.keys(homepageProjectLabels.en), 'datasets.category.timeseries'].map(key => ({
+  const elements = Object.keys(homepageProjectLabels.en).map(key => ({
     innerHTML: keyedMarkup(home, 'data-i18n', key),
     getAttribute: name => name === 'data-i18n' ? key : null
   }));
@@ -315,8 +313,7 @@ test('homepage language switching preserves the requested project labels and dis
     assert.equal(document.documentElement.lang, lang === 'zh' ? 'zh-CN' : 'en');
     for (const element of elements) {
       const key = element.getAttribute('data-i18n');
-      const expected = homepageProjectLabels[lang][key]
-        || `${lang === 'en' ? 'Time Series Mining' : '时序数据挖掘'}（Context-aware Prediction Intelligence）`;
+      const expected = homepageProjectLabels[lang][key];
       assert.equal(element.innerHTML, expected, key);
     }
   }
@@ -337,7 +334,7 @@ test('homepage research group headings and Research page directions match their 
 
 test('PaperScout uses its English homepage title while the projects page retains its Chinese name', () => {
   for (const path of ['index.html', 'projects.html']) {
-    const names = [...active(read(path)).matchAll(/<div class="os-card-name"[^>]*>([\s\S]*?)<\/div>/g)].map((match) => plain(match[1]));
+    const names = [...active(read(path)).matchAll(/<h4 class="os-card-name"[^>]*>([\s\S]*?)<\/h4>/g)].map((match) => plain(match[1]));
     assert.deepEqual(names.filter((name) => name.startsWith('PaperScout')), [path === 'index.html' ? 'PaperScout' : 'PaperScout（科言乐问）'], path);
   }
   assert.equal(keyedMarkup(home, 'data-i18n', 'opensource.name.paperScout'), homepageProjectLabels.en['opensource.name.paperScout']);
@@ -347,7 +344,7 @@ test('CastClaw keeps its project name and bilingual human–AI collaboration des
   const expected = 'CastClaw（星辰）';
   for (const [path, attribute] of [['index.html', 'data-i18n'], ['projects.html', 'data-page-i18n']]) {
     const html = active(read(path));
-    const names = [...html.matchAll(/<div class="os-card-name"[^>]*>([\s\S]*?)<\/div>/g)].map((match) => plain(match[1]));
+    const names = [...html.matchAll(/<h4 class="os-card-name"[^>]*>([\s\S]*?)<\/h4>/g)].map((match) => plain(match[1]));
     assert.deepEqual(names.filter((name) => name.startsWith('CastClaw')), [path === 'index.html' ? 'CastClaw' : expected], path);
     assert.ok(plain(keyedMarkup(html, attribute, 'opensource.castClaw')).length > 20, path);
     for (const href of ['https://github.com/ustc-time-series/CastClaw', 'https://ustc-time-series.github.io/cast-claw/', 'https://ustc-time-series.github.io/cast-claw/docs/']) {
@@ -376,8 +373,8 @@ test('homepage and news archive use the current CastClaw Chinese name', () => {
 
 test('science project and dataset fallback headings use their requested labels on both pages', () => {
   for (const [key, expected] of [
-    ['opensource.category.science', homepageProjectLabels.en['opensource.category.science']],
-    ['datasets.category.science', 'AI for Science（Scientific Tool and Knowledge）']
+    ['opensource.category.science', plain(homepageProjectLabels.en['opensource.category.science'])],
+    ['datasets.category.science', 'AI for Science']
   ]) {
     assert.equal(plain(keyedMarkup(home, 'data-i18n', key)), expected);
     assert.equal(plain(keyedMarkup(read('projects.html'), 'data-page-i18n', key)), expected);
@@ -420,24 +417,61 @@ test('Research replaces its former applications with three named directions', ()
   assert.doesNotMatch(research, /Personalized Intelligence|Research collections|research-relations-heading|research-scenario-heading/);
 });
 
+test('each Open Project timeline lists dated entries newest first in both views', () => {
+  const months = {
+    agents: ['2026-03', '2025-04'],
+    timeseries: ['2026-08', '2026-08', '2026-05', '2026-04', '2026-04'],
+    science: ['2026-11', '2026-04', '2026-01', '2025-08']
+  };
+  for (const page of ['index.html', 'projects.html']) {
+    const groups = active(read(page)).matchAll(/<section\b[^>]*data-os-category="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g);
+    for (const [, group, section] of groups) {
+      const entries = [...section.matchAll(/<article class="os-card">([\s\S]*?)<\/article>/g)];
+      const dates = entries.map(([, card]) => {
+        const date = card.match(/<time class="os-date" datetime="(\d{4}-\d{2})">([^<]+)<\/time>/);
+        assert.ok(date, `${page} ${group} needs a date on each card`);
+        assert.equal(date[2], date[1].replace('-', '.'));
+        assert.doesNotMatch(card, /class="os-year"/);
+        return date[1];
+      });
+      // CastFactory is exclusive to the complete project page.
+      const expected = page === 'index.html' && group === 'timeseries'
+        ? months[group].filter(month => month !== '2026-05') : months[group];
+      assert.deepEqual(dates, expected, `${page} ${group}`);
+    }
+  }
+});
+
 test('complete project and dataset pages use the homepage categories without dropping archive entries', () => {
   const projects = active(read('projects.html'));
-  for (const [attribute, expected] of [['data-os-category', ['agents', 'timeseries', 'ai4ai', 'science']], ['data-dataset-category', ['timeseries', 'science', 'retrieval']]]) {
+  for (const [attribute, expected] of [['data-os-category', ['agents', 'timeseries', 'science']], ['data-dataset-category', ['timeseries', 'science', 'retrieval']]]) {
     const values = (html) => [...html.matchAll(new RegExp(`${attribute}="([^"]+)"`, 'g'))].map((match) => match[1]);
     assert.deepEqual(values(projects), expected);
     assert.deepEqual(values(active(home)), expected);
   }
-  const names = [...projects.matchAll(/<div class="os-card-name">([\s\S]*?)<\/div>/g)].map((match) => plain(match[1]));
-  assert.deepEqual(names, ['Agent-R1', 'Claw-R1', 'AlphaCast', 'CastFSR', 'AdaCast', 'CastClaw（星辰）', 'CastFactory（炼星坊）', 'NeoResearch', 'Science-Star', 'PaperScout（科言乐问）', 'Academic Search']);
+  const names = [...projects.matchAll(/<h4 class="os-card-name">([\s\S]*?)<\/h4>/g)].map((match) => plain(match[1]));
+  assert.deepEqual(names, ['Claw-R1', 'Agent-R1', 'AdaCast', 'CastFSR', 'CastFactory（炼星坊）', 'CastClaw（星辰）', 'AlphaCast', 'NeoResearch', 'Academic Search', 'PaperScout（科言乐问）', 'Science-Star']);
   for (const source of [active(home), projects]) {
-    const datasetNames = html => [...html.matchAll(/<span class="dataset-name">([^<]+)<\/span>/g)].map(match => match[1]);
-    assert.deepEqual(datasetNames(source), ['World2TS', 'CastWorld', 'PaperArena', 'ScholarQuest', 'ChemTable', 'KuaiSearch', 'HoH']);
-    const timeseries = source.match(/<section\b[^>]*data-dataset-category="timeseries"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-    assert.ok(timeseries, 'Time-series datasets retain their category');
-    assert.deepEqual(datasetNames(timeseries), ['World2TS', 'CastWorld']);
-    const card = [...timeseries.matchAll(/<article class="dataset-card">[\s\S]*?<\/article>/g)][1]?.[0];
-    assert.ok(card, 'CastWorld follows World2TS as its own dataset card');
-    assert.match(card, /<span class="os-year">2026\.11<\/span>/);
+    const timeline = {
+      timeseries: [['CastWorld', '2026-11'], ['World2TS', '2026-10']],
+      science: [['ScholarQuest', '2026-06'], ['PaperArena', '2025-10'], ['ChemTable', '2025-06']],
+      retrieval: [['KuaiSearch', '2026-02'], ['HoH', '2025-06']]
+    };
+    const cards = new Map();
+    for (const [, category, section] of source.matchAll(/<section\b[^>]*data-dataset-category="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)) {
+      const entries = [...section.matchAll(/<article class="dataset-card">[\s\S]*?<\/article>/g)].map(([entry]) => {
+        const name = entry.match(/<h4 class="dataset-name">([^<]+)<\/h4>/)?.[1];
+        const date = entry.match(/<time class="dataset-date" datetime="(\d{4}-\d{2})">([^<]+)<\/time>/);
+        assert.ok(date, name);
+        assert.equal(date[2], date[1].replace('-', '.'), name);
+        assert.match(entry, /<div class="dataset-card-meta">[\s\S]*?class="dataset-repo-link"[^>]*>Paper<\/a>/);
+        assert.doesNotMatch(entry, /dataset-kicker|dataset-topic|os-year/);
+        cards.set(name, entry);
+        return [name, date[1]];
+      });
+      assert.deepEqual(entries, timeline[category], category);
+    }
+    const card = cards.get('CastWorld');
     assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map(match => match[1]).sort(), [
       'https://arxiv.org/abs/2611.15262',
       'https://castworld-bench.github.io/',
@@ -445,12 +479,7 @@ test('complete project and dataset pages use the homepage categories without dro
       'https://github.com/CastWorld-Bench/CastWorld/blob/main/docs/AB_DATA.md',
       'https://github.com/CastWorld-Bench/CastWorld/stargazers'
     ].sort());
-    const science = source.match(/<section\b[^>]*data-dataset-category="science"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-    assert.ok(science, 'Science datasets retain their category');
-    assert.deepEqual(datasetNames(science), ['PaperArena', 'ScholarQuest', 'ChemTable']);
-    const scholarQuest = [...science.matchAll(/<article class="dataset-card">[\s\S]*?<\/article>/g)][1]?.[0];
-    assert.ok(scholarQuest, 'ScholarQuest follows PaperArena as its own dataset card');
-    assert.match(scholarQuest, /<span class="os-year">2026\.06<\/span>/);
+    const scholarQuest = cards.get('ScholarQuest');
     assert.match(scholarQuest, /href="https:\/\/arxiv\.org\/abs\/2606\.20235"/);
   }
 });
@@ -470,10 +499,12 @@ test('Research updates its own footer while public pages retain shared-asset ver
     const updatedDay = path === 'research.html' ? 14 : 7;
     assert.ok(html.includes(`© 2026 Mingyue Cheng. Last updated on November ${updatedDay}, 2026.`), path);
     assert.match(html, /site-theme\.css\?v=20260917-consistency/, path);
-    const contentVersion = ['index.html', 'publications.html'].includes(path) ? '20261226-pub-impact' : '20261107-concise';
+    const contentVersion = ['index.html', 'projects.html'].includes(path)
+      ? '20270101-project-timelines'
+      : path === 'publications.html' ? '20261226-pub-impact' : '20261107-concise';
     assert.ok(html.includes(`site-content.css?v=${contentVersion}`), path);
     if (path !== 'index.html') {
-      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261228-model-releases', 'projects.html': '20261214-claw-r1', 'publications.html': '20261201-publication-types' };
+      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261228-model-releases', 'projects.html': '20261230-science-benchmarks', 'publications.html': '20261201-publication-types' };
       const version = versions[path] ?? '20261107-concise';
       assert.ok(html.includes(`site-language.js?v=${version}`), path);
     }

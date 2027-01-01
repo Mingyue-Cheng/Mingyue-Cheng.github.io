@@ -15,21 +15,21 @@ const publicHtmlSource = readdirSync(root)
   .join('\n');
 
 const expectedRepos = [
-  'AgentR1/Agent-R1',
   'AgentR1/Claw-R1',
-  'ustc-time-series/AlphaCast',
-  'Xiaoyu-Tao/CastFSR',
+  'AgentR1/Agent-R1',
   'Xiaoyu-Tao/AdaCast',
-  'ustc-time-series/CastClaw',
+  'Xiaoyu-Tao/CastFSR',
   'ustc-time-series/CastFactory',
+  'ustc-time-series/CastClaw',
+  'ustc-time-series/AlphaCast',
   'Kawai1Angel/NeoResearch',
-  'ustc-ai4science/Science-Star',
-  'AgentR1/PaperScout',
   'ustc-ai4science/academic-search',
-  'yangjq713/World2TS',
+  'AgentR1/PaperScout',
+  'ustc-ai4science/Science-Star',
   'CastWorld-Bench/CastWorld',
-  'ustc-ai4science/PaperArena',
+  'yangjq713/World2TS',
   'pty12345/ScholarQuest',
+  'ustc-ai4science/PaperArena',
   'ustc-ai4science/ChemTable',
   'benchen4395/KuaiSearch',
   '0russwest0/HoH'
@@ -177,25 +177,7 @@ test('visible GitHub star counts map to canonical repository and stargazer links
   const homepageMappings = extractMappings(indexHtml);
   const subpageMappings = extractMappings(projectsHtml);
 
-  const homepageRepos = [
-    'AgentR1/Agent-R1',
-    'AgentR1/Claw-R1',
-    'ustc-time-series/AlphaCast',
-    'Xiaoyu-Tao/CastFSR',
-    'Xiaoyu-Tao/AdaCast',
-    'ustc-time-series/CastClaw',
-    'Kawai1Angel/NeoResearch',
-    'ustc-ai4science/Science-Star',
-    'AgentR1/PaperScout',
-    'ustc-ai4science/academic-search',
-    'yangjq713/World2TS',
-    'CastWorld-Bench/CastWorld',
-    'ustc-ai4science/PaperArena',
-    'pty12345/ScholarQuest',
-    'ustc-ai4science/ChemTable',
-    'benchen4395/KuaiSearch',
-    '0russwest0/HoH'
-  ];
+  const homepageRepos = expectedRepos.filter(repo => repo !== 'ustc-time-series/CastFactory');
   assert.deepEqual(homepageMappings.map(({ repo }) => repo), homepageRepos);
   assert.deepEqual(subpageMappings.map(({ repo }) => repo), expectedRepos);
   assert.deepEqual(

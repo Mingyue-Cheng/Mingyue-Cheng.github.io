@@ -13,7 +13,7 @@ const sources = brands.map((brand) => `files/assets/industry/${brand === 'iflyte
 
 test('homepage requests the current content stylesheet for research alignment and industry logos', () => {
   const href = html.match(/href="(files\/assets\/site-content\.css[^\"]*)"/)?.[1];
-  assert.equal(href, 'files/assets/site-content.css?v=20261226-pub-impact');
+  assert.equal(href, 'files/assets/site-content.css?v=20270101-project-timelines');
 });
 
 test('the three selected public grants stay in order with full details linked and industry support separate', () => {

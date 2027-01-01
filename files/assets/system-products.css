@@ -117,6 +117,26 @@ html[lang] .systems-products .system-product-desc {
   }
 }
 
+/* ===== Foundation model artwork ===== */
+.foundation-model-feature {
+  display: grid;
+  gap: 4px 16px;
+}
+
+.foundation-model-artwork {
+  display: block;
+  align-self: center;
+  width: min(100%, 280px);
+  height: auto;
+  margin: 0 auto 12px;
+}
+
+@media (min-width: 900px) {
+  .foundation-model-feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .system-product-card {
     transition: none;

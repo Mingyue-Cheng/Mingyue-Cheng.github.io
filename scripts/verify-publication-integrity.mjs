@@ -605,11 +605,12 @@ test('proceedings volumes and IJCAI 2025 presentation locations match on both li
 
 test('both publication lists group each year by paper type and retain all entries', () => {
   const journalTitles = [
-    ['2027', ['A Survey on Table Mining with Large Language Models: Challenges, Advancements and Prospects']],
+    ['2027', []],
     ['2026', [
       'A Survey on Knowledge-Oriented Retrieval-Augmented Generation',
       'A Comprehensive Survey of Time Series Forecasting: Concepts, Challenges, and Future Directions',
-      'InstructTime++: Time Series Classification with Multimodal Language Modeling via Implicit Feature Enhancement'
+      'InstructTime++: Time Series Classification with Multimodal Language Modeling via Implicit Feature Enhancement',
+      'A Survey on Table Mining with Large Language Models: Challenges, Advancements and Prospects'
     ]],
     ['2025', ['Hierarchical Multimodal LLMs with Semantic Space Alignment for Enhanced Time Series Classification']],
     ['2024', ['A general tail item representation enhancement framework for sequential recommendation']],
@@ -883,31 +884,31 @@ for (const [page, source] of pages) {
     const geoMindTitle = 'GeoMind: An Agentic Workflow for Lithology Classification with Reasoned Tool Invocation';
     const scholarQuestTitle = 'ScholarQuest: A Taxonomy-Guided Benchmark for Agentic Academic Paper Search in Open Literature Environments';
     assert.deepEqual(entries.map(publicationTitle), [
+      scholarQuestTitle,
+      'CAPO: Critic-Guided Action-Aligned Policy Optimization for Advancing LLM Agent Capabilities',
       geoMindTitle,
       'One Forecast, One World: Adaptive Evidence Reasoning for Context-Aware Time Series Forecasting',
       'PaperArena: An Evaluation Benchmark for Tool-Augmented Agentic Reasoning on Scientific Literature',
-      'SheetCompass: Hierarchical Relation Graphs for Agentic Spreadsheet Reasoning',
-      'CAPO: Critic-Guided Action-Aligned Policy Optimization for Advancing LLM Agent Capabilities',
-      scholarQuestTitle
+      'SheetCompass: Hierarchical Relation Graphs for Agentic Spreadsheet Reasoning'
     ]);
     for (const entry of entries) {
       assert.match(textFromHtml(entry), /accepted/i);
       assert.doesNotMatch(textFromHtml(entry), /preprint|under review/i);
     }
-    const scholarQuest = entries.at(-1);
+    const scholarQuest = entries[0];
     assert.equal(textFromHtml(scholarQuest).split(scholarQuestTitle)[0].trim(), 'Tingyue Pan, Mingyue Cheng*, Daoyu Wang, Yitong Zhou, Jie Ouyang, Qi Liu,');
     assert.ok(scholarQuest.includes('<em>ICLR</em>, San Francisco, California, USA, 2027 (accepted).'));
     assert.match(scholarQuest, /href="https:\/\/arxiv\.org\/abs\/2606\.20235"[^>]*>arXiv version<\/a>/);
-    const geoMind = entries[0];
+    const geoMind = entries[2];
     assert.equal(textFromHtml(geoMind).split(geoMindTitle)[0].trim(), 'Mingyue Cheng, Yitong Zhou, Jiahao Wang, Qingyang Mao, Qi Liu*,');
     assert.equal(attributeValue(geoMind.match(/^<li\b[^>]*>/)[0], 'data-tags'), 'agent llm ai4science reasoning');
     assert.ok(geoMind.includes('<em>ACM SIGKDD, Research Track (August Cycle)</em>, San Jose, California, USA, 2027 (accepted).'));
     assert.match(geoMind, /<a href="https:\/\/arxiv\.org\/pdf\/2604\.21501" target="_blank" rel="noopener">PDF<\/a>/);
     assert.doesNotMatch(sectionBetween(source, '<!-- ===== Preprint ===== -->', '<!-- ===== 2027 ===== -->'), /GeoMind|2604\.21501/, `${page}: GeoMind must not remain in commented preprints`);
-    for (const entry of entries.slice(1, 4)) {
+    for (const entry of entries.slice(3)) {
       assert.ok(entry.includes('<em>ACM WSDM</em>, Hong Kong, China, 2027 (accepted).'));
     }
-    const paperArena = entries[2];
+    const paperArena = entries[4];
     assert.ok(paperArena.includes('href="https://arxiv.org/pdf/2510.10909"'));
     assert.ok(paperArena.includes('href="https://github.com/ustc-ai4science/PaperArena"'));
   });

@@ -10,8 +10,8 @@ const projects = read('projects.html');
 const sharedScript = read('files/assets/site-language.js');
 const css = existsSync(new URL('../files/assets/system-products.css', import.meta.url))
   ? read('files/assets/system-products.css') : '';
-const section = home.match(/<!-- ===== Systems Product ===== -->([\s\S]*?)<!-- ===== \/Systems Product ===== -->/)?.[1] || '';
-const projectSection = projects.match(/<!-- ===== Systems Product ===== -->([\s\S]*?)<!-- ===== \/Systems Product ===== -->/)?.[1] || '';
+const section = home.match(/<!-- ===== Intelligent Systems ===== -->([\s\S]*?)<!-- ===== \/Intelligent Systems ===== -->/)?.[1] || '';
+const projectSection = projects.match(/<!-- ===== Intelligent Systems ===== -->([\s\S]*?)<!-- ===== \/Intelligent Systems ===== -->/)?.[1] || '';
 const literal = home.match(/const i18n = (\{[\s\S]*?\n\});\n\nlet currentLang/)?.[1];
 const copy = vm.runInNewContext(`(${literal})`);
 const sharedLiteral = sharedScript.match(/const translations = (\{[\s\S]*?\n  \});\n\n  const navTargets/)?.[1];
@@ -19,14 +19,14 @@ const sharedCopy = vm.runInNewContext(`(${sharedLiteral})`);
 const plain = html => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const expected = {
   en: {
-    'systems.heading': 'Systems Product',
+    'systems.heading': 'Intelligent Systems',
     'systems.brand': '科言 · AI for Science',
     'systems.lewen': 'Discover scientific literature through quick search and in-depth retrieval.',
     'systems.wenxiu': 'Support academic writing with polishing, proofreading, and translation tools.',
     'systems.visit': 'Visit website'
   },
   zh: {
-    'systems.heading': '系统产品',
+    'systems.heading': '智能系统',
     'systems.brand': '科言 · 科学智能',
     'systems.lewen': '面向科学文献智能获取，支持快速搜索与深度检索。',
     'systems.wenxiu': '面向学术写作，提供智能润色、批阅纠错与语言翻译工具。',
@@ -42,12 +42,12 @@ function boundElements(html = section, attribute = 'data-i18n') {
     }));
 }
 
-test('Systems Product is a standalone labelled section immediately before Open Foundation Model', () => {
-  assert.ok(section, 'Homepage must include the Systems Product module');
+test('Intelligent Systems is a standalone labelled section immediately before Open Foundation Model', () => {
+  assert.ok(section, 'Homepage must include the Intelligent Systems module');
   assert.equal((home.match(/id="systems-product"/g) || []).length, 1);
   assert.match(section, /<section class="section systems-products" aria-labelledby="systems-product">/);
-  assert.match(section, /<h2 id="systems-product" class="section-heading" data-i18n="systems.heading">Systems Product<\/h2>/);
-  assert.match(home, /<!-- ===== \/Systems Product ===== -->\s*<!-- ===== Open Foundation Model ===== -->/);
+  assert.match(section, /<h2 id="systems-product" class="section-heading" data-i18n="systems.heading">Intelligent Systems<\/h2>/);
+  assert.match(home, /<!-- ===== \/Intelligent Systems ===== -->\s*<!-- ===== Open Foundation Model ===== -->/);
 });
 
 test('the two system cards preserve the requested names, order and safe website destinations', () => {
@@ -161,7 +161,7 @@ test('the real homepage language switch translates every product binding through
 test('system products share one stylesheet and the Prussian-blue palette across both pages', () => {
   for (const html of [home, projects]) {
     const stylesheet = html.match(/<link rel="stylesheet" href="(files\/assets\/system-products\.css[^"]*)">/)?.[1];
-    assert.equal(stylesheet, 'files/assets/system-products.css?v=20261011-compact');
+    assert.equal(stylesheet, 'files/assets/system-products.css?v=20261230-foundation-models');
     assert.ok(html.indexOf('system-products.css') < html.indexOf('site-theme.css'),
       'Shared theme and content layers must keep final authority over component styles');
   }
@@ -170,19 +170,39 @@ test('system products share one stylesheet and the Prussian-blue palette across 
   }
 });
 
-test('Systems Product is integrated into the Open Project page before projects and benchmarks', () => {
-  assert.ok(projectSection, 'The existing Open Project page must include Systems Product');
+test('the Open Project page follows the homepage order for systems, models, projects and benchmarks', () => {
+  assert.ok(projectSection, 'The existing Open Project page must include Intelligent Systems');
   assert.equal((projects.match(/id="systems-product"/g) || []).length, 1);
   assert.match(projectSection, /<section class="section-block systems-products" aria-labelledby="systems-product">/);
-  assert.match(projectSection, /<h2 id="systems-product" class="section-heading" data-page-i18n="systems.heading">Systems Product<\/h2>/);
-  assert.match(projects, /<!-- ===== \/Systems Product ===== -->\s*<!-- ===== Open Source ===== -->/);
+  assert.match(projectSection, /<h2 id="systems-product" class="section-heading" data-page-i18n="systems.heading">Intelligent Systems<\/h2>/);
   const headings = [...projects.matchAll(/<h2 id="([^"]+)" class="section-heading"/g)].map(match => match[1]);
-  assert.deepEqual(headings, ['systems-product', 'opensource', 'datasets']);
+  assert.deepEqual(headings, ['systems-product', 'foundation-models', 'opensource', 'datasets']);
   const jumpNav = projects.match(/<nav class="page-jump-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
   const links = [...jumpNav.matchAll(/<a href="([^"]+)" data-page-i18n="([^"]+)"/g)].map(match => [match[1], match[2]]);
   assert.deepEqual(links, [
-    ['#systems-product', 'systems.heading'], ['#opensource', 'opensource.heading'], ['#datasets', 'datasets.heading']
+    ['#systems-product', 'systems.heading'],
+    ['#foundation-models', 'foundationModels.heading'],
+    ['#opensource', 'opensource.heading'],
+    ['#datasets', 'datasets.heading']
   ]);
+});
+
+test('both pages display the same foundation model cards and translations', () => {
+  const modelSection = html => html.match(/<section\b[^>]*aria-labelledby="foundation-models">([\s\S]*?)<\/section>/)?.[1] || '';
+  const cards = html => [...modelSection(html).matchAll(/<a\b[^>]*class="system-product-card"[^>]*>[\s\S]*?<\/a>/g)]
+    .map(([card]) => card.replaceAll('data-page-i18n=', 'data-i18n=').replace(/\s+/g, ' ').trim());
+  const projectCards = cards(projects);
+  assert.equal(projectCards.length, 2);
+  assert.deepEqual(projectCards, cards(home));
+  assert.ok(projectCards[0].includes('href="https://xinghe-science.github.io/"'));
+  assert.ok(projectCards[1].includes('href="https://castmind.github.io/"'));
+
+  for (const element of boundElements(modelSection(projects), 'data-page-i18n')) {
+    assert.equal(plain(element.innerHTML), copy.en[element.key]);
+    for (const lang of ['en', 'zh']) {
+      assert.equal(sharedCopy[lang].pages['projects.html'].content[element.key], copy[lang][element.key]);
+    }
+  }
 });
 
 test('both pages display the same two system cards, original logos and safe destinations', () => {

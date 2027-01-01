@@ -408,8 +408,8 @@ test('homepage presents one bilingual long-term research vision', () => {
   const paragraphs = [...researchArea.matchAll(/<p\b[^>]*data-i18n="research\.vision"[^>]*>([\s\S]*?)<\/p>/g)];
   assert.equal(paragraphs.length, 1, 'Research vision needs one translatable paragraph');
   assert.match(paragraphs[0][0], /class="research-vision"/);
-  const expectedEnglish = 'My long-term vision is to develop <strong>context-aware, self-improving intelligent systems</strong> that advance real-world decision-making and scientific discovery.';
-  const expectedChinese = '长期研究愿景是构建<strong>具备情境认知与自主进化能力的智能系统</strong>，服务于复杂现实问题求解与科学发现。';
+  const expectedEnglish = 'Our long-term vision is to build <strong>context-aware, continually evolving intelligent systems</strong> that advance real-world decision-making and scientific discovery.';
+  const expectedChinese = '我们的长期愿景是构建<strong>情境感知、持续进化的智能系统</strong>，支持现实世界中的决策，推动科学发现。';
   assert.equal(paragraphs[0][1], expectedEnglish);
   assert.deepEqual(decodedTranslationEntries('research.vision'), [expectedEnglish, expectedChinese]);
 });

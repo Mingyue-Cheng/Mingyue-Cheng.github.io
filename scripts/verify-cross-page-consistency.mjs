@@ -407,7 +407,6 @@ test('default homepage markup and metadata no longer describe the superseded res
       assert.match(match[1], /LLM-driven reasoning and AI agents/, path);
     }
   }
-  assert.equal((home.match(/data-i18n="profile.thesis"/g) || []).length, 1, 'the hero has one compact cognitive-intelligence summary');
 });
 
 test('Research replaces its former applications with three named directions', () => {
@@ -504,7 +503,7 @@ test('Research updates its own footer while public pages retain shared-asset ver
       : path === 'publications.html' ? '20261226-pub-impact' : '20261107-concise';
     assert.ok(html.includes(`site-content.css?v=${contentVersion}`), path);
     if (path !== 'index.html') {
-      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261228-model-releases', 'projects.html': '20261230-science-benchmarks', 'publications.html': '20261201-publication-types' };
+      const versions = { 'research.html': '20261119-prediction-intelligence', 'news.html': '20261228-model-releases', 'projects.html': '20270101-models-awards', 'awards.html': '20270101-models-awards', 'publications.html': '20261201-publication-types' };
       const version = versions[path] ?? '20261107-concise';
       assert.ok(html.includes(`site-language.js?v=${version}`), path);
     }

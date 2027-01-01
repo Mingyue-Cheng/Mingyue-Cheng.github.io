@@ -340,11 +340,9 @@ function findRetiredActionSelectors(styleText) {
     .filter((selector) => retiredActionSelectorPattern.test(selector));
 }
 
-test('homepage hero presents one compact bilingual cognitive-intelligence summary', () => {
-  assert.equal((indexHtml.match(/data-i18n="profile.thesis"/g) || []).length, 1);
-  assert.match(indexHtml, /<p class="profile-thesis" data-i18n="profile\.thesis">Cognitive intelligence: understanding, reasoning, and interaction\.<\/p>/);
-  assert.match(indexHtml, /"profile\.thesis": "Cognitive intelligence: understanding, reasoning, and interaction\."/);
-  assert.match(indexHtml, /"profile\.thesis": "认知智能：能理解、会思考、可交互。"/);
+test('homepage hero places the affiliations directly below the name and title', () => {
+  assert.match(indexHtml, /<h1 class="profile-name">[\s\S]*?<\/h1>\s*<div class="profile-affil">/);
+  assert.doesNotMatch(indexHtml, /profile[.-]thesis/);
   assert.doesNotMatch(indexHtml, /I study LLM-driven reasoning|以大模型推理与智能体为核心，以时序智能/);
   assert.match(indexHtml, /<div class="profile-affil">[\s\S]*?<\/div>\s*<div class="profile-badges">/);
 });

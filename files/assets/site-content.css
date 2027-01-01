@@ -573,13 +573,6 @@ html[lang] .outcome-panel p {
 }
 
 /* Compact navigation keeps the complete publication catalog easy to traverse. */
-.profile-thesis {
-  margin: 8px 0 14px;
-  color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.6;
-  text-align: left;
-}
 .publication-year-nav {
   display: flex;
   flex-wrap: wrap;

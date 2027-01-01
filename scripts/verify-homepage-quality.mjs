@@ -729,15 +729,15 @@ test('table mining survey shows the ACM CSUR issue and online publication date o
   }
 });
 
-test('ACM CSUR survey is filed in the 2027 list on both publication surfaces', () => {
+test('ACM CSUR survey is filed in 2026 by online publication date on both lists', () => {
   const title = 'A Survey on Table Mining with Large Language Models: Challenges, Advancements and Prospects';
   for (const [name, source] of [['homepage', indexHtml], ['publications page', publicationsHtml]]) {
     const preprints = sectionBetween(source, '<!-- ===== Preprint ===== -->', '<!-- ===== 2027 ===== -->');
     const publications2027 = sectionBetween(source, '<!-- ===== 2027 ===== -->', '<!-- ===== 2026 ===== -->');
     const publications2026 = sectionBetween(source, '<!-- ===== 2026 ===== -->', '<!-- ===== 2025 ===== -->');
 
-    assert.equal(publications2027.includes(title), true, `${name} 2027 placement`);
-    assert.equal(publications2026.includes(title), false, `${name} stale 2026 placement`);
+    assert.equal(publications2026.includes(title), true, `${name} 2026 placement`);
+    assert.equal(publications2027.includes(title), false, `${name} stale 2027 placement`);
     assert.equal(preprints.includes(title), false, `${name} stale preprint placement`);
   }
 });
